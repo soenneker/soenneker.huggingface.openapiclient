@@ -35,7 +35,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ModelsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/partners/{provider}/models{?status*}", pathParameters)
+        public ModelsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/partners/{provider}/models", pathParameters)
         {
         }
         /// <summary>
@@ -43,26 +43,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ModelsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/partners/{provider}/models{?status*}", rawUrl)
+        public ModelsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/partners/{provider}/models", rawUrl)
         {
-        }
-        /// <summary>
-        /// List the model mappings of an inference provider.
-        /// </summary>
-        /// <returns>A <see cref="global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsGetResponse"/></returns>
-        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
-        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public async Task<global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsGetResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsRequestBuilder.ModelsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#nullable restore
-#else
-        public async Task<global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsGetResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsRequestBuilder.ModelsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#endif
-            var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsGetResponse>(requestInfo, global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsGetResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Register a model mapping for your inference provider. Requires a write token of the provider organization.
@@ -83,25 +65,6 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             return await RequestAdapter.SendAsync<global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsPostResponse>(requestInfo, global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsPostResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
-        }
-        /// <summary>
-        /// List the model mappings of an inference provider.
-        /// </summary>
-        /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsRequestBuilder.ModelsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
-        {
-#nullable restore
-#else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsRequestBuilder.ModelsRequestBuilderGetQueryParameters>> requestConfiguration = default)
-        {
-#endif
-            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
-            requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/json");
-            return requestInfo;
         }
         /// <summary>
         /// Register a model mapping for your inference provider. Requires a write token of the provider organization.
@@ -133,17 +96,6 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests
         public global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.HuggingFace.OpenApiClient.Api.Partners.Item.ModelsRequests.ModelsRequestBuilder(rawUrl, RequestAdapter);
-        }
-        /// <summary>
-        /// List the model mappings of an inference provider.
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ModelsRequestBuilderGetQueryParameters 
-        {
-            #pragma warning disable CS1591
-            [QueryParameter("status")]
-            public global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiPartnersByProviderModelsStatusParameter? Status { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }
