@@ -33,7 +33,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.To
         {
         }
         /// <summary>
-        /// An org admin can revoke a token&apos;s access to the org. The token itself isn&apos;t deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint. Enterprise only.
+        /// An org admin can revoke a token&apos;s access to the org. The token itself isn&apos;t deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Revoke.RevokePostResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.To
             return await RequestAdapter.SendAsync<global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Revoke.RevokePostResponse>(requestInfo, global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Revoke.RevokePostResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// An org admin can revoke a token&apos;s access to the org. The token itself isn&apos;t deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint. Enterprise only.
+        /// An org admin can revoke a token&apos;s access to the org. The token itself isn&apos;t deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -39,6 +39,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("network") is { } nullNodeNetwork && nullNodeNetwork.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Network = null;
             if (parseNode.GetChildNode("resourceGroupId") is null) { _explicitNullValueResourceGroupId = default!; _explicitNullProperties?.Remove("resourceGroupId"); }
             else if (parseNode.GetChildNode("resourceGroupId") is { } nullNodeResourceGroupId && nullNodeResourceGroupId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResourceGroupId = null;
+            if (parseNode.GetChildNode("schedulingTimeoutSeconds") is null) { _explicitNullValueSchedulingTimeoutSeconds = default!; _explicitNullProperties?.Remove("schedulingTimeoutSeconds"); }
+            else if (parseNode.GetChildNode("schedulingTimeoutSeconds") is { } nullNodeSchedulingTimeoutSeconds && nullNodeSchedulingTimeoutSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SchedulingTimeoutSeconds = null;
             if (parseNode.GetChildNode("secrets") is null) { _explicitNullValueSecrets = default!; _explicitNullProperties?.Remove("secrets"); }
             else if (parseNode.GetChildNode("secrets") is { } nullNodeSecrets && nullNodeSecrets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secrets = null;
             if (parseNode.GetChildNode("spaceId") is null) { _explicitNullValueSpaceId = default!; _explicitNullProperties?.Remove("spaceId"); }
@@ -142,6 +144,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public string ResourceGroupId { get => _explicitNullValueResourceGroupId; set { _explicitNullValueResourceGroupId = value; AdditionalData?.Remove("resourceGroupId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resourceGroupId"); else _explicitNullProperties?.Remove("resourceGroupId"); } }
         private string _explicitNullValueResourceGroupId = default!;
 #endif
+        /// <summary>Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).</summary>
+        public int? SchedulingTimeoutSeconds { get => _explicitNullValueSchedulingTimeoutSeconds; set { _explicitNullValueSchedulingTimeoutSeconds = value; AdditionalData?.Remove("schedulingTimeoutSeconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schedulingTimeoutSeconds"); else _explicitNullProperties?.Remove("schedulingTimeoutSeconds"); } }
+        private int? _explicitNullValueSchedulingTimeoutSeconds = default!;
         /// <summary>The secrets property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -209,7 +214,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "arch", n => { var parsed = n.GetEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Arch>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueArch = default; _explicitNullProperties?.Remove("arch"); AdditionalData["arch"] = unknown; } else { Arch = parsed; AdditionalData.Remove("arch"); } } },
                 { "arguments", n => { Arguments = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -222,6 +227,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
                 { "labels", n => { Labels = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Labels>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Labels.CreateFromDiscriminatorValue); } },
                 { "network", n => { Network = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Network>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Network.CreateFromDiscriminatorValue); } },
                 { "resourceGroupId", n => { ResourceGroupId = n.GetStringValue(); } },
+                { "schedulingTimeoutSeconds", n => { SchedulingTimeoutSeconds = n.GetIntValue(); } },
                 { "secrets", n => { Secrets = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Secrets>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Secrets.CreateFromDiscriminatorValue); } },
                 { "spaceId", n => { SpaceId = n.GetStringValue(); } },
                 { "ssh", n => { Ssh = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Ssh>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Ssh.CreateFromDiscriminatorValue); } },
@@ -247,6 +253,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Labels>("labels", Labels);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Network>("network", Network);
             writer.WriteStringValue("resourceGroupId", ResourceGroupId);
+            writer.WriteIntValue("schedulingTimeoutSeconds", SchedulingTimeoutSeconds);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Secrets>("secrets", Secrets);
             writer.WriteStringValue("spaceId", SpaceId);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Ssh>("ssh", Ssh);

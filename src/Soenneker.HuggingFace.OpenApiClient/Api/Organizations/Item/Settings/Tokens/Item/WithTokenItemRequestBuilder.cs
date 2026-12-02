@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Approve;
+using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Deny;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Revoke;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +17,16 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.To
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithTokenItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The approve property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Approve.ApproveRequestBuilder Approve
+        {
+            get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Approve.ApproveRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The deny property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Deny.DenyRequestBuilder Deny
+        {
+            get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Deny.DenyRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The revoke property</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens.Item.Revoke.RevokeRequestBuilder Revoke
         {

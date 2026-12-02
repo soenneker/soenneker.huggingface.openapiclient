@@ -57,6 +57,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("resourceGroupId") is { } nullNodeResourceGroupId && nullNodeResourceGroupId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResourceGroupId = null;
             if (parseNode.GetChildNode("retry") is null) { _explicitNullValueRetry = default!; _explicitNullProperties?.Remove("retry"); }
             else if (parseNode.GetChildNode("retry") is { } nullNodeRetry && nullNodeRetry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Retry = null;
+            if (parseNode.GetChildNode("schedulingTimeoutSeconds") is null) { _explicitNullValueSchedulingTimeoutSeconds = default!; _explicitNullProperties?.Remove("schedulingTimeoutSeconds"); }
+            else if (parseNode.GetChildNode("schedulingTimeoutSeconds") is { } nullNodeSchedulingTimeoutSeconds && nullNodeSchedulingTimeoutSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SchedulingTimeoutSeconds = null;
             if (parseNode.GetChildNode("secrets") is null) { _explicitNullValueSecrets = default!; _explicitNullProperties?.Remove("secrets"); }
             else if (parseNode.GetChildNode("secrets") is { } nullNodeSecrets && nullNodeSecrets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secrets = null;
             if (parseNode.GetChildNode("spaceId") is null) { _explicitNullValueSpaceId = default!; _explicitNullProperties?.Remove("spaceId"); }
@@ -238,6 +240,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>The retry property</summary>
         public double? Retry { get => _explicitNullValueRetry; set { _explicitNullValueRetry = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retry"); else _explicitNullProperties?.Remove("retry"); } }
         private double? _explicitNullValueRetry = default!;
+        /// <summary>The schedulingTimeoutSeconds property</summary>
+        public double? SchedulingTimeoutSeconds { get => _explicitNullValueSchedulingTimeoutSeconds; set { _explicitNullValueSchedulingTimeoutSeconds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schedulingTimeoutSeconds"); else _explicitNullProperties?.Remove("schedulingTimeoutSeconds"); } }
+        private double? _explicitNullValueSchedulingTimeoutSeconds = default!;
         /// <summary>The secrets property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -303,7 +308,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "arch", n => { Arch = n.GetEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsByNamespaceValueByJobId200ResponseArch>(); } },
                 { "arguments", n => { Arguments = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -325,6 +330,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
                 { "resourceGroup", n => { ResourceGroup = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsByNamespaceValueByJobId200ResponseResourceGroup>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsByNamespaceValueByJobId200ResponseResourceGroup.CreateFromDiscriminatorValue); } },
                 { "resourceGroupId", n => { ResourceGroupId = n.GetStringValue(); } },
                 { "retry", n => { Retry = n.GetDoubleValue(); } },
+                { "schedulingTimeoutSeconds", n => { SchedulingTimeoutSeconds = n.GetDoubleValue(); } },
                 { "secrets", n => { Secrets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "spaceId", n => { SpaceId = n.GetStringValue(); } },
                 { "startedAt", n => { StartedAt = n.GetDateTimeOffsetValue(); } },
@@ -361,6 +367,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsByNamespaceValueByJobId200ResponseResourceGroup>("resourceGroup", ResourceGroup);
             writer.WriteStringValue("resourceGroupId", ResourceGroupId);
             writer.WriteDoubleValue("retry", Retry);
+            writer.WriteDoubleValue("schedulingTimeoutSeconds", SchedulingTimeoutSeconds);
             writer.WriteCollectionOfPrimitiveValues<string>("secrets", Secrets);
             writer.WriteStringValue("spaceId", SpaceId);
             writer.WriteDateTimeOffsetValue("startedAt", StartedAt);

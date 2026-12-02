@@ -17,21 +17,21 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("builtInTools") is null) { _explicitNullValueBuiltInTools = default!; _explicitNullProperties?.Remove("builtInTools"); }
-            else if (parseNode.GetChildNode("builtInTools") is { } nullNodeBuiltInTools && nullNodeBuiltInTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuiltInTools = null;
+            if (parseNode.GetChildNode("experimental") is null) { _explicitNullValueExperimental = default!; _explicitNullProperties?.Remove("experimental"); }
+            else if (parseNode.GetChildNode("experimental") is { } nullNodeExperimental && nullNodeExperimental.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Experimental = null;
             if (parseNode.GetChildNode("spaceTools") is null) { _explicitNullValueSpaceTools = default!; _explicitNullProperties?.Remove("spaceTools"); }
             else if (parseNode.GetChildNode("spaceTools") is { } nullNodeSpaceTools && nullNodeSpaceTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpaceTools = null;
         }
 
-        /// <summary>The builtInTools property</summary>
+        /// <summary>The experimental property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? BuiltInTools { get => _explicitNullValueBuiltInTools; set { _explicitNullValueBuiltInTools = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("builtInTools"); else _explicitNullProperties?.Remove("builtInTools"); } }
-        private List<string>? _explicitNullValueBuiltInTools = default!;
+        public List<string>? Experimental { get => _explicitNullValueExperimental; set { _explicitNullValueExperimental = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("experimental"); else _explicitNullProperties?.Remove("experimental"); } }
+        private List<string>? _explicitNullValueExperimental = default!;
 #nullable restore
 #else
-        public List<string> BuiltInTools { get => _explicitNullValueBuiltInTools; set { _explicitNullValueBuiltInTools = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("builtInTools"); else _explicitNullProperties?.Remove("builtInTools"); } }
-        private List<string> _explicitNullValueBuiltInTools = default!;
+        public List<string> Experimental { get => _explicitNullValueExperimental; set { _explicitNullValueExperimental = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("experimental"); else _explicitNullProperties?.Remove("experimental"); } }
+        private List<string> _explicitNullValueExperimental = default!;
 #endif
         /// <summary>The spaceTools property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -61,7 +61,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "builtInTools", n => { BuiltInTools = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "experimental", n => { Experimental = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "spaceTools", n => { SpaceTools = n.GetCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsMcp200ResponseSpaceToolsItem>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsMcp200ResponseSpaceToolsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -72,7 +72,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<string>("builtInTools", BuiltInTools);
+            writer.WriteCollectionOfPrimitiveValues<string>("experimental", Experimental);
             writer.WriteCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsMcp200ResponseSpaceToolsItem>("spaceTools", SpaceTools);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
