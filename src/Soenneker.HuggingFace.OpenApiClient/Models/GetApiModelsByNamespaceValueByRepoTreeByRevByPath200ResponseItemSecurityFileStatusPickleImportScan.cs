@@ -17,6 +17,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("chatTemplateFindings") is null) { _explicitNullValueChatTemplateFindings = default!; _explicitNullProperties?.Remove("chatTemplateFindings"); }
+            else if (parseNode.GetChildNode("chatTemplateFindings") is { } nullNodeChatTemplateFindings && nullNodeChatTemplateFindings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChatTemplateFindings = null;
             if (parseNode.GetChildNode("message") is null) { _explicitNullValueMessage = default!; _explicitNullProperties?.Remove("message"); }
             else if (parseNode.GetChildNode("message") is { } nullNodeMessage && nullNodeMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Message = null;
             if (parseNode.GetChildNode("pickleImports") is null) { _explicitNullValuePickleImports = default!; _explicitNullProperties?.Remove("pickleImports"); }
@@ -31,6 +33,16 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
         }
 
+        /// <summary>The chatTemplateFindings property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem>? ChatTemplateFindings { get => _explicitNullValueChatTemplateFindings; set { _explicitNullValueChatTemplateFindings = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chatTemplateFindings"); else _explicitNullProperties?.Remove("chatTemplateFindings"); } }
+        private List<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem>? _explicitNullValueChatTemplateFindings = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem> ChatTemplateFindings { get => _explicitNullValueChatTemplateFindings; set { _explicitNullValueChatTemplateFindings = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chatTemplateFindings"); else _explicitNullProperties?.Remove("chatTemplateFindings"); } }
+        private List<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem> _explicitNullValueChatTemplateFindings = default!;
+#endif
         /// <summary>The message property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -100,8 +112,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "chatTemplateFindings", n => { ChatTemplateFindings = n.GetCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "pickleImports", n => { PickleImports = n.GetCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reportLabel", n => { ReportLabel = n.GetStringValue(); } },
@@ -117,6 +130,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem>("chatTemplateFindings", ChatTemplateFindings);
             writer.WriteStringValue("message", Message);
             writer.WriteCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem>("pickleImports", PickleImports);
             writer.WriteStringValue("reportLabel", ReportLabel);

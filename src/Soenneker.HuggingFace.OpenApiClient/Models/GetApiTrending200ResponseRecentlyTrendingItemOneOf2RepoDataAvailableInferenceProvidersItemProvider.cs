@@ -116,6 +116,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         Primeintellect,
         #pragma warning restore CS1591
+        [EnumMember(Value = "amazon-bedrock")]
+        #pragma warning disable CS1591
+        AmazonBedrock,
+        #pragma warning restore CS1591
         [EnumMember(Value = "deepseek")]
         #pragma warning disable CS1591
         Deepseek,

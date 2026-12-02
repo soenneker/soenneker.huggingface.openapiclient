@@ -412,16 +412,45 @@
         "tags": [
           "users"
         ],
-        "summary": "Get MCP tools",
-        "description": "Get the MCP tools for the current user",
+        "summary": "Get MCP settings",
+        "description": "Get the enabled experimental MCP features and Space tools for the current user",
         "operationId": "GetApiSettingsMcp",
         "responses": {
           "200": {
-            "description": "The MCP tools for the current user",
+            "description": "The MCP settings for the current user",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetApiSettingsMcp200Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Update MCP settings",
+        "description": "Update the enabled experimental MCP features or Space tools for the current user",
+        "operationId": "PutApiSettingsMcp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutApiSettingsMcpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated MCP settings for the current user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PutApiSettingsMcp200Response"
                 }
               }
             }
@@ -1054,6 +1083,197 @@
             "position": "before"
           }
         ]
+      },
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Update token policy",
+        "description": "Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. Omitted \u0060requiresApproval\u0060 and \u0060requiresRepoScope\u0060 keep their current value. Both are stored as false when \u0060enforceFineGrained\u0060 is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.",
+        "operationId": "PostApiOrganizationsByNameSettingsTokens",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostApiOrganizationsByNameSettingsTokensRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The organization\u0027s token policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostApiOrganizationsByNameSettingsTokens200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/tokens/{tokenId}/approve": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Approve member token",
+        "description": "Approve a member token\u0027s access to the organization. The token must have a pending or denied authorization request. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint.",
+        "operationId": "PostApiOrganizationsByNameSettingsTokensByTokenIdApprove",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tokenId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/tokens/{tokenId}/deny": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Deny member token",
+        "description": "Deny a member token\u0027s access to the organization. The token must have a pending or approved authorization request. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint.",
+        "operationId": "PostApiOrganizationsByNameSettingsTokensByTokenIdDeny",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tokenId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
       }
     },
     "/api/organizations/{name}/settings/tokens/{tokenId}/revoke": {
@@ -1062,7 +1282,7 @@
           "orgs"
         ],
         "summary": "Revoke member token",
-        "description": "An org admin can revoke a token\u0027s access to the org. The token itself isn\u0027t deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint. Enterprise only.",
+        "description": "An org admin can revoke a token\u0027s access to the org. The token itself isn\u0027t deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint.",
         "operationId": "PostApiOrganizationsByNameSettingsTokensByTokenIdRevoke",
         "parameters": [
           {
@@ -6153,7 +6373,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-11-01T00:00:00.000Z"
+              "default": "2026-12-01T00:00:00.000Z"
             }
           },
           {
@@ -6163,7 +6383,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-11-30T15:58:20.638Z"
+              "default": "2026-12-02T13:20:13.095Z"
             }
           }
         ],
@@ -6205,7 +6425,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-11-01T00:00:00.000Z"
+              "default": "2026-12-01T00:00:00.000Z"
             }
           },
           {
@@ -6215,7 +6435,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-11-30T15:58:20.639Z"
+              "default": "2026-12-02T13:20:13.095Z"
             }
           }
         ],
@@ -6257,7 +6477,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-11-01T00:00:00.000Z"
+              "default": "2026-12-01T00:00:00.000Z"
             }
           },
           {
@@ -6267,7 +6487,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-11-30T15:58:20.639Z"
+              "default": "2026-12-02T13:20:13.096Z"
             }
           },
           {
@@ -6543,7 +6763,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-11-01T00:00:00.000Z"
+              "default": "2026-12-01T00:00:00.000Z"
             }
           },
           {
@@ -6553,7 +6773,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-11-30T15:58:20.639Z"
+              "default": "2026-12-02T13:20:13.095Z"
             }
           }
         ],
@@ -23012,12 +23232,12 @@
       "GetApiSettingsMcp200Response": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "required": [
-          "builtInTools",
+          "experimental",
           "spaceTools"
         ],
         "type": "object",
         "properties": {
-          "builtInTools": {
+          "experimental": {
             "type": "array",
             "items": {
               "type": "string"
@@ -23027,6 +23247,47 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiSettingsMcp200ResponseSpaceToolsItem"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "PutApiSettingsMcpRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "experimental": {
+            "type": "array",
+            "items": {
+              "not": {}
+            }
+          },
+          "spaceTools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PutApiSettingsMcpRequestSpaceToolsItem"
+            }
+          }
+        }
+      },
+      "PutApiSettingsMcp200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "experimental",
+          "spaceTools"
+        ],
+        "type": "object",
+        "properties": {
+          "experimental": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spaceTools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PutApiSettingsMcp200ResponseSpaceToolsItem"
             }
           }
         },
@@ -23310,6 +23571,45 @@
             "type": "integer"
           }
         }
+      },
+      "PostApiOrganizationsByNameSettingsTokensRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "enforceFineGrained"
+        ],
+        "type": "object",
+        "properties": {
+          "enforceFineGrained": {
+            "type": "boolean"
+          },
+          "requiresApproval": {
+            "type": "boolean"
+          },
+          "requiresRepoScope": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PostApiOrganizationsByNameSettingsTokens200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "enforceFineGrained",
+          "requiresApproval",
+          "requiresRepoScope"
+        ],
+        "type": "object",
+        "properties": {
+          "enforceFineGrained": {
+            "type": "boolean"
+          },
+          "requiresApproval": {
+            "type": "boolean"
+          },
+          "requiresRepoScope": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
       },
       "PutApiOrganizationsByNameSettingsSsoCredentialsRequest": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -33367,6 +33667,9 @@
           "type": {
             "$ref": "#/components/schemas/JobType"
           },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
+          },
           "owner": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValue200ResponseOwner"
           },
@@ -33496,6 +33799,9 @@
           "type": {
             "$ref": "#/components/schemas/GetApiJobsByNamespaceValueByJobId200ResponseType"
           },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
+          },
           "owner": {
             "$ref": "#/components/schemas/GetApiJobsByNamespaceValueByJobId200ResponseOwner"
           },
@@ -33612,6 +33918,9 @@
           "type": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueByJobIdCancel200ResponseType"
           },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
+          },
           "owner": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueByJobIdCancel200ResponseOwner"
           },
@@ -33727,6 +34036,9 @@
           },
           "type": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueByJobIdDuplicate200ResponseType"
+          },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
           },
           "owner": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueByJobIdDuplicate200ResponseOwner"
@@ -33855,6 +34167,9 @@
           },
           "type": {
             "$ref": "#/components/schemas/PutApiJobsByNamespaceValueByJobIdLabels200ResponseType"
+          },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
           },
           "owner": {
             "$ref": "#/components/schemas/PutApiJobsByNamespaceValueByJobIdLabels200ResponseOwner"
@@ -33999,6 +34314,9 @@
           },
           "type": {
             "$ref": "#/components/schemas/PutApiJobsByNamespaceValueByJobIdExpose200ResponseType"
+          },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
           },
           "owner": {
             "$ref": "#/components/schemas/PutApiJobsByNamespaceValueByJobIdExpose200ResponseOwner"
@@ -34250,6 +34568,9 @@
           "type": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueByJobIdRun200ResponseType"
           },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
+          },
           "owner": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueByJobIdRun200ResponseOwner"
           },
@@ -34483,6 +34804,7 @@
             "nebius",
             "parasail",
             "primeintellect",
+            "amazon-bedrock",
             "deepseek",
             "liquid",
             "mistral",
@@ -34603,6 +34925,10 @@
               {
                 "value": "primeintellect",
                 "name": "Primeintellect"
+              },
+              {
+                "value": "amazon-bedrock",
+                "name": "AmazonBedrock"
               },
               {
                 "value": "deepseek",
@@ -38645,6 +38971,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -38764,6 +39091,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -40089,6 +40420,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "attempts": {
             "maximum": 9007199254740991,
             "minimum": 1,
@@ -40174,6 +40511,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "attempts": {
             "maximum": 9007199254740991,
@@ -40679,6 +41022,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "labels": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooks200ResponseItemJobOneOf1Labels"
           },
@@ -40736,6 +41085,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "labels": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooks200ResponseItemJobOneOf2Labels"
@@ -40798,6 +41153,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "attempts": {
             "maximum": 9007199254740991,
@@ -40885,6 +41246,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "attempts": {
             "maximum": 9007199254740991,
             "minimum": 1,
@@ -40967,6 +41334,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooks200ResponseWebhookJobOneOf1Labels"
           },
@@ -41024,6 +41397,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooks200ResponseWebhookJobOneOf2Labels"
@@ -41083,6 +41462,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "labels": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf1Labels"
           },
@@ -41140,6 +41525,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "labels": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf2Labels"
@@ -41202,6 +41593,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "attempts": {
             "maximum": 9007199254740991,
@@ -41289,6 +41686,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "attempts": {
             "maximum": 9007199254740991,
             "minimum": 1,
@@ -41371,6 +41774,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf1Labels"
           },
@@ -41428,6 +41837,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf2Labels"
@@ -41487,6 +41902,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdByAction200ResponseWebhookJobOneOf1Labels"
           },
@@ -41544,6 +41965,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdByAction200ResponseWebhookJobOneOf2Labels"
@@ -43402,6 +43829,12 @@
             "default": null,
             "format": "int64"
           },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
+          },
           "attempts": {
             "maximum": 9007199254740991,
             "minimum": 1,
@@ -43487,6 +43920,12 @@
             ],
             "default": null,
             "format": "int64"
+          },
+          "schedulingTimeoutSeconds": {
+            "maximum": 86400,
+            "minimum": 5,
+            "type": "integer",
+            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours)."
           },
           "attempts": {
             "maximum": 9007199254740991,
@@ -43589,6 +44028,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -43708,6 +44148,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -43926,6 +44370,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -44045,6 +44490,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -44320,6 +44769,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -44439,6 +44889,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -44692,6 +45146,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -44811,6 +45266,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -45086,6 +45545,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -45205,6 +45665,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -45458,6 +45922,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -45577,6 +46042,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -45830,6 +46299,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -45949,6 +46419,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -46202,6 +46676,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -46321,6 +46796,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -47984,6 +48463,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -48103,6 +48583,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -48409,6 +48893,38 @@
           },
           "subdomain": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PutApiSettingsMcpRequestSpaceToolsItem": {
+        "required": [
+          "_id"
+        ],
+        "type": "object",
+        "properties": {
+          "_id": {
+            "maxLength": 24,
+            "minLength": 24,
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PutApiSettingsMcp200ResponseSpaceToolsItem": {
+        "required": [
+          "_id"
+        ],
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -57093,6 +57609,9 @@
           "network": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValue200ResponseJobSpecNetwork"
           },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
+          },
           "resourceGroup": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValue200ResponseJobSpecResourceGroup"
           },
@@ -57252,6 +57771,9 @@
           },
           "network": {
             "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValueByJobId200ResponseJobSpecNetwork"
+          },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
           },
           "resourceGroup": {
             "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValueByJobId200ResponseJobSpecResourceGroup"
@@ -57664,6 +58186,9 @@
           "network": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueByJobIdSchedule200ResponseJobSpecNetwork"
           },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
+          },
           "resourceGroup": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueByJobIdSchedule200ResponseJobSpecResourceGroup"
           },
@@ -57837,6 +58362,9 @@
           },
           "network": {
             "$ref": "#/components/schemas/PutApiScheduledJobsByNamespaceValueByJobIdLabels200ResponseJobSpecNetwork"
+          },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
           },
           "resourceGroup": {
             "$ref": "#/components/schemas/PutApiScheduledJobsByNamespaceValueByJobIdLabels200ResponseJobSpecResourceGroup"
@@ -60175,6 +60703,9 @@
           },
           "type": {
             "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseItemType"
+          },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
           },
           "owner": {
             "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseSchemaItemOwner"
@@ -76680,6 +77211,9 @@
           "network": {
             "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseItemJobSpecNetwork"
           },
+          "schedulingTimeoutSeconds": {
+            "type": "number"
+          },
           "resourceGroup": {
             "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseItemJobSpecResourceGroup"
           },
@@ -79869,6 +80403,12 @@
               "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -79897,6 +80437,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -79929,6 +80475,12 @@
               "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -79957,6 +80509,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -79989,6 +80547,12 @@
               "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80017,6 +80581,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80049,6 +80619,12 @@
               "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80077,6 +80653,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80109,6 +80691,12 @@
               "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80137,6 +80725,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80169,6 +80763,12 @@
               "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80197,6 +80797,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80229,6 +80835,12 @@
               "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80257,6 +80869,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80289,6 +80907,12 @@
               "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80317,6 +80941,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80349,6 +80979,12 @@
               "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80377,6 +81013,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80409,6 +81051,12 @@
               "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80437,6 +81085,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80469,6 +81123,12 @@
               "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80497,6 +81157,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80529,6 +81195,12 @@
               "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80557,6 +81229,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80589,6 +81267,12 @@
               "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80617,6 +81301,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80649,6 +81339,12 @@
               "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80677,6 +81373,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -80709,6 +81411,12 @@
               "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem"
             }
           },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem"
+            }
+          },
           "version": {
             "type": "string"
           }
@@ -80737,6 +81445,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem"
+            }
+          },
+          "chatTemplateFindings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem"
             }
           },
           "version": {
@@ -81856,6 +82570,22 @@
         },
         "additionalProperties": false
       },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem": {
         "required": [
           "module",
@@ -81872,6 +82602,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -81896,6 +82642,22 @@
         },
         "additionalProperties": false
       },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem": {
         "required": [
           "module",
@@ -81912,6 +82674,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -81936,6 +82714,22 @@
         },
         "additionalProperties": false
       },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem": {
         "required": [
           "module",
@@ -81952,6 +82746,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -81976,6 +82786,22 @@
         },
         "additionalProperties": false
       },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanPickleImportsItem": {
         "required": [
           "module",
@@ -81992,6 +82818,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82016,6 +82858,22 @@
         },
         "additionalProperties": false
       },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem": {
         "required": [
           "module",
@@ -82032,6 +82890,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82056,6 +82930,22 @@
         },
         "additionalProperties": false
       },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem": {
         "required": [
           "module",
@@ -82072,6 +82962,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82096,6 +83002,22 @@
         },
         "additionalProperties": false
       },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem": {
         "required": [
           "module",
@@ -82112,6 +83034,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82136,6 +83074,22 @@
         },
         "additionalProperties": false
       },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem": {
         "required": [
           "module",
@@ -82152,6 +83106,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82176,6 +83146,22 @@
         },
         "additionalProperties": false
       },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItem": {
         "required": [
           "module",
@@ -82192,6 +83178,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82216,6 +83218,22 @@
         },
         "additionalProperties": false
       },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem": {
         "required": [
           "module",
@@ -82232,6 +83250,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82256,6 +83290,22 @@
         },
         "additionalProperties": false
       },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItem": {
         "required": [
           "module",
@@ -82272,6 +83322,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82296,6 +83362,22 @@
         },
         "additionalProperties": false
       },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItem": {
         "required": [
           "module",
@@ -82312,6 +83394,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82336,6 +83434,22 @@
         },
         "additionalProperties": false
       },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItem": {
         "required": [
           "module",
@@ -82352,6 +83466,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82376,6 +83506,22 @@
         },
         "additionalProperties": false
       },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItem": {
         "required": [
           "module",
@@ -82392,6 +83538,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -82416,6 +83578,22 @@
         },
         "additionalProperties": false
       },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItem": {
         "required": [
           "module",
@@ -82432,6 +83610,22 @@
           },
           "safety": {
             "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem": {
+        "required": [
+          "marker",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "marker": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel"
           }
         },
         "additionalProperties": false
@@ -138260,6 +139454,32 @@
           ]
         }
       },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138269,6 +139489,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138312,6 +139558,32 @@
           ]
         }
       },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138321,6 +139593,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138364,6 +139662,32 @@
           ]
         }
       },
+      "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiModelsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138373,6 +139697,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138416,6 +139766,32 @@
           ]
         }
       },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138425,6 +139801,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138468,6 +139870,32 @@
           ]
         }
       },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "Value48B5ABD029E3790D",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138477,6 +139905,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiDatasetsByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138520,6 +139974,32 @@
           ]
         }
       },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138529,6 +140009,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138572,6 +140078,32 @@
           ]
         }
       },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138581,6 +140113,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138624,6 +140182,32 @@
           ]
         }
       },
+      "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSpacesByNamespaceValueByRepoPathsInfoByRev200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138633,6 +140217,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138676,6 +140286,32 @@
           ]
         }
       },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138685,6 +140321,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138728,6 +140390,32 @@
           ]
         }
       },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138737,6 +140425,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138780,6 +140494,32 @@
           ]
         }
       },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138789,6 +140529,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138832,6 +140598,32 @@
           ]
         }
       },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138841,6 +140633,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138884,6 +140702,32 @@
           ]
         }
       },
+      "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiSpacesByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138893,6 +140737,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138936,6 +140806,32 @@
           ]
         }
       },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138945,6 +140841,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -138988,6 +140910,32 @@
           ]
         }
       },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ValueE29629DDD39E98F4",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
       "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety": {
         "enum": [
           "innocuous",
@@ -138997,6 +140945,32 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanPickleImportsItemSafety",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "innocuous",
+              "name": "Innocuous"
+            },
+            {
+              "value": "suspicious",
+              "name": "Suspicious"
+            },
+            {
+              "value": "dangerous",
+              "name": "Dangerous"
+            }
+          ]
+        }
+      },
+      "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel": {
+        "enum": [
+          "innocuous",
+          "suspicious",
+          "dangerous"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiDatasetsByNamespaceValueByRepoTreeByRevByPath200ResponseItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel",
           "modelAsString": false,
           "values": [
             {
@@ -163391,6 +165365,9 @@
         "timeout": {
           "type": "number"
         },
+        "pendingTimeout": {
+          "type": "number"
+        },
         "environment": {
           "$ref": "#/components/schemas/JobEnvironmentProperty"
         },
@@ -163691,6 +165668,7 @@
           "nebius",
           "parasail",
           "primeintellect",
+          "amazon-bedrock",
           "deepseek",
           "liquid",
           "mistral",
@@ -163811,6 +165789,10 @@
             {
               "value": "primeintellect",
               "name": "Primeintellect"
+            },
+            {
+              "value": "amazon-bedrock",
+              "name": "AmazonBedrock"
             },
             {
               "value": "deepseek",
@@ -185402,6 +187384,9 @@
         "type": {
           "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseItemType"
         },
+        "schedulingTimeoutSeconds": {
+          "type": "number"
+        },
         "owner": {
           "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseItemOwner"
         },
@@ -187633,6 +189618,9 @@
         "network": {
           "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseItemJobSpecNetwork"
         },
+        "schedulingTimeoutSeconds": {
+          "type": "number"
+        },
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseItemJobSpecResourceGroup"
         },
@@ -189189,6 +191177,7 @@
         "allennlp",
         "aneforge",
         "anemoi",
+        "antinet",
         "araclip",
         "asimov",
         "aviation-ner",
@@ -189285,6 +191274,7 @@
         "hermes",
         "holomotion",
         "hezar",
+        "hrx-loom",
         "htrflow",
         "hunyuan-dit",
         "hunyuan3d-2",
@@ -189352,6 +191342,7 @@
         "mlx",
         "mlx-image",
         "mlc-llm",
+        "mlpf",
         "model2vec",
         "mobilint",
         "montreal-forced-aligner",
@@ -189482,6 +191473,7 @@
         "wham",
         "whisperkit",
         "wilddet3d",
+        "yhatmodels",
         "yolov10",
         "yolov26",
         "zao-lib",
@@ -189525,6 +191517,10 @@
           {
             "value": "anemoi",
             "name": "Anemoi"
+          },
+          {
+            "value": "antinet",
+            "name": "Antinet"
           },
           {
             "value": "araclip",
@@ -189911,6 +191907,10 @@
             "name": "Hezar"
           },
           {
+            "value": "hrx-loom",
+            "name": "HrxLoom"
+          },
+          {
             "value": "htrflow",
             "name": "Htrflow"
           },
@@ -190177,6 +192177,10 @@
           {
             "value": "mlc-llm",
             "name": "MlcLlm"
+          },
+          {
+            "value": "mlpf",
+            "name": "Mlpf"
           },
           {
             "value": "model2vec",
@@ -190697,6 +192701,10 @@
           {
             "value": "wilddet3d",
             "name": "Wilddet3D"
+          },
+          {
+            "value": "yhatmodels",
+            "name": "Yhatmodels"
           },
           {
             "value": "yolov10",
@@ -191307,6 +193315,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -191374,6 +193383,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -191772,6 +193785,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -191839,6 +193853,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -191989,6 +194007,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -192056,6 +194075,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -192206,6 +194229,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -192273,6 +194297,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -192423,6 +194451,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -192490,6 +194519,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -192640,6 +194673,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -192707,6 +194741,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -192857,6 +194895,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -192924,6 +194963,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -193074,6 +195117,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -193141,6 +195185,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -193291,6 +195339,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -193358,6 +195407,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -193508,6 +195561,7 @@
         "nebius",
         "parasail",
         "primeintellect",
+        "amazon-bedrock",
         "deepseek",
         "liquid",
         "mistral",
@@ -193575,6 +195629,10 @@
           {
             "value": "primeintellect",
             "name": "Primeintellect"
+          },
+          {
+            "value": "amazon-bedrock",
+            "name": "AmazonBedrock"
           },
           {
             "value": "deepseek",
@@ -194645,6 +196703,7 @@
         "allennlp",
         "aneforge",
         "anemoi",
+        "antinet",
         "araclip",
         "asimov",
         "aviation-ner",
@@ -194741,6 +196800,7 @@
         "hermes",
         "holomotion",
         "hezar",
+        "hrx-loom",
         "htrflow",
         "hunyuan-dit",
         "hunyuan3d-2",
@@ -194808,6 +196868,7 @@
         "mlx",
         "mlx-image",
         "mlc-llm",
+        "mlpf",
         "model2vec",
         "mobilint",
         "montreal-forced-aligner",
@@ -194938,6 +196999,7 @@
         "wham",
         "whisperkit",
         "wilddet3d",
+        "yhatmodels",
         "yolov10",
         "yolov26",
         "zao-lib",
@@ -194981,6 +197043,10 @@
           {
             "value": "anemoi",
             "name": "Anemoi"
+          },
+          {
+            "value": "antinet",
+            "name": "Antinet"
           },
           {
             "value": "araclip",
@@ -195367,6 +197433,10 @@
             "name": "Hezar"
           },
           {
+            "value": "hrx-loom",
+            "name": "HrxLoom"
+          },
+          {
             "value": "htrflow",
             "name": "Htrflow"
           },
@@ -195633,6 +197703,10 @@
           {
             "value": "mlc-llm",
             "name": "MlcLlm"
+          },
+          {
+            "value": "mlpf",
+            "name": "Mlpf"
           },
           {
             "value": "model2vec",
@@ -196153,6 +198227,10 @@
           {
             "value": "wilddet3d",
             "name": "Wilddet3D"
+          },
+          {
+            "value": "yhatmodels",
+            "name": "Yhatmodels"
           },
           {
             "value": "yolov10",
@@ -197582,6 +199660,7 @@
         "allennlp",
         "aneforge",
         "anemoi",
+        "antinet",
         "araclip",
         "asimov",
         "aviation-ner",
@@ -197678,6 +199757,7 @@
         "hermes",
         "holomotion",
         "hezar",
+        "hrx-loom",
         "htrflow",
         "hunyuan-dit",
         "hunyuan3d-2",
@@ -197745,6 +199825,7 @@
         "mlx",
         "mlx-image",
         "mlc-llm",
+        "mlpf",
         "model2vec",
         "mobilint",
         "montreal-forced-aligner",
@@ -197875,6 +199956,7 @@
         "wham",
         "whisperkit",
         "wilddet3d",
+        "yhatmodels",
         "yolov10",
         "yolov26",
         "zao-lib",
@@ -197918,6 +200000,10 @@
           {
             "value": "anemoi",
             "name": "Anemoi"
+          },
+          {
+            "value": "antinet",
+            "name": "Antinet"
           },
           {
             "value": "araclip",
@@ -198304,6 +200390,10 @@
             "name": "Hezar"
           },
           {
+            "value": "hrx-loom",
+            "name": "HrxLoom"
+          },
+          {
             "value": "htrflow",
             "name": "Htrflow"
           },
@@ -198570,6 +200660,10 @@
           {
             "value": "mlc-llm",
             "name": "MlcLlm"
+          },
+          {
+            "value": "mlpf",
+            "name": "Mlpf"
           },
           {
             "value": "model2vec",
@@ -199090,6 +201184,10 @@
           {
             "value": "wilddet3d",
             "name": "Wilddet3D"
+          },
+          {
+            "value": "yhatmodels",
+            "name": "Yhatmodels"
           },
           {
             "value": "yolov10",

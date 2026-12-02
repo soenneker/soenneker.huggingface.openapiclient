@@ -29,6 +29,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("flavor") is { } nullNodeFlavor && nullNodeFlavor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Flavor = null;
             if (parseNode.GetChildNode("labels") is null) { _explicitNullValueLabels = default!; _explicitNullProperties?.Remove("labels"); }
             else if (parseNode.GetChildNode("labels") is { } nullNodeLabels && nullNodeLabels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Labels = null;
+            if (parseNode.GetChildNode("schedulingTimeoutSeconds") is null) { _explicitNullValueSchedulingTimeoutSeconds = default!; _explicitNullProperties?.Remove("schedulingTimeoutSeconds"); }
+            else if (parseNode.GetChildNode("schedulingTimeoutSeconds") is { } nullNodeSchedulingTimeoutSeconds && nullNodeSchedulingTimeoutSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SchedulingTimeoutSeconds = null;
             if (parseNode.GetChildNode("secrets") is null) { _explicitNullValueSecrets = default!; _explicitNullProperties?.Remove("secrets"); }
             else if (parseNode.GetChildNode("secrets") is { } nullNodeSecrets && nullNodeSecrets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secrets = null;
             if (parseNode.GetChildNode("spaceId") is null) { _explicitNullValueSpaceId = default!; _explicitNullProperties?.Remove("spaceId"); }
@@ -90,6 +92,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Labels Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Labels _explicitNullValueLabels = default!;
 #endif
+        /// <summary>Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).</summary>
+        public int? SchedulingTimeoutSeconds { get => _explicitNullValueSchedulingTimeoutSeconds; set { _explicitNullValueSchedulingTimeoutSeconds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schedulingTimeoutSeconds"); else _explicitNullProperties?.Remove("schedulingTimeoutSeconds"); } }
+        private int? _explicitNullValueSchedulingTimeoutSeconds = default!;
         /// <summary>The secrets property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -129,7 +134,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "arguments", n => { Arguments = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "command", n => { Command = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -137,6 +142,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
                 { "environment", n => { Environment = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Environment>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Environment.CreateFromDiscriminatorValue); } },
                 { "flavor", n => { Flavor = n.GetEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Flavor>(); } },
                 { "labels", n => { Labels = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Labels>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Labels.CreateFromDiscriminatorValue); } },
+                { "schedulingTimeoutSeconds", n => { SchedulingTimeoutSeconds = n.GetIntValue(); } },
                 { "secrets", n => { Secrets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "spaceId", n => { SpaceId = n.GetStringValue(); } },
                 { "timeoutSeconds", n => { TimeoutSeconds = n.GetLongValue(); } },
@@ -155,6 +161,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Environment>("environment", Environment);
             writer.WriteEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Flavor>("flavor", Flavor);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiSettingsWebhooks200ResponseItemJobOneOf1Labels>("labels", Labels);
+            writer.WriteIntValue("schedulingTimeoutSeconds", SchedulingTimeoutSeconds);
             writer.WriteCollectionOfPrimitiveValues<string>("secrets", Secrets);
             writer.WriteStringValue("spaceId", SpaceId);
             writer.WriteLongValue("timeoutSeconds", TimeoutSeconds);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
