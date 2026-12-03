@@ -19,6 +19,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("accelerator") is null) { _explicitNullValueAccelerator = default!; _explicitNullProperties?.Remove("accelerator"); }
             else if (parseNode.GetChildNode("accelerator") is { } nullNodeAccelerator && nullNodeAccelerator.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Accelerator = null;
+            if (parseNode.GetChildNode("availability") is null) { _explicitNullValueAvailability = default!; _explicitNullProperties?.Remove("availability"); }
+            else if (parseNode.GetChildNode("availability") is { } nullNodeAvailability && nullNodeAvailability.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Availability = null;
             if (parseNode.GetChildNode("cpu") is null) { _explicitNullValueCpu = default!; _explicitNullProperties?.Remove("cpu"); }
             else if (parseNode.GetChildNode("cpu") is { } nullNodeCpu && nullNodeCpu.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cpu = null;
             if (parseNode.GetChildNode("ephemeralStorage") is null) { _explicitNullValueEphemeralStorage = default!; _explicitNullProperties?.Remove("ephemeralStorage"); }
@@ -47,6 +49,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseSchemaItemAccelerator Accelerator { get => _explicitNullValueAccelerator; set { _explicitNullValueAccelerator = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accelerator"); else _explicitNullProperties?.Remove("accelerator"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseSchemaItemAccelerator _explicitNullValueAccelerator = default!;
 #endif
+        /// <summary>Whether a job submitted now would get this hardware soon. Absent when unknown.</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseItemAvailability? Availability { get => _explicitNullValueAvailability; set { _explicitNullValueAvailability = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("availability"); else _explicitNullProperties?.Remove("availability"); } }
+        private global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseItemAvailability? _explicitNullValueAvailability = default!;
         /// <summary>The cpu property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -129,9 +134,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "accelerator", n => { Accelerator = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseSchemaItemAccelerator>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseSchemaItemAccelerator.CreateFromDiscriminatorValue); } },
+                { "availability", n => { Availability = n.GetEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseItemAvailability>(); } },
                 { "cpu", n => { Cpu = n.GetStringValue(); } },
                 { "ephemeralStorage", n => { EphemeralStorage = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -150,6 +156,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseSchemaItemAccelerator>("accelerator", Accelerator);
+            writer.WriteEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiJobsHardware200ResponseItemAvailability>("availability", Availability);
             writer.WriteStringValue("cpu", Cpu);
             writer.WriteStringValue("ephemeralStorage", EphemeralStorage);
             writer.WriteStringValue("name", Name);

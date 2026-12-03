@@ -112,6 +112,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         Parasail,
         #pragma warning restore CS1591
+        [EnumMember(Value = "perplexity")]
+        #pragma warning disable CS1591
+        Perplexity,
+        #pragma warning restore CS1591
         [EnumMember(Value = "primeintellect")]
         #pragma warning disable CS1591
         Primeintellect,

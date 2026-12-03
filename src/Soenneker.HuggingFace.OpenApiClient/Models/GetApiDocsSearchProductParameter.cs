@@ -104,6 +104,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         ContextCourse,
         #pragma warning restore CS1591
+        [EnumMember(Value = "training-agents-course")]
+        #pragma warning disable CS1591
+        TrainingAgentsCourse,
+        #pragma warning restore CS1591
         [EnumMember(Value = "robotics-course")]
         #pragma warning disable CS1591
         RoboticsCourse,

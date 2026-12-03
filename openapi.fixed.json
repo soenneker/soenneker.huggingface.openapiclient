@@ -6383,7 +6383,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-02T13:20:13.095Z"
+              "default": "2026-12-03T15:56:54.108Z"
             }
           }
         ],
@@ -6435,7 +6435,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-02T13:20:13.095Z"
+              "default": "2026-12-03T15:56:54.108Z"
             }
           }
         ],
@@ -6487,7 +6487,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-02T13:20:13.096Z"
+              "default": "2026-12-03T15:56:54.109Z"
             }
           },
           {
@@ -6773,7 +6773,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-02T13:20:13.095Z"
+              "default": "2026-12-03T15:56:54.108Z"
             }
           }
         ],
@@ -21965,6 +21965,15 @@
         "summary": "Get job hardware",
         "description": "Get available job hardware",
         "operationId": "GetApiJobsHardware",
+        "parameters": [
+          {
+            "name": "arch",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/GetApiJobsHardwareArchParameter"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Available job hardware (public only)",
@@ -24801,6 +24810,9 @@
             "items": {
               "$ref": "#/components/schemas/PostApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponsePermissionsItem"
             }
+          },
+          "disabled": {
+            "$ref": "#/components/schemas/PostApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseDisabled"
           }
         },
         "additionalProperties": false
@@ -29801,6 +29813,9 @@
             "items": {
               "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponsePermissionsItem"
             }
+          },
+          "disabled": {
+            "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseDisabled"
           }
         },
         "additionalProperties": false
@@ -34803,6 +34818,7 @@
             "coreweave",
             "nebius",
             "parasail",
+            "perplexity",
             "primeintellect",
             "amazon-bedrock",
             "deepseek",
@@ -34921,6 +34937,10 @@
               {
                 "value": "parasail",
                 "name": "Parasail"
+              },
+              {
+                "value": "perplexity",
+                "name": "Perplexity"
               },
               {
                 "value": "primeintellect",
@@ -38970,6 +38990,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -39087,6 +39108,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -44027,6 +44052,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -44144,6 +44170,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -44369,6 +44399,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -44486,6 +44517,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -44768,6 +44803,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -44885,6 +44921,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -45145,6 +45185,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -45262,6 +45303,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -45544,6 +45589,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -45661,6 +45707,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -45921,6 +45971,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -46038,6 +46089,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -46298,6 +46353,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -46415,6 +46471,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -46675,6 +46735,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -46792,6 +46853,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -48462,6 +48527,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -48579,6 +48645,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -50776,6 +50846,18 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/PostApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseClaimsAdditionalProperties"
         }
+      },
+      "PostApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseDisabled": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/LockoutReason"
+          }
+        },
+        "additionalProperties": false
       },
       "PutApiOrganizationsByNameMembersByUsernameRoleRequestResourceGroupsItem": {
         "required": [
@@ -53937,6 +54019,18 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseClaimsAdditionalProperties"
         }
+      },
+      "PostApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseDisabled": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/LockoutReason"
+          }
+        },
+        "additionalProperties": false
       },
       "GetApiModelsByNamespaceValueByRepoScan200ResponseFilesWithIssuesItem": {
         "required": [
@@ -58789,6 +58883,9 @@
             "items": {
               "$ref": "#/components/schemas/GetApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseItemPermissionsItem"
             }
+          },
+          "disabled": {
+            "$ref": "#/components/schemas/GetApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseSchemaItemDisabled"
           }
         },
         "additionalProperties": false,
@@ -59572,6 +59669,9 @@
             "items": {
               "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseItemPermissionsItem"
             }
+          },
+          "disabled": {
+            "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseSchemaItemDisabled"
           }
         },
         "additionalProperties": false,
@@ -60612,6 +60712,9 @@
           },
           "unitLabel": {
             "type": "string"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/GetApiJobsHardware200ResponseItemAvailability"
           }
         },
         "additionalProperties": false
@@ -75478,6 +75581,18 @@
           "$ref": "#/components/schemas/GetApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseItemClaimsAdditionalProperties"
         }
       },
+      "GetApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseSchemaItemDisabled": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/LockoutReason"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiOrganizationsByNameScimV2ResourceTypes200ResponseSchemaItemMeta": {
         "required": [
           "resourceType",
@@ -75979,6 +76094,18 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseItemClaimsAdditionalProperties"
         }
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseSchemaItemDisabled": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/LockoutReason"
+          }
+        },
+        "additionalProperties": false
       },
       "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseSchemaItemLfs": {
         "required": [
@@ -110063,6 +110190,22 @@
           ]
         }
       },
+      "LockoutReason": {
+        "enum": [
+          "lockout"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LockoutReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "lockout",
+              "name": "Lockout"
+            }
+          ]
+        }
+      },
       "GetApiOrganizationsByNameMembers200ResponseItemType": {
         "enum": [
           "user"
@@ -112684,6 +112827,33 @@
             {
               "value": "directory",
               "name": "Directory"
+            }
+          ]
+        }
+      },
+      "GetApiJobsHardware200ResponseItemAvailability": {
+        "enum": [
+          "available",
+          "low",
+          "not_available"
+        ],
+        "type": "string",
+        "description": "Whether a job submitted now would get this hardware soon. Absent when unknown.",
+        "x-ms-enum": {
+          "name": "GetApiJobsHardware200ResponseItemAvailability",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "available",
+              "name": "Available"
+            },
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "not_available",
+              "name": "NotAvailable"
             }
           ]
         }
@@ -141626,6 +141796,7 @@
           "tokenizers",
           "llm-course",
           "context-course",
+          "training-agents-course",
           "robotics-course",
           "mcp-course",
           "smol-course",
@@ -141764,6 +141935,10 @@
             {
               "value": "context-course",
               "name": "ContextCourse"
+            },
+            {
+              "value": "training-agents-course",
+              "name": "TrainingAgentsCourse"
             },
             {
               "value": "robotics-course",
@@ -144000,6 +144175,28 @@
             {
               "value": "desc",
               "name": "Desc"
+            }
+          ]
+        }
+      },
+      "GetApiJobsHardwareArchParameter": {
+        "enum": [
+          "amd64",
+          "arm64"
+        ],
+        "type": "string",
+        "description": "CPU architecture of the job, for \u0060availability\u0060",
+        "x-ms-enum": {
+          "name": "GetApiJobsHardwareArchParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "amd64",
+              "name": "Amd64"
+            },
+            {
+              "value": "arm64",
+              "name": "Arm64"
             }
           ]
         }
@@ -165667,6 +165864,7 @@
           "coreweave",
           "nebius",
           "parasail",
+          "perplexity",
           "primeintellect",
           "amazon-bedrock",
           "deepseek",
@@ -165785,6 +165983,10 @@
             {
               "value": "parasail",
               "name": "Parasail"
+            },
+            {
+              "value": "perplexity",
+              "name": "Perplexity"
             },
             {
               "value": "primeintellect",
@@ -185469,6 +185671,9 @@
           "items": {
             "$ref": "#/components/schemas/GetApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseItemPermissionsItem"
           }
+        },
+        "disabled": {
+          "$ref": "#/components/schemas/GetApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseItemDisabled"
         }
       },
       "additionalProperties": false,
@@ -186252,6 +186457,9 @@
           "items": {
             "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseItemPermissionsItem"
           }
+        },
+        "disabled": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseItemDisabled"
         }
       },
       "additionalProperties": false,
@@ -187292,6 +187500,9 @@
         },
         "unitLabel": {
           "type": "string"
+        },
+        "availability": {
+          "$ref": "#/components/schemas/GetApiJobsHardware200ResponseItemAvailability"
         }
       },
       "additionalProperties": false
@@ -187885,6 +188096,18 @@
         "$ref": "#/components/schemas/GetApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseItemClaimsAdditionalProperties"
       }
     },
+    "GetApiOrganizationsByNameServiceAccountsByServiceAccountIdTrustedPublishers200ResponseItemDisabled": {
+      "required": [
+        "reason"
+      ],
+      "type": "object",
+      "properties": {
+        "reason": {
+          "$ref": "#/components/schemas/LockoutReason"
+        }
+      },
+      "additionalProperties": false
+    },
     "GetApiOrganizationsByNameScimV2ResourceTypes200ResponseItemMeta": {
       "required": [
         "resourceType",
@@ -188386,6 +188609,18 @@
       "additionalProperties": {
         "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseItemClaimsAdditionalProperties"
       }
+    },
+    "GetApiByRepoTypeByNamespaceValueByRepoSettingsTrustedPublishers200ResponseItemDisabled": {
+      "required": [
+        "reason"
+      ],
+      "type": "object",
+      "properties": {
+        "reason": {
+          "$ref": "#/components/schemas/LockoutReason"
+        }
+      },
+      "additionalProperties": false
     },
     "GetApiModelsByNamespaceValueByRepoTreeByRevByPath200ResponseItemLfs": {
       "required": [
@@ -193314,6 +193549,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -193379,6 +193615,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -193784,6 +194024,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -193849,6 +194090,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -194006,6 +194251,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -194071,6 +194317,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -194228,6 +194478,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -194293,6 +194544,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -194450,6 +194705,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -194515,6 +194771,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -194672,6 +194932,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -194737,6 +194998,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -194894,6 +195159,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -194959,6 +195225,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -195116,6 +195386,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -195181,6 +195452,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -195338,6 +195613,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -195403,6 +195679,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
@@ -195560,6 +195840,7 @@
         "coreweave",
         "nebius",
         "parasail",
+        "perplexity",
         "primeintellect",
         "amazon-bedrock",
         "deepseek",
@@ -195625,6 +195906,10 @@
           {
             "value": "parasail",
             "name": "Parasail"
+          },
+          {
+            "value": "perplexity",
+            "name": "Perplexity"
           },
           {
             "value": "primeintellect",
