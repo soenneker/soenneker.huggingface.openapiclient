@@ -8,6 +8,7 @@ using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Billing;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Members;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.ResourceGroups;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Scim;
+using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.ScimGroups;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.ScimProvisioning;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.ServiceAccounts;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings;
@@ -53,6 +54,11 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item
         public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Scim.ScimRequestBuilder Scim
         {
             get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Scim.ScimRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The scimGroups property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.ScimGroups.ScimGroupsRequestBuilder ScimGroups
+        {
+            get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.ScimGroups.ScimGroupsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The scimProvisioning property</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.ScimProvisioning.ScimProvisioningRequestBuilder ScimProvisioning

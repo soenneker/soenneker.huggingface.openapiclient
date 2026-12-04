@@ -1416,6 +1416,137 @@
         }
       }
     },
+    "/api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}": {
+      "put": {
+        "tags": [
+          "resource-groups"
+        ],
+        "summary": "Link SCIM group",
+        "description": "Link a SCIM group to a resource group with the given role, or change the role of an existing link. Members of the SCIM group are added to the resource group, which then stays in sync with the SCIM group\u0027s members.\n\nA resource group must have no members and auto-join disabled when it\u0027s first linked. The SCIM group id is the \u0060id\u0060 returned by the SCIM \u0060/Groups\u0060 endpoints.",
+        "operationId": "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "groupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceGroupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupIdRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resource groups linked to the SCIM group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "resource-groups"
+        ],
+        "summary": "Unlink SCIM group",
+        "description": "Unlink a SCIM group from a resource group. Members of the SCIM group are removed from the resource group, unless another linked SCIM group still maps them to it.",
+        "operationId": "DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "groupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceGroupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource groups linked to the SCIM group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
     "/api/organizations/{name}/settings/sso/credentials": {
       "put": {
         "tags": [
@@ -6383,7 +6514,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-03T15:56:54.108Z"
+              "default": "2026-12-04T21:45:09.725Z"
             }
           }
         ],
@@ -6435,7 +6566,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-03T15:56:54.108Z"
+              "default": "2026-12-04T21:45:09.725Z"
             }
           }
         ],
@@ -6487,7 +6618,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-03T15:56:54.109Z"
+              "default": "2026-12-04T21:45:09.726Z"
             }
           },
           {
@@ -6773,7 +6904,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-03T15:56:54.108Z"
+              "default": "2026-12-04T21:45:09.725Z"
             }
           }
         ],
@@ -23620,6 +23751,18 @@
         },
         "additionalProperties": false
       },
+      "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupIdRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupIdRequestRole"
+          }
+        }
+      },
       "PutApiOrganizationsByNameSettingsSsoCredentialsRequest": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "anyOf": [
@@ -33169,6 +33312,11 @@
               }
             ]
           },
+          "description": {
+            "maxLength": 500,
+            "type": "string",
+            "description": "Free-text description. An empty string removes it."
+          },
           "cdnRegions": {
             "type": "array",
             "items": {
@@ -33183,6 +33331,11 @@
         "properties": {
           "private": {
             "type": "boolean"
+          },
+          "description": {
+            "maxLength": 500,
+            "type": "string",
+            "description": "Free-text description. An empty string removes it."
           },
           "cdnRegions": {
             "type": "array",
@@ -33207,6 +33360,11 @@
               }
             ]
           },
+          "description": {
+            "maxLength": 500,
+            "type": "string",
+            "description": "Free-text description. An empty string removes it."
+          },
           "cdnRegions": {
             "type": "array",
             "items": {
@@ -33221,6 +33379,11 @@
         "properties": {
           "private": {
             "type": "boolean"
+          },
+          "description": {
+            "maxLength": 500,
+            "type": "string",
+            "description": "Free-text description. An empty string removes it."
           },
           "cdnRegions": {
             "type": "array",
@@ -35005,6 +35168,20 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsRepositories200ResponseSchemaItem"
+        }
+      },
+      "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseSchemaItem"
+        }
+      },
+      "DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseSchemaItem"
         }
       },
       "PutApiOrganizationsByNameSettingsSsoCredentials200ResponseSchema": {
@@ -58662,6 +58839,46 @@
           },
           "storagePercent": {
             "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseSchemaItem": {
+        "required": [
+          "id",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 24,
+            "minLength": 24,
+            "pattern": "^[0-9a-f]{24}$",
+            "type": "string",
+            "description": "A hex string of 24 characters representing an ObjectId."
+          },
+          "role": {
+            "$ref": "#/components/schemas/PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItemRole"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseSchemaItem": {
+        "required": [
+          "id",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 24,
+            "minLength": 24,
+            "pattern": "^[0-9a-f]{24}$",
+            "type": "string",
+            "description": "A hex string of 24 characters representing an ObjectId."
+          },
+          "role": {
+            "$ref": "#/components/schemas/DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItemRole"
           }
         },
         "additionalProperties": false
@@ -83956,6 +84173,47 @@
           ]
         }
       },
+      "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupIdRequestRole": {
+        "enum": [
+          "admin",
+          "write",
+          "contributor",
+          "read",
+          "no_access",
+          "inherit"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupIdRequestRole",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "write",
+              "name": "Write"
+            },
+            {
+              "value": "contributor",
+              "name": "Contributor"
+            },
+            {
+              "value": "read",
+              "name": "Read"
+            },
+            {
+              "value": "no_access",
+              "name": "NoAccess"
+            },
+            {
+              "value": "inherit",
+              "name": "Inherit"
+            }
+          ]
+        }
+      },
       "PostApiOrganizationsByNameResourceGroupsByResourceGroupIdInviteRequestRole": {
         "enum": [
           "read",
@@ -108166,6 +108424,88 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            }
+          ]
+        }
+      },
+      "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItemRole": {
+        "enum": [
+          "admin",
+          "write",
+          "contributor",
+          "read",
+          "no_access",
+          "inherit"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItemRole",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "write",
+              "name": "Write"
+            },
+            {
+              "value": "contributor",
+              "name": "Contributor"
+            },
+            {
+              "value": "read",
+              "name": "Read"
+            },
+            {
+              "value": "no_access",
+              "name": "NoAccess"
+            },
+            {
+              "value": "inherit",
+              "name": "Inherit"
+            }
+          ]
+        }
+      },
+      "DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItemRole": {
+        "enum": [
+          "admin",
+          "write",
+          "contributor",
+          "read",
+          "no_access",
+          "inherit"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItemRole",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "write",
+              "name": "Write"
+            },
+            {
+              "value": "contributor",
+              "name": "Contributor"
+            },
+            {
+              "value": "read",
+              "name": "Read"
+            },
+            {
+              "value": "no_access",
+              "name": "NoAccess"
+            },
+            {
+              "value": "inherit",
+              "name": "Inherit"
             }
           ]
         }
@@ -166053,6 +166393,20 @@
         "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsRepositories200ResponseItem"
       }
     },
+    "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItem"
+      }
+    },
+    "DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItem"
+      }
+    },
     "PutApiOrganizationsByNameSettingsSsoCredentials200Response": {
       "$schema": "https://json-schema.org/draft/2020-12/schema"
     },
@@ -185450,6 +185804,46 @@
         },
         "storagePercent": {
           "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItem": {
+      "required": [
+        "id",
+        "role"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "maxLength": 24,
+          "minLength": 24,
+          "pattern": "^[0-9a-f]{24}$",
+          "type": "string",
+          "description": "A hex string of 24 characters representing an ObjectId."
+        },
+        "role": {
+          "$ref": "#/components/schemas/PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItemRole"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItem": {
+      "required": [
+        "id",
+        "role"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "maxLength": 24,
+          "minLength": 24,
+          "pattern": "^[0-9a-f]{24}$",
+          "type": "string",
+          "description": "A hex string of 24 characters representing an ObjectId."
+        },
+        "role": {
+          "$ref": "#/components/schemas/DeleteApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupId200ResponseItemRole"
         }
       },
       "additionalProperties": false

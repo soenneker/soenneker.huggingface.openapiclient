@@ -19,6 +19,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("cdnRegions") is null) { _explicitNullValueCdnRegions = default!; _explicitNullProperties?.Remove("cdnRegions"); }
             else if (parseNode.GetChildNode("cdnRegions") is { } nullNodeCdnRegions && nullNodeCdnRegions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CdnRegions = null;
+            if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
+            else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("private") is null) { _explicitNullValuePrivate = default!; _explicitNullProperties?.Remove("private"); }
             else if (parseNode.GetChildNode("private") is { } nullNodePrivate && nullNodePrivate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Private = null;
         }
@@ -32,6 +34,16 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
 #else
         public List<global::Soenneker.HuggingFace.OpenApiClient.Models.PutApiBucketsByNamespaceValueByRepoSettings200ResponseCdnRegionsItem> CdnRegions { get => _explicitNullValueCdnRegions; set { _explicitNullValueCdnRegions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cdnRegions"); else _explicitNullProperties?.Remove("cdnRegions"); } }
         private List<global::Soenneker.HuggingFace.OpenApiClient.Models.PutApiBucketsByNamespaceValueByRepoSettings200ResponseCdnRegionsItem> _explicitNullValueCdnRegions = default!;
+#endif
+        /// <summary>Free-text description. An empty string removes it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
+        private string? _explicitNullValueDescription = default!;
+#nullable restore
+#else
+        public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
+        private string _explicitNullValueDescription = default!;
 #endif
         /// <summary>The private property</summary>
         public bool? Private { get => _explicitNullValuePrivate; set { _explicitNullValuePrivate = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("private"); else _explicitNullProperties?.Remove("private"); } }
@@ -55,6 +67,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "cdnRegions", n => { CdnRegions = n.GetCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.PutApiBucketsByNamespaceValueByRepoSettings200ResponseCdnRegionsItem>(global::Soenneker.HuggingFace.OpenApiClient.Models.PutApiBucketsByNamespaceValueByRepoSettings200ResponseCdnRegionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "private", n => { Private = n.GetBoolValue(); } },
             };
         }
@@ -66,6 +79,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.PutApiBucketsByNamespaceValueByRepoSettings200ResponseCdnRegionsItem>("cdnRegions", CdnRegions);
+            writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("private", Private);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
