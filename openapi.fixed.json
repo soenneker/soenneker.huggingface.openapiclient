@@ -1345,6 +1345,232 @@
         ]
       }
     },
+    "/api/organizations/{name}/settings/oauth-apps": {
+      "get": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "OAuth app approvals",
+        "description": "List the organization\u0027s OAuth app requests and decisions, newest first.",
+        "operationId": "GetApiOrganizationsByNameSettingsOAuthApps",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "maxLength": 24,
+              "minLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string",
+              "description": "Pagination cursor from the \u0060Link\u0060 header"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OAuth app approvals of the organization",
+            "headers": {
+              "Link": {
+                "description": "Link header for pagination, can contain a \u0060rel=\u0022next\u0022\u0060 link",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/oauth-apps/{appId}/approve": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Approve OAuth app",
+        "description": "Approve the OAuth app. Members who picked the organization when they authorized the app get their rights there on their next request, without authorizing it again.",
+        "operationId": "PostApiOrganizationsByNameSettingsOAuthAppsByAppIdApprove",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/oauth-apps/{appId}/deny": {
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Deny OAuth app",
+        "description": "Deny the OAuth app. Its tokens lose their rights in the organization on the next request and keep working everywhere else.",
+        "operationId": "PostApiOrganizationsByNameSettingsOAuthAppsByAppIdDeny",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
     "/api/organizations/{name}/settings/repositories": {
       "get": {
         "tags": [
@@ -2587,6 +2813,133 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PostApiOrganizationsByNameResourceGroupsSettings200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/publisher/blog-analytics/export": {
+      "get": {
+        "tags": [
+          "orgs",
+          "blogs"
+        ],
+        "summary": "Export blog analytics",
+        "description": "Download the daily views of the organization\u0027s published blog posts over the last 90 days as a CSV file, with the columns \u0060blogTitle,blogUrl,publishedAt,date,humanViews,humanVisitors,agentViews\u0060.",
+        "operationId": "GetApiOrganizationsByNameSettingsPublisherBlogAnalyticsExport",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The CSV report",
+            "headers": {
+              "Content-Disposition": {
+                "description": "The filename of the report",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsPublisherBlogAnalyticsExport200ResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/publisher/analytics/export": {
+      "get": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Export repo analytics",
+        "description": "Download the daily download counts of the organization\u0027s models and datasets as a CSV file, with the columns \u0060repoType,repoName,total,timestamp,downloads\u0060.",
+        "operationId": "GetApiOrganizationsByNameSettingsPublisherAnalyticsExport",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publicOnly",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Only include public repositories"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The CSV report",
+            "headers": {
+              "Content-Disposition": {
+                "description": "The filename of the report",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsPublisherAnalyticsExport200ResponseSchema"
                 }
               }
             }
@@ -5467,9 +5820,26 @@
             "in": "query",
             "required": true,
             "schema": {
-              "minLength": 1,
+              "description": "Registry service identifier, as in the registry\u0027s challenge \u2014 placed in the JWT \u0060aud\u0060 claim.",
+              "enum": [
+                "container_registry",
+                "https://cr.hf.co"
+              ],
               "type": "string",
-              "description": "Registry service identifier \u2014 placed in the JWT \u0060aud\u0060 claim."
+              "x-ms-enum": {
+                "name": "Service",
+                "modelAsString": false,
+                "values": [
+                  {
+                    "value": "container_registry",
+                    "name": "ContainerRegistry"
+                  },
+                  {
+                    "value": "https://cr.hf.co",
+                    "name": "HttpsColonSlashSlashCrHfCo"
+                  }
+                ]
+              }
             }
           },
           {
@@ -6514,7 +6884,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-05T23:07:55.911Z"
+              "default": "2026-12-07T15:55:43.882Z"
             }
           }
         ],
@@ -6566,7 +6936,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-05T23:07:55.911Z"
+              "default": "2026-12-07T15:55:43.883Z"
             }
           }
         ],
@@ -6618,7 +6988,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-05T23:07:55.912Z"
+              "default": "2026-12-07T15:55:43.884Z"
             }
           },
           {
@@ -6904,7 +7274,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-05T23:07:55.911Z"
+              "default": "2026-12-07T15:55:43.883Z"
             }
           }
         ],
@@ -35163,6 +35533,13 @@
           "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsTokens200ResponseSchemaItem"
         }
       },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchemaItem"
+        }
+      },
       "GetApiOrganizationsByNameSettingsRepositories200ResponseSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "array",
@@ -35207,6 +35584,14 @@
         "items": {
           "$ref": "#/components/schemas/GetApiOrganizationsByNameResourceGroups200ResponseSchemaItem"
         }
+      },
+      "GetApiOrganizationsByNameSettingsPublisherBlogAnalyticsExport200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "string"
+      },
+      "GetApiOrganizationsByNameSettingsPublisherAnalyticsExport200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "string"
       },
       "GetApiOrganizationsByNameServiceAccounts200ResponseSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -58811,6 +59196,29 @@
         },
         "additionalProperties": false
       },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchemaItem": {
+        "required": [
+          "app",
+          "status",
+          "requested"
+        ],
+        "type": "object",
+        "properties": {
+          "app": {
+            "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchemaItemApp"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemStatus"
+          },
+          "requested": {
+            "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchemaItemRequested"
+          },
+          "decided": {
+            "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchemaItemDecided"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiOrganizationsByNameSettingsRepositories200ResponseSchemaItem": {
         "required": [
           "id",
@@ -75455,6 +75863,77 @@
         "additionalProperties": false,
         "description": "Permissions carried by a \u0060fineGrained\u0060 token, narrowed to those that bear on the organization. Absent on \u0060read\u0060 and \u0060write\u0060 tokens, whose access is not expressed as a permission list, and never covering the account-wide permissions the token may hold elsewhere"
       },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchemaItemApp": {
+        "required": [
+          "id",
+          "clientId",
+          "scope"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 24,
+            "minLength": 24,
+            "pattern": "^[0-9a-f]{24}$",
+            "type": "string",
+            "description": "A hex string of 24 characters representing an ObjectId."
+          },
+          "name": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "logoUrl": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemAppScopeItem"
+            },
+            "description": "Scopes the app can ask members for"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchemaItemRequested": {
+        "required": [
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "by": {
+            "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemRequestedBy"
+          },
+          "at": {
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseSchemaItemDecided": {
+        "required": [
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "by": {
+            "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemDecidedBy"
+          },
+          "at": {
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiOrganizationsByNameAuditLogExport200ResponseSchemaItemLocation": {
         "required": [
           "formatted"
@@ -80172,6 +80651,48 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemRequestedBy": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Unset if the user was deleted"
+      },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemDecidedBy": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Unset if the user was deleted"
       },
       "GetApiOrganizationsByNameResourceGroupsByResourceGroupIdInvitations200ResponseItemAuthorOrgsItem": {
         "required": [
@@ -108361,6 +108882,32 @@
           ]
         }
       },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemStatus": {
+        "enum": [
+          "pending",
+          "approved",
+          "denied"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "approved",
+              "name": "Approved"
+            },
+            {
+              "value": "denied",
+              "name": "Denied"
+            }
+          ]
+        }
+      },
       "GetApiOrganizationsByNameSettingsRepositories200ResponseItemType": {
         "enum": [
           "dataset",
@@ -108582,6 +109129,11 @@
           "org.token_approval.authorization_request.denied",
           "org.token_repo_scope.enabled",
           "org.token_repo_scope.disabled",
+          "org.oauth_app_approval.enabled",
+          "org.oauth_app_approval.disabled",
+          "org.oauth_app_approval.requested",
+          "org.oauth_app_approval.approved",
+          "org.oauth_app_approval.denied",
           "org.audit_log.export",
           "org.repo_analytics.export",
           "org.blog_analytics.export",
@@ -108940,6 +109492,26 @@
             {
               "value": "org.token_repo_scope.disabled",
               "name": "OrgTokenRepoScopeDisabled"
+            },
+            {
+              "value": "org.oauth_app_approval.enabled",
+              "name": "OrgOAuthAppApprovalEnabled"
+            },
+            {
+              "value": "org.oauth_app_approval.disabled",
+              "name": "OrgOAuthAppApprovalDisabled"
+            },
+            {
+              "value": "org.oauth_app_approval.requested",
+              "name": "OrgOAuthAppApprovalRequested"
+            },
+            {
+              "value": "org.oauth_app_approval.approved",
+              "name": "OrgOAuthAppApprovalApproved"
+            },
+            {
+              "value": "org.oauth_app_approval.denied",
+              "name": "OrgOAuthAppApprovalDenied"
             },
             {
               "value": "org.audit_log.export",
@@ -110854,7 +111426,8 @@
           "token-policy",
           "token-revoked",
           "sso",
-          "ip"
+          "ip",
+          "oauth-app-policy"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -110880,6 +111453,10 @@
             {
               "value": "ip",
               "name": "Ip"
+            },
+            {
+              "value": "oauth-app-policy",
+              "name": "OAuthAppPolicy"
             }
           ]
         }
@@ -110978,7 +111555,8 @@
           "token-policy",
           "token-revoked",
           "sso",
-          "ip"
+          "ip",
+          "oauth-app-policy"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -111004,6 +111582,10 @@
             {
               "value": "ip",
               "name": "Ip"
+            },
+            {
+              "value": "oauth-app-policy",
+              "name": "OAuthAppPolicy"
             }
           ]
         }
@@ -115012,7 +115594,8 @@
           "token-policy",
           "token-revoked",
           "sso",
-          "ip"
+          "ip",
+          "oauth-app-policy"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -115038,6 +115621,10 @@
             {
               "value": "ip",
               "name": "Ip"
+            },
+            {
+              "value": "oauth-app-policy",
+              "name": "OAuthAppPolicy"
             }
           ]
         }
@@ -130094,6 +130681,132 @@
           ]
         }
       },
+      "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemAppScopeItem": {
+        "enum": [
+          "openid",
+          "profile",
+          "email",
+          "read-repos",
+          "gated-repos",
+          "request-gated-repos",
+          "contribute-repos",
+          "write-repos",
+          "manage-repos",
+          "manage-repos:containers",
+          "read-mcp",
+          "read-collections",
+          "write-collections",
+          "write-discussions",
+          "read-billing",
+          "read-memberships",
+          "inference-api",
+          "jobs",
+          "read-endpoints",
+          "write-endpoints",
+          "webhooks",
+          "read-network-security",
+          "write-network-security"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemAppScopeItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "openid",
+              "name": "Openid"
+            },
+            {
+              "value": "profile",
+              "name": "Profile"
+            },
+            {
+              "value": "email",
+              "name": "Email"
+            },
+            {
+              "value": "read-repos",
+              "name": "ReadRepos"
+            },
+            {
+              "value": "gated-repos",
+              "name": "GatedRepos"
+            },
+            {
+              "value": "request-gated-repos",
+              "name": "RequestGatedRepos"
+            },
+            {
+              "value": "contribute-repos",
+              "name": "ContributeRepos"
+            },
+            {
+              "value": "write-repos",
+              "name": "WriteRepos"
+            },
+            {
+              "value": "manage-repos",
+              "name": "ManageRepos"
+            },
+            {
+              "value": "manage-repos:containers",
+              "name": "ManageReposColonContainers"
+            },
+            {
+              "value": "read-mcp",
+              "name": "ReadMcp"
+            },
+            {
+              "value": "read-collections",
+              "name": "ReadCollections"
+            },
+            {
+              "value": "write-collections",
+              "name": "WriteCollections"
+            },
+            {
+              "value": "write-discussions",
+              "name": "WriteDiscussions"
+            },
+            {
+              "value": "read-billing",
+              "name": "ReadBilling"
+            },
+            {
+              "value": "read-memberships",
+              "name": "ReadMemberships"
+            },
+            {
+              "value": "inference-api",
+              "name": "InferenceApi"
+            },
+            {
+              "value": "jobs",
+              "name": "Jobs"
+            },
+            {
+              "value": "read-endpoints",
+              "name": "ReadEndpoints"
+            },
+            {
+              "value": "write-endpoints",
+              "name": "WriteEndpoints"
+            },
+            {
+              "value": "webhooks",
+              "name": "Webhooks"
+            },
+            {
+              "value": "read-network-security",
+              "name": "ReadNetworkSecurity"
+            },
+            {
+              "value": "write-network-security",
+              "name": "WriteNetworkSecurity"
+            }
+          ]
+        }
+      },
       "GetApiOrganizationsByNameAuditLogExport200ResponseItemAuthorType": {
         "enum": [
           "user",
@@ -136301,6 +137014,7 @@
           "org.members.write",
           "org.networkSecurity.read",
           "org.networkSecurity.write",
+          "org.oauthApps.write",
           "org.analytics.read",
           "org.repos.read",
           "org.auditLog.write",
@@ -136581,6 +137295,10 @@
             {
               "value": "org.networkSecurity.write",
               "name": "OrgNetworkSecurityWrite"
+            },
+            {
+              "value": "org.oauthApps.write",
+              "name": "OrgOAuthAppsWrite"
             },
             {
               "value": "org.analytics.read",
@@ -166386,6 +167104,13 @@
         "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsTokens200ResponseItem"
       }
     },
+    "GetApiOrganizationsByNameSettingsOAuthApps200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItem"
+      }
+    },
     "GetApiOrganizationsByNameSettingsRepositories200Response": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "array",
@@ -166430,6 +167155,14 @@
       "items": {
         "$ref": "#/components/schemas/GetApiOrganizationsByNameResourceGroups200ResponseItem"
       }
+    },
+    "GetApiOrganizationsByNameSettingsPublisherBlogAnalyticsExport200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "string"
+    },
+    "GetApiOrganizationsByNameSettingsPublisherAnalyticsExport200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "string"
     },
     "GetApiOrganizationsByNameServiceAccounts200Response": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -185776,6 +186509,29 @@
       },
       "additionalProperties": false
     },
+    "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItem": {
+      "required": [
+        "app",
+        "status",
+        "requested"
+      ],
+      "type": "object",
+      "properties": {
+        "app": {
+          "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemApp"
+        },
+        "status": {
+          "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemStatus"
+        },
+        "requested": {
+          "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemRequested"
+        },
+        "decided": {
+          "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemDecided"
+        }
+      },
+      "additionalProperties": false
+    },
     "GetApiOrganizationsByNameSettingsRepositories200ResponseItem": {
       "required": [
         "id",
@@ -188146,6 +188902,77 @@
       },
       "additionalProperties": false,
       "description": "Permissions carried by a \u0060fineGrained\u0060 token, narrowed to those that bear on the organization. Absent on \u0060read\u0060 and \u0060write\u0060 tokens, whose access is not expressed as a permission list, and never covering the account-wide permissions the token may hold elsewhere"
+    },
+    "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemApp": {
+      "required": [
+        "id",
+        "clientId",
+        "scope"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "maxLength": 24,
+          "minLength": 24,
+          "pattern": "^[0-9a-f]{24}$",
+          "type": "string",
+          "description": "A hex string of 24 characters representing an ObjectId."
+        },
+        "name": {
+          "type": "string"
+        },
+        "clientId": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "logoUrl": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemAppScopeItem"
+          },
+          "description": "Scopes the app can ask members for"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemRequested": {
+      "required": [
+        "at"
+      ],
+      "type": "object",
+      "properties": {
+        "by": {
+          "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemRequestedBy"
+        },
+        "at": {
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemDecided": {
+      "required": [
+        "at"
+      ],
+      "type": "object",
+      "properties": {
+        "by": {
+          "$ref": "#/components/schemas/GetApiOrganizationsByNameSettingsOAuthApps200ResponseItemDecidedBy"
+        },
+        "at": {
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
     },
     "GetApiOrganizationsByNameAuditLogExport200ResponseItemLocation": {
       "required": [
@@ -196336,6 +197163,40 @@
           {
             "value": "tencent",
             "name": "Tencent"
+          }
+        ]
+      }
+    },
+    "GetApiRegistryTokenServiceParameterAnyOf1": {
+      "enum": [
+        "container_registry"
+      ],
+      "type": "string",
+      "x-client-original-const": "container_registry",
+      "x-ms-enum": {
+        "name": "GetApiRegistryTokenServiceParameterAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "container_registry",
+            "name": "ContainerRegistry"
+          }
+        ]
+      }
+    },
+    "GetApiRegistryTokenServiceParameterAnyOf2": {
+      "enum": [
+        "https://cr.hf.co"
+      ],
+      "type": "string",
+      "x-client-original-const": "https://cr.hf.co",
+      "x-ms-enum": {
+        "name": "GetApiRegistryTokenServiceParameterAnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "https://cr.hf.co",
+            "name": "HttpsColonSlashSlashCrHfCo"
           }
         ]
       }

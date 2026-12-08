@@ -28,5 +28,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         Ip,
         #pragma warning restore CS1591
+        [EnumMember(Value = "oauth-app-policy")]
+        #pragma warning disable CS1591
+        OAuthAppPolicy,
+        #pragma warning restore CS1591
     }
 }

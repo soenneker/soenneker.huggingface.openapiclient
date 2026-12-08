@@ -3,6 +3,8 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.NetworkSecurity;
+using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.OauthApps;
+using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Publisher;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Repositories;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Sso;
 using Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Tokens;
@@ -22,6 +24,16 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings
         public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.NetworkSecurity.NetworkSecurityRequestBuilder NetworkSecurity
         {
             get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.NetworkSecurity.NetworkSecurityRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The oauthApps property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.OauthApps.OauthAppsRequestBuilder OauthApps
+        {
+            get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.OauthApps.OauthAppsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The publisher property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Publisher.PublisherRequestBuilder Publisher
+        {
+            get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Publisher.PublisherRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The repositories property</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Repositories.RepositoriesRequestBuilder Repositories

@@ -288,6 +288,26 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         OrgTokenRepoScopeDisabled,
         #pragma warning restore CS1591
+        [EnumMember(Value = "org.oauth_app_approval.enabled")]
+        #pragma warning disable CS1591
+        OrgOAuthAppApprovalEnabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org.oauth_app_approval.disabled")]
+        #pragma warning disable CS1591
+        OrgOAuthAppApprovalDisabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org.oauth_app_approval.requested")]
+        #pragma warning disable CS1591
+        OrgOAuthAppApprovalRequested,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org.oauth_app_approval.approved")]
+        #pragma warning disable CS1591
+        OrgOAuthAppApprovalApproved,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org.oauth_app_approval.denied")]
+        #pragma warning disable CS1591
+        OrgOAuthAppApprovalDenied,
+        #pragma warning restore CS1591
         [EnumMember(Value = "org.audit_log.export")]
         #pragma warning disable CS1591
         OrgAuditLogExport,

@@ -264,6 +264,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         OrgNetworkSecurityWrite,
         #pragma warning restore CS1591
+        [EnumMember(Value = "org.oauthApps.write")]
+        #pragma warning disable CS1591
+        OrgOAuthAppsWrite,
+        #pragma warning restore CS1591
         [EnumMember(Value = "org.analytics.read")]
         #pragma warning disable CS1591
         OrgAnalyticsRead,

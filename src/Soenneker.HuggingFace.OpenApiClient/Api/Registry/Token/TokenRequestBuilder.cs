@@ -98,19 +98,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Registry.Token
             public string Scope { get; set; }
             #pragma warning restore CS1591
 #endif
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
             #pragma warning disable CS1591
             [QueryParameter("service")]
-            public string? Service { get; set; }
+            public global::Soenneker.HuggingFace.OpenApiClient.Api.Registry.Token.GetServiceQueryParameterType? Service { get; set; }
             #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("service")]
-            public string Service { get; set; }
-            #pragma warning restore CS1591
-#endif
         }
     }
 }
