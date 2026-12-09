@@ -100,7 +100,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Registry.Token
 #endif
             #pragma warning disable CS1591
             [QueryParameter("service")]
-            public global::Soenneker.HuggingFace.OpenApiClient.Api.Registry.Token.GetServiceQueryParameterType? Service { get; set; }
+            public global::Soenneker.HuggingFace.OpenApiClient.Models.HttpsColonSlashSlashCrHfCoService? Service { get; set; }
             #pragma warning restore CS1591
         }
     }

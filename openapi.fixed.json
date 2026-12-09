@@ -5820,26 +5820,7 @@
             "in": "query",
             "required": true,
             "schema": {
-              "description": "Registry service identifier, as in the registry\u0027s challenge \u2014 placed in the JWT \u0060aud\u0060 claim.",
-              "enum": [
-                "container_registry",
-                "https://cr.hf.co"
-              ],
-              "type": "string",
-              "x-ms-enum": {
-                "name": "Service",
-                "modelAsString": false,
-                "values": [
-                  {
-                    "value": "container_registry",
-                    "name": "ContainerRegistry"
-                  },
-                  {
-                    "value": "https://cr.hf.co",
-                    "name": "HttpsColonSlashSlashCrHfCo"
-                  }
-                ]
-              }
+              "$ref": "#/components/schemas/HttpsColonSlashSlashCrHfCoService"
             }
           },
           {
@@ -6884,7 +6865,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-07T15:55:43.882Z"
+              "default": "2026-12-08T13:40:38.955Z"
             }
           }
         ],
@@ -6936,7 +6917,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-07T15:55:43.883Z"
+              "default": "2026-12-08T13:40:38.955Z"
             }
           }
         ],
@@ -6988,7 +6969,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-07T15:55:43.884Z"
+              "default": "2026-12-08T13:40:38.956Z"
             }
           },
           {
@@ -7274,7 +7255,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-07T15:55:43.883Z"
+              "default": "2026-12-08T13:40:38.956Z"
             }
           }
         ],
@@ -49601,6 +49582,9 @@
             "type": "boolean"
           },
           "launch_training_cluster": {
+            "type": "boolean"
+          },
+          "org_features_unlocked": {
             "type": "boolean"
           },
           "org_request": {
@@ -142807,6 +142791,24 @@
           ]
         }
       },
+      "HttpsColonSlashSlashCrHfCoService": {
+        "enum": [
+          "https://cr.hf.co"
+        ],
+        "type": "string",
+        "description": "The registry\u0027s URL, as in its challenge \u2014 placed in the JWT \u0060aud\u0060 claim.",
+        "x-client-original-const": "https://cr.hf.co",
+        "x-ms-enum": {
+          "name": "HttpsColonSlashSlashCrHfCoService",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "https://cr.hf.co",
+              "name": "HttpsColonSlashSlashCrHfCo"
+            }
+          ]
+        }
+      },
       "GetApiBlogZhCommunitySortParameter": {
         "enum": [
           "trending",
@@ -192694,11 +192696,13 @@
         "doctr",
         "drinkme",
         "duo-world-model",
+        "easydetect",
         "edsnlp",
         "egohand",
         "elm",
         "encoderfile",
         "ensomi",
+        "epicl",
         "espnet",
         "eupe",
         "fahr-face",
@@ -192710,6 +192714,7 @@
         "flair",
         "flexray",
         "flextab",
+        "flide",
         "fme",
         "fse",
         "gaussianformer",
@@ -192738,6 +192743,7 @@
         "hy-worldplay",
         "hy-world-2",
         "image-matching-models",
+        "imrnns",
         "imstoucan",
         "index-tts",
         "infinitetalk",
@@ -192865,8 +192871,10 @@
         "seedvr",
         "self-forcing",
         "sentence-transformers",
+        "seq-drifting",
         "setfit",
         "shadow",
+        "simons",
         "sklearn",
         "spacy",
         "span-marker",
@@ -192883,6 +192891,7 @@
         "stable-baselines3",
         "stanza",
         "strands-decider",
+        "subcut",
         "supertonic",
         "svdtrunc",
         "swarmformer",
@@ -193219,6 +193228,10 @@
             "name": "DuoWorldModel"
           },
           {
+            "value": "easydetect",
+            "name": "Easydetect"
+          },
+          {
             "value": "edsnlp",
             "name": "Edsnlp"
           },
@@ -193237,6 +193250,10 @@
           {
             "value": "ensomi",
             "name": "Ensomi"
+          },
+          {
+            "value": "epicl",
+            "name": "Epicl"
           },
           {
             "value": "espnet",
@@ -193281,6 +193298,10 @@
           {
             "value": "flextab",
             "name": "Flextab"
+          },
+          {
+            "value": "flide",
+            "name": "Flide"
           },
           {
             "value": "fme",
@@ -193393,6 +193414,10 @@
           {
             "value": "image-matching-models",
             "name": "ImageMatchingModels"
+          },
+          {
+            "value": "imrnns",
+            "name": "Imrnns"
           },
           {
             "value": "imstoucan",
@@ -193903,12 +193928,20 @@
             "name": "SentenceTransformers"
           },
           {
+            "value": "seq-drifting",
+            "name": "SeqDrifting"
+          },
+          {
             "value": "setfit",
             "name": "Setfit"
           },
           {
             "value": "shadow",
             "name": "Shadow"
+          },
+          {
+            "value": "simons",
+            "name": "Simons"
           },
           {
             "value": "sklearn",
@@ -193973,6 +194006,10 @@
           {
             "value": "strands-decider",
             "name": "StrandsDecider"
+          },
+          {
+            "value": "subcut",
+            "name": "Subcut"
           },
           {
             "value": "supertonic",
@@ -197167,40 +197204,6 @@
         ]
       }
     },
-    "GetApiRegistryTokenServiceParameterAnyOf1": {
-      "enum": [
-        "container_registry"
-      ],
-      "type": "string",
-      "x-client-original-const": "container_registry",
-      "x-ms-enum": {
-        "name": "GetApiRegistryTokenServiceParameterAnyOf1",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "container_registry",
-            "name": "ContainerRegistry"
-          }
-        ]
-      }
-    },
-    "GetApiRegistryTokenServiceParameterAnyOf2": {
-      "enum": [
-        "https://cr.hf.co"
-      ],
-      "type": "string",
-      "x-client-original-const": "https://cr.hf.co",
-      "x-ms-enum": {
-        "name": "GetApiRegistryTokenServiceParameterAnyOf2",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "https://cr.hf.co",
-            "name": "HttpsColonSlashSlashCrHfCo"
-          }
-        ]
-      }
-    },
     "GetApiKernelsExpandParameterAnyOf2Item": {
       "enum": [
         "author",
@@ -198304,11 +198307,13 @@
         "doctr",
         "drinkme",
         "duo-world-model",
+        "easydetect",
         "edsnlp",
         "egohand",
         "elm",
         "encoderfile",
         "ensomi",
+        "epicl",
         "espnet",
         "eupe",
         "fahr-face",
@@ -198320,6 +198325,7 @@
         "flair",
         "flexray",
         "flextab",
+        "flide",
         "fme",
         "fse",
         "gaussianformer",
@@ -198348,6 +198354,7 @@
         "hy-worldplay",
         "hy-world-2",
         "image-matching-models",
+        "imrnns",
         "imstoucan",
         "index-tts",
         "infinitetalk",
@@ -198475,8 +198482,10 @@
         "seedvr",
         "self-forcing",
         "sentence-transformers",
+        "seq-drifting",
         "setfit",
         "shadow",
+        "simons",
         "sklearn",
         "spacy",
         "span-marker",
@@ -198493,6 +198502,7 @@
         "stable-baselines3",
         "stanza",
         "strands-decider",
+        "subcut",
         "supertonic",
         "svdtrunc",
         "swarmformer",
@@ -198829,6 +198839,10 @@
             "name": "DuoWorldModel"
           },
           {
+            "value": "easydetect",
+            "name": "Easydetect"
+          },
+          {
             "value": "edsnlp",
             "name": "Edsnlp"
           },
@@ -198847,6 +198861,10 @@
           {
             "value": "ensomi",
             "name": "Ensomi"
+          },
+          {
+            "value": "epicl",
+            "name": "Epicl"
           },
           {
             "value": "espnet",
@@ -198891,6 +198909,10 @@
           {
             "value": "flextab",
             "name": "Flextab"
+          },
+          {
+            "value": "flide",
+            "name": "Flide"
           },
           {
             "value": "fme",
@@ -199003,6 +199025,10 @@
           {
             "value": "image-matching-models",
             "name": "ImageMatchingModels"
+          },
+          {
+            "value": "imrnns",
+            "name": "Imrnns"
           },
           {
             "value": "imstoucan",
@@ -199513,12 +199539,20 @@
             "name": "SentenceTransformers"
           },
           {
+            "value": "seq-drifting",
+            "name": "SeqDrifting"
+          },
+          {
             "value": "setfit",
             "name": "Setfit"
           },
           {
             "value": "shadow",
             "name": "Shadow"
+          },
+          {
+            "value": "simons",
+            "name": "Simons"
           },
           {
             "value": "sklearn",
@@ -199583,6 +199617,10 @@
           {
             "value": "strands-decider",
             "name": "StrandsDecider"
+          },
+          {
+            "value": "subcut",
+            "name": "Subcut"
           },
           {
             "value": "supertonic",
@@ -201261,11 +201299,13 @@
         "doctr",
         "drinkme",
         "duo-world-model",
+        "easydetect",
         "edsnlp",
         "egohand",
         "elm",
         "encoderfile",
         "ensomi",
+        "epicl",
         "espnet",
         "eupe",
         "fahr-face",
@@ -201277,6 +201317,7 @@
         "flair",
         "flexray",
         "flextab",
+        "flide",
         "fme",
         "fse",
         "gaussianformer",
@@ -201305,6 +201346,7 @@
         "hy-worldplay",
         "hy-world-2",
         "image-matching-models",
+        "imrnns",
         "imstoucan",
         "index-tts",
         "infinitetalk",
@@ -201432,8 +201474,10 @@
         "seedvr",
         "self-forcing",
         "sentence-transformers",
+        "seq-drifting",
         "setfit",
         "shadow",
+        "simons",
         "sklearn",
         "spacy",
         "span-marker",
@@ -201450,6 +201494,7 @@
         "stable-baselines3",
         "stanza",
         "strands-decider",
+        "subcut",
         "supertonic",
         "svdtrunc",
         "swarmformer",
@@ -201786,6 +201831,10 @@
             "name": "DuoWorldModel"
           },
           {
+            "value": "easydetect",
+            "name": "Easydetect"
+          },
+          {
             "value": "edsnlp",
             "name": "Edsnlp"
           },
@@ -201804,6 +201853,10 @@
           {
             "value": "ensomi",
             "name": "Ensomi"
+          },
+          {
+            "value": "epicl",
+            "name": "Epicl"
           },
           {
             "value": "espnet",
@@ -201848,6 +201901,10 @@
           {
             "value": "flextab",
             "name": "Flextab"
+          },
+          {
+            "value": "flide",
+            "name": "Flide"
           },
           {
             "value": "fme",
@@ -201960,6 +202017,10 @@
           {
             "value": "image-matching-models",
             "name": "ImageMatchingModels"
+          },
+          {
+            "value": "imrnns",
+            "name": "Imrnns"
           },
           {
             "value": "imstoucan",
@@ -202470,12 +202531,20 @@
             "name": "SentenceTransformers"
           },
           {
+            "value": "seq-drifting",
+            "name": "SeqDrifting"
+          },
+          {
             "value": "setfit",
             "name": "Setfit"
           },
           {
             "value": "shadow",
             "name": "Shadow"
+          },
+          {
+            "value": "simons",
+            "name": "Simons"
           },
           {
             "value": "sklearn",
@@ -202540,6 +202609,10 @@
           {
             "value": "strands-decider",
             "name": "StrandsDecider"
+          },
+          {
+            "value": "subcut",
+            "name": "Subcut"
           },
           {
             "value": "supertonic",

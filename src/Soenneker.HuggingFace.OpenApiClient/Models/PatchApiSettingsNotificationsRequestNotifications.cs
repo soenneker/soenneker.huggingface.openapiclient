@@ -47,6 +47,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("launch_training_cluster") is { } nullNodeLaunchTrainingCluster && nullNodeLaunchTrainingCluster.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LaunchTrainingCluster = null;
             if (parseNode.GetChildNode("locked_out") is null) { _explicitNullValueLockedOut = default!; _explicitNullProperties?.Remove("locked_out"); }
             else if (parseNode.GetChildNode("locked_out") is { } nullNodeLockedOut && nullNodeLockedOut.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockedOut = null;
+            if (parseNode.GetChildNode("org_features_unlocked") is null) { _explicitNullValueOrgFeaturesUnlocked = default!; _explicitNullProperties?.Remove("org_features_unlocked"); }
+            else if (parseNode.GetChildNode("org_features_unlocked") is { } nullNodeOrgFeaturesUnlocked && nullNodeOrgFeaturesUnlocked.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrgFeaturesUnlocked = null;
             if (parseNode.GetChildNode("org_request") is null) { _explicitNullValueOrgRequest = default!; _explicitNullProperties?.Remove("org_request"); }
             else if (parseNode.GetChildNode("org_request") is { } nullNodeOrgRequest && nullNodeOrgRequest.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrgRequest = null;
             if (parseNode.GetChildNode("org_suggestions") is null) { _explicitNullValueOrgSuggestions = default!; _explicitNullProperties?.Remove("org_suggestions"); }
@@ -120,6 +122,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>The locked_out property</summary>
         public bool? LockedOut { get => _explicitNullValueLockedOut; set { _explicitNullValueLockedOut = value; AdditionalData?.Remove("locked_out"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked_out"); else _explicitNullProperties?.Remove("locked_out"); } }
         private bool? _explicitNullValueLockedOut = default!;
+        /// <summary>The org_features_unlocked property</summary>
+        public bool? OrgFeaturesUnlocked { get => _explicitNullValueOrgFeaturesUnlocked; set { _explicitNullValueOrgFeaturesUnlocked = value; AdditionalData?.Remove("org_features_unlocked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("org_features_unlocked"); else _explicitNullProperties?.Remove("org_features_unlocked"); } }
+        private bool? _explicitNullValueOrgFeaturesUnlocked = default!;
         /// <summary>The org_request property</summary>
         public bool? OrgRequest { get => _explicitNullValueOrgRequest; set { _explicitNullValueOrgRequest = value; AdditionalData?.Remove("org_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("org_request"); else _explicitNullProperties?.Remove("org_request"); } }
         private bool? _explicitNullValueOrgRequest = default!;
@@ -179,7 +184,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "announcements", n => { Announcements = n.GetBoolValue(); } },
                 { "api_inference_sunset", n => { ApiInferenceSunset = n.GetBoolValue(); } },
@@ -196,6 +201,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
                 { "launch_spaces", n => { LaunchSpaces = n.GetBoolValue(); } },
                 { "launch_training_cluster", n => { LaunchTrainingCluster = n.GetBoolValue(); } },
                 { "locked_out", n => { LockedOut = n.GetBoolValue(); } },
+                { "org_features_unlocked", n => { OrgFeaturesUnlocked = n.GetBoolValue(); } },
                 { "org_request", n => { OrgRequest = n.GetBoolValue(); } },
                 { "org_suggestions", n => { OrgSuggestions = n.GetBoolValue(); } },
                 { "org_suggestions_to_create", n => { OrgSuggestionsToCreate = n.GetBoolValue(); } },
@@ -232,6 +238,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteBoolValue("launch_spaces", LaunchSpaces);
             writer.WriteBoolValue("launch_training_cluster", LaunchTrainingCluster);
             writer.WriteBoolValue("locked_out", LockedOut);
+            writer.WriteBoolValue("org_features_unlocked", OrgFeaturesUnlocked);
             writer.WriteBoolValue("org_request", OrgRequest);
             writer.WriteBoolValue("org_suggestions", OrgSuggestions);
             writer.WriteBoolValue("org_suggestions_to_create", OrgSuggestionsToCreate);
