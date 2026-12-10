@@ -6865,7 +6865,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-08T13:40:38.955Z"
+              "default": "2026-12-10T05:39:02.994Z"
             }
           }
         ],
@@ -6917,7 +6917,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-08T13:40:38.955Z"
+              "default": "2026-12-10T05:39:02.995Z"
             }
           }
         ],
@@ -6969,7 +6969,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-08T13:40:38.956Z"
+              "default": "2026-12-10T05:39:02.996Z"
             }
           },
           {
@@ -7255,7 +7255,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-08T13:40:38.956Z"
+              "default": "2026-12-10T05:39:02.995Z"
             }
           }
         ],
@@ -84923,6 +84923,7 @@
           "collection.write",
           "resourceGroup.write",
           "job.write",
+          "vps.write",
           "org.serviceAccounts.read",
           "org.serviceAccounts.write",
           "org.auditLog.write"
@@ -84979,6 +84980,10 @@
             {
               "value": "job.write",
               "name": "JobWrite"
+            },
+            {
+              "value": "vps.write",
+              "name": "VpsWrite"
             },
             {
               "value": "org.serviceAccounts.read",
@@ -85067,6 +85072,7 @@
           "collection.write",
           "resourceGroup.write",
           "job.write",
+          "vps.write",
           "org.serviceAccounts.read",
           "org.serviceAccounts.write",
           "org.auditLog.write"
@@ -85123,6 +85129,10 @@
             {
               "value": "job.write",
               "name": "JobWrite"
+            },
+            {
+              "value": "vps.write",
+              "name": "VpsWrite"
             },
             {
               "value": "org.serviceAccounts.read",
@@ -110930,6 +110940,7 @@
           "collection.write",
           "resourceGroup.write",
           "job.write",
+          "vps.write",
           "org.serviceAccounts.read",
           "org.serviceAccounts.write",
           "org.auditLog.write"
@@ -110986,6 +110997,10 @@
             {
               "value": "job.write",
               "name": "JobWrite"
+            },
+            {
+              "value": "vps.write",
+              "name": "VpsWrite"
             },
             {
               "value": "org.serviceAccounts.read",
@@ -137017,7 +137032,9 @@
           "sql-console.embed.read",
           "sql-console.embed.write",
           "job.read",
-          "job.write"
+          "job.write",
+          "vps.read",
+          "vps.write"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -137359,6 +137376,14 @@
             {
               "value": "job.write",
               "name": "JobWrite"
+            },
+            {
+              "value": "vps.read",
+              "name": "VpsRead"
+            },
+            {
+              "value": "vps.write",
+              "name": "VpsWrite"
             }
           ]
         }

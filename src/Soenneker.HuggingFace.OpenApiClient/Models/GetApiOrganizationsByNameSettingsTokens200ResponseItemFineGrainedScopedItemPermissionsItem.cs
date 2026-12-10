@@ -344,5 +344,13 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         JobWrite,
         #pragma warning restore CS1591
+        [EnumMember(Value = "vps.read")]
+        #pragma warning disable CS1591
+        VpsRead,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vps.write")]
+        #pragma warning disable CS1591
+        VpsWrite,
+        #pragma warning restore CS1591
     }
 }
