@@ -520,6 +520,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         ScheduledJobUpdateLabels,
         #pragma warning restore CS1591
+        [EnumMember(Value = "vps.ssh_access")]
+        #pragma warning disable CS1591
+        VpsSshAccess,
+        #pragma warning restore CS1591
         [EnumMember(Value = "org.service_account.create")]
         #pragma warning disable CS1591
         OrgServiceAccountCreate,

@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item.AuthCheck;
 using Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item.Count;
 using Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item.Item;
+using Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item.LabelCounts;
 using Soenneker.HuggingFace.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -29,6 +30,11 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item
         public global::Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item.Count.CountRequestBuilder Count
         {
             get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item.Count.CountRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The labelCounts property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item.LabelCounts.LabelCountsRequestBuilder LabelCounts
+        {
+            get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Jobs.Item.LabelCounts.LabelCountsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.HuggingFace.OpenApiClient.api.jobs.item.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>

@@ -6865,7 +6865,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-10T05:39:02.994Z"
+              "default": "2026-12-10T19:24:33.118Z"
             }
           }
         ],
@@ -6917,7 +6917,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-10T05:39:02.995Z"
+              "default": "2026-12-10T19:24:33.119Z"
             }
           }
         ],
@@ -6969,7 +6969,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-10T05:39:02.996Z"
+              "default": "2026-12-10T19:24:33.119Z"
             }
           },
           {
@@ -7255,7 +7255,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-10T05:39:02.995Z"
+              "default": "2026-12-10T19:24:33.119Z"
             }
           }
         ],
@@ -22723,6 +22723,38 @@
         }
       }
     },
+    "/api/jobs/{namespaceValue}/label-counts": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "List job labels",
+        "description": "List the labels used by an entity\u0027s jobs with the number of jobs for each, up to 200 labels. Labels of the most recent jobs come first.",
+        "operationId": "GetApiJobsByNamespaceValueLabelCounts",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The labels and their job counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiJobsByNamespaceValueLabelCounts200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/jobs/{namespaceValue}/{jobId}": {
       "get": {
         "tags": [
@@ -36280,6 +36312,13 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseSchemaItem"
+        }
+      },
+      "GetApiJobsByNamespaceValueLabelCounts200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetApiJobsByNamespaceValueLabelCounts200ResponseSchemaItem"
         }
       },
       "GetApiScheduledJobsByNamespaceValue200ResponseSchema": {
@@ -61442,6 +61481,24 @@
           },
           "hfToken": {
             "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseSchemaItemHfToken"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiJobsByNamespaceValueLabelCounts200ResponseSchemaItem": {
+        "required": [
+          "label",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The label, formatted as \u0027key=value\u0027"
+          },
+          "count": {
+            "type": "number",
+            "description": "The number of jobs with this label"
           }
         },
         "additionalProperties": false
@@ -109181,6 +109238,7 @@
           "scheduled_job.run",
           "scheduled_job.update_schedule",
           "scheduled_job.update_labels",
+          "vps.ssh_access",
           "org.service_account.create",
           "org.service_account.delete",
           "org.service_account.token.create",
@@ -109718,6 +109776,10 @@
             {
               "value": "scheduled_job.update_labels",
               "name": "ScheduledJobUpdateLabels"
+            },
+            {
+              "value": "vps.ssh_access",
+              "name": "VpsSshAccess"
             },
             {
               "value": "org.service_account.create",
@@ -167899,6 +167961,13 @@
         "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseItem"
       }
     },
+    "GetApiJobsByNamespaceValueLabelCounts200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GetApiJobsByNamespaceValueLabelCounts200ResponseItem"
+      }
+    },
     "GetApiScheduledJobsByNamespaceValue200Response": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "array",
@@ -188798,6 +188867,24 @@
         },
         "hfToken": {
           "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseItemHfToken"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiJobsByNamespaceValueLabelCounts200ResponseItem": {
+      "required": [
+        "label",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "The label, formatted as \u0027key=value\u0027"
+        },
+        "count": {
+          "type": "number",
+          "description": "The number of jobs with this label"
         }
       },
       "additionalProperties": false
