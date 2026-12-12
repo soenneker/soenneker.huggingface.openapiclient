@@ -53,7 +53,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public string Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
         private string _explicitNullValuePath = default!;
 #endif
-        /// <summary>Read-only mount (true for repos, false default for buckets)</summary>
+        /// <summary>Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.</summary>
         public bool? ReadOnly { get => _explicitNullValueReadOnly; set { _explicitNullValueReadOnly = value; AdditionalData?.Remove("readOnly"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("readOnly"); else _explicitNullProperties?.Remove("readOnly"); } }
         private bool? _explicitNullValueReadOnly = default!;
         /// <summary>Git revision (only for repos, defaults to &apos;main&apos;)</summary>

@@ -6865,7 +6865,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-10T19:24:33.118Z"
+              "default": "2026-12-11T14:11:51.903Z"
             }
           }
         ],
@@ -6917,7 +6917,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-10T19:24:33.119Z"
+              "default": "2026-12-11T14:11:51.904Z"
             }
           }
         ],
@@ -6969,7 +6969,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-10T19:24:33.119Z"
+              "default": "2026-12-11T14:11:51.905Z"
             }
           },
           {
@@ -7255,7 +7255,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-10T19:24:33.119Z"
+              "default": "2026-12-11T14:11:51.904Z"
             }
           }
         ],
@@ -41050,7 +41050,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf1VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container."
+            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf1Expose"
@@ -41142,7 +41142,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf2VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container."
+            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf2Expose"
@@ -41784,7 +41784,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf1VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container."
+            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf1Expose"
@@ -41876,7 +41876,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf2VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container."
+            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf2Expose"
@@ -42224,7 +42224,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container."
+            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1Expose"
@@ -42316,7 +42316,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container."
+            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Expose"
@@ -44459,7 +44459,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container."
+            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1Expose"
@@ -44551,7 +44551,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount as volumes in the job container."
+            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2Expose"
@@ -55568,7 +55568,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -55662,7 +55662,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -61892,7 +61892,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -62047,7 +62047,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -62180,7 +62180,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -62512,7 +62512,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -62645,7 +62645,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -62874,7 +62874,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -63007,7 +63007,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -68722,7 +68722,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -68855,7 +68855,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount (true for repos, false default for buckets)"
+            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -115947,7 +115947,8 @@
           "bucket",
           "model",
           "dataset",
-          "space"
+          "space",
+          "container-creds"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -115969,6 +115970,10 @@
             {
               "value": "space",
               "name": "Space"
+            },
+            {
+              "value": "container-creds",
+              "name": "ContainerCreds"
             }
           ]
         }
@@ -115978,7 +115983,8 @@
           "bucket",
           "model",
           "dataset",
-          "space"
+          "space",
+          "container-creds"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -116000,6 +116006,10 @@
             {
               "value": "space",
               "name": "Space"
+            },
+            {
+              "value": "container-creds",
+              "name": "ContainerCreds"
             }
           ]
         }
@@ -116040,7 +116050,8 @@
           "bucket",
           "model",
           "dataset",
-          "space"
+          "space",
+          "container-creds"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -116062,6 +116073,10 @@
             {
               "value": "space",
               "name": "Space"
+            },
+            {
+              "value": "container-creds",
+              "name": "ContainerCreds"
             }
           ]
         }
@@ -116071,7 +116086,8 @@
           "bucket",
           "model",
           "dataset",
-          "space"
+          "space",
+          "container-creds"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -116093,6 +116109,10 @@
             {
               "value": "space",
               "name": "Space"
+            },
+            {
+              "value": "container-creds",
+              "name": "ContainerCreds"
             }
           ]
         }
@@ -116102,7 +116122,8 @@
           "bucket",
           "model",
           "dataset",
-          "space"
+          "space",
+          "container-creds"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -116124,6 +116145,10 @@
             {
               "value": "space",
               "name": "Space"
+            },
+            {
+              "value": "container-creds",
+              "name": "ContainerCreds"
             }
           ]
         }
@@ -116133,7 +116158,8 @@
           "bucket",
           "model",
           "dataset",
-          "space"
+          "space",
+          "container-creds"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -116155,6 +116181,10 @@
             {
               "value": "space",
               "name": "Space"
+            },
+            {
+              "value": "container-creds",
+              "name": "ContainerCreds"
             }
           ]
         }
@@ -124679,7 +124709,8 @@
           "bucket",
           "model",
           "dataset",
-          "space"
+          "space",
+          "container-creds"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -124701,6 +124732,10 @@
             {
               "value": "space",
               "name": "Space"
+            },
+            {
+              "value": "container-creds",
+              "name": "ContainerCreds"
             }
           ]
         }
@@ -124710,7 +124745,8 @@
           "bucket",
           "model",
           "dataset",
-          "space"
+          "space",
+          "container-creds"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -124732,6 +124768,10 @@
             {
               "value": "space",
               "name": "Space"
+            },
+            {
+              "value": "container-creds",
+              "name": "ContainerCreds"
             }
           ]
         }
