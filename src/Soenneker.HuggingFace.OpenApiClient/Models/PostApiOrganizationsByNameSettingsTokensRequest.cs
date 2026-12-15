@@ -19,6 +19,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("enforceFineGrained") is null) { _explicitNullValueEnforceFineGrained = default!; _explicitNullProperties?.Remove("enforceFineGrained"); }
             else if (parseNode.GetChildNode("enforceFineGrained") is { } nullNodeEnforceFineGrained && nullNodeEnforceFineGrained.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnforceFineGrained = null;
+            if (parseNode.GetChildNode("exemptExistingClassicTokens") is null) { _explicitNullValueExemptExistingClassicTokens = default!; _explicitNullProperties?.Remove("exemptExistingClassicTokens"); }
+            else if (parseNode.GetChildNode("exemptExistingClassicTokens") is { } nullNodeExemptExistingClassicTokens && nullNodeExemptExistingClassicTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExemptExistingClassicTokens = null;
             if (parseNode.GetChildNode("requiresApproval") is null) { _explicitNullValueRequiresApproval = default!; _explicitNullProperties?.Remove("requiresApproval"); }
             else if (parseNode.GetChildNode("requiresApproval") is { } nullNodeRequiresApproval && nullNodeRequiresApproval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresApproval = null;
             if (parseNode.GetChildNode("requiresRepoScope") is null) { _explicitNullValueRequiresRepoScope = default!; _explicitNullProperties?.Remove("requiresRepoScope"); }
@@ -30,6 +32,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>The enforceFineGrained property</summary>
         public bool? EnforceFineGrained { get => _explicitNullValueEnforceFineGrained; set { _explicitNullValueEnforceFineGrained = value; AdditionalData?.Remove("enforceFineGrained"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enforceFineGrained"); else _explicitNullProperties?.Remove("enforceFineGrained"); } }
         private bool? _explicitNullValueEnforceFineGrained = default!;
+        /// <summary>The exemptExistingClassicTokens property</summary>
+        public bool? ExemptExistingClassicTokens { get => _explicitNullValueExemptExistingClassicTokens; set { _explicitNullValueExemptExistingClassicTokens = value; AdditionalData?.Remove("exemptExistingClassicTokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exemptExistingClassicTokens"); else _explicitNullProperties?.Remove("exemptExistingClassicTokens"); } }
+        private bool? _explicitNullValueExemptExistingClassicTokens = default!;
         /// <summary>The requiresApproval property</summary>
         public bool? RequiresApproval { get => _explicitNullValueRequiresApproval; set { _explicitNullValueRequiresApproval = value; AdditionalData?.Remove("requiresApproval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requiresApproval"); else _explicitNullProperties?.Remove("requiresApproval"); } }
         private bool? _explicitNullValueRequiresApproval = default!;
@@ -59,9 +64,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "enforceFineGrained", n => { EnforceFineGrained = n.GetBoolValue(); } },
+                { "exemptExistingClassicTokens", n => { ExemptExistingClassicTokens = n.GetBoolValue(); } },
                 { "requiresApproval", n => { RequiresApproval = n.GetBoolValue(); } },
                 { "requiresRepoScope", n => { RequiresRepoScope = n.GetBoolValue(); } },
             };
@@ -74,6 +80,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("enforceFineGrained", EnforceFineGrained);
+            writer.WriteBoolValue("exemptExistingClassicTokens", ExemptExistingClassicTokens);
             writer.WriteBoolValue("requiresApproval", RequiresApproval);
             writer.WriteBoolValue("requiresRepoScope", RequiresRepoScope);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

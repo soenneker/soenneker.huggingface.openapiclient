@@ -194,7 +194,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public string ReasonToFollow { get => _explicitNullValueReasonToFollow; set { _explicitNullValueReasonToFollow = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reasonToFollow"); else _explicitNullProperties?.Remove("reasonToFollow"); } }
         private string _explicitNullValueReasonToFollow = default!;
 #endif
-        /// <summary>Set when the user is a service account</summary>
+        /// <summary>Present when the requester is a service account acting for an organization</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiModelsByNamespaceValueByRepoUserAccessRequestByStatus200ResponseItemUserServiceAccount? ServiceAccount { get => _explicitNullValueServiceAccount; set { _explicitNullValueServiceAccount = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("serviceAccount"); else _explicitNullProperties?.Remove("serviceAccount"); } }

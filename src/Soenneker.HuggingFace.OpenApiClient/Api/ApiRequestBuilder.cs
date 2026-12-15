@@ -34,6 +34,7 @@ using Soenneker.HuggingFace.OpenApiClient.Api.Settings;
 using Soenneker.HuggingFace.OpenApiClient.Api.Spaces;
 using Soenneker.HuggingFace.OpenApiClient.Api.Trending;
 using Soenneker.HuggingFace.OpenApiClient.Api.Users;
+using Soenneker.HuggingFace.OpenApiClient.Api.Vps;
 using Soenneker.HuggingFace.OpenApiClient.Api.WhoamiV2;
 using System.Collections.Generic;
 using System.IO;
@@ -201,6 +202,11 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api
         public global::Soenneker.HuggingFace.OpenApiClient.Api.Users.UsersRequestBuilder Users
         {
             get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Users.UsersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The vps property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Api.Vps.VpsRequestBuilder Vps
+        {
+            get => new global::Soenneker.HuggingFace.OpenApiClient.Api.Vps.VpsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The whoamiV2 property</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Api.WhoamiV2.WhoamiV2RequestBuilder WhoamiV2

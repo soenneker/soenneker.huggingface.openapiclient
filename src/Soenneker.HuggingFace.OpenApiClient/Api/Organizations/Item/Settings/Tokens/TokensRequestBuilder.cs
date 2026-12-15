@@ -66,7 +66,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.To
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.
+        /// Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. With `exemptExistingClassicTokens`, READ/WRITE tokens created before it was enabled keep working without approval, so members can migrate to fine-grained tokens at their own pace. Fine-grained tokens are not exempt. Omitted `exemptExistingClassicTokens`, `requiresApproval` and `requiresRepoScope` keep their current value. They are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsTokens200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.To
             return requestInfo;
         }
         /// <summary>
-        /// Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.
+        /// Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. With `exemptExistingClassicTokens`, READ/WRITE tokens created before it was enabled keep working without approval, so members can migrate to fine-grained tokens at their own pace. Fine-grained tokens are not exempt. Omitted `exemptExistingClassicTokens`, `requiresApproval` and `requiresRepoScope` keep their current value. They are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

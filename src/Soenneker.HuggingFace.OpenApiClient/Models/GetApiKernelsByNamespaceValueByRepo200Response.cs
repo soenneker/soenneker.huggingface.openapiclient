@@ -29,6 +29,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("gated") is { } nullNodeGated && nullNodeGated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Gated = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueGetApiKernelsByNamespaceValueByRepo200ResponseId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeGetApiKernelsByNamespaceValueByRepo200ResponseId && nullNodeGetApiKernelsByNamespaceValueByRepo200ResponseId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GetApiKernelsByNamespaceValueByRepo200ResponseId = null;
+            if (parseNode.GetChildNode("hashAlgorithm") is null) { _explicitNullValueHashAlgorithm = default!; _explicitNullProperties?.Remove("hashAlgorithm"); }
+            else if (parseNode.GetChildNode("hashAlgorithm") is { } nullNodeHashAlgorithm && nullNodeHashAlgorithm.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HashAlgorithm = null;
             if (parseNode.GetChildNode("_id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("_id"); }
             else if (parseNode.GetChildNode("_id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("isLikedByUser") is null) { _explicitNullValueIsLikedByUser = default!; _explicitNullProperties?.Remove("isLikedByUser"); }
@@ -45,6 +47,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("resourceGroup") is { } nullNodeResourceGroup && nullNodeResourceGroup.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResourceGroup = null;
             if (parseNode.GetChildNode("sha") is null) { _explicitNullValueSha = default!; _explicitNullProperties?.Remove("sha"); }
             else if (parseNode.GetChildNode("sha") is { } nullNodeSha && nullNodeSha.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sha = null;
+            if (parseNode.GetChildNode("storageVersion") is null) { _explicitNullValueStorageVersion = default!; _explicitNullProperties?.Remove("storageVersion"); }
+            else if (parseNode.GetChildNode("storageVersion") is { } nullNodeStorageVersion && nullNodeStorageVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StorageVersion = null;
             if (parseNode.GetChildNode("supportedDriverFamilies") is null) { _explicitNullValueSupportedDriverFamilies = default!; _explicitNullProperties?.Remove("supportedDriverFamilies"); }
             else if (parseNode.GetChildNode("supportedDriverFamilies") is { } nullNodeSupportedDriverFamilies && nullNodeSupportedDriverFamilies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedDriverFamilies = null;
             if (parseNode.GetChildNode("trustedPublisher") is null) { _explicitNullValueTrustedPublisher = default!; _explicitNullProperties?.Remove("trustedPublisher"); }
@@ -104,6 +108,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public string GetApiKernelsByNamespaceValueByRepo200ResponseId { get => _explicitNullValueGetApiKernelsByNamespaceValueByRepo200ResponseId; set { _explicitNullValueGetApiKernelsByNamespaceValueByRepo200ResponseId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueGetApiKernelsByNamespaceValueByRepo200ResponseId = default!;
 #endif
+        /// <summary>The hashAlgorithm property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseHashAlgorithm? HashAlgorithm { get => _explicitNullValueHashAlgorithm; set { _explicitNullValueHashAlgorithm = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hashAlgorithm"); else _explicitNullProperties?.Remove("hashAlgorithm"); } }
+        private global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseHashAlgorithm? _explicitNullValueHashAlgorithm = default!;
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -149,6 +156,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public string Sha { get => _explicitNullValueSha; set { _explicitNullValueSha = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sha"); else _explicitNullProperties?.Remove("sha"); } }
         private string _explicitNullValueSha = default!;
 #endif
+        /// <summary>The storageVersion property</summary>
+        public double? StorageVersion { get => _explicitNullValueStorageVersion; set { _explicitNullValueStorageVersion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("storageVersion"); else _explicitNullProperties?.Remove("storageVersion"); } }
+        private double? _explicitNullValueStorageVersion = default!;
         /// <summary>The supportedDriverFamilies property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -162,6 +172,13 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>The trustedPublisher property</summary>
         public bool? TrustedPublisher { get => _explicitNullValueTrustedPublisher; set { _explicitNullValueTrustedPublisher = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trustedPublisher"); else _explicitNullProperties?.Remove("trustedPublisher"); } }
         private bool? _explicitNullValueTrustedPublisher = default!;
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200Response"/> and sets the default values.
+        /// </summary>
+        public GetApiKernelsByNamespaceValueByRepo200Response()
+        {
+            StorageVersion = 1;
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -178,7 +195,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "author", n => { Author = n.GetStringValue(); } },
                 { "authorData", n => { AuthorData = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseAuthorData>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseAuthorData.CreateFromDiscriminatorValue); } },
@@ -186,6 +203,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
                 { "files", n => { Files = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "gated", n => { Gated = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseGated>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseGated.CreateFromDiscriminatorValue); } },
                 { "id", n => { GetApiKernelsByNamespaceValueByRepo200ResponseId = n.GetStringValue(); } },
+                { "hashAlgorithm", n => { HashAlgorithm = n.GetEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseHashAlgorithm>(); } },
                 { "_id", n => { Id = n.GetStringValue(); } },
                 { "isLikedByUser", n => { IsLikedByUser = n.GetBoolValue(); } },
                 { "lastModified", n => { LastModified = n.GetDateTimeOffsetValue(); } },
@@ -194,6 +212,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
                 { "repoType", n => { RepoType = n.GetEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.KernelRepoType>(); } },
                 { "resourceGroup", n => { ResourceGroup = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseResourceGroup>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseResourceGroup.CreateFromDiscriminatorValue); } },
                 { "sha", n => { Sha = n.GetStringValue(); } },
+                { "storageVersion", n => { StorageVersion = n.GetDoubleValue(); } },
                 { "supportedDriverFamilies", n => { SupportedDriverFamilies = n.GetCollectionOfEnumValues<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseSupportedDriverFamiliesItem>()?.AsList(); } },
                 { "trustedPublisher", n => { TrustedPublisher = n.GetBoolValue(); } },
             };
@@ -211,6 +230,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("files", Files);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseGated>("gated", Gated);
             writer.WriteStringValue("id", GetApiKernelsByNamespaceValueByRepo200ResponseId);
+            writer.WriteEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseHashAlgorithm>("hashAlgorithm", HashAlgorithm);
             writer.WriteStringValue("_id", Id);
             writer.WriteBoolValue("isLikedByUser", IsLikedByUser);
             writer.WriteDateTimeOffsetValue("lastModified", LastModified);
@@ -219,6 +239,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.KernelRepoType>("repoType", RepoType);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseResourceGroup>("resourceGroup", ResourceGroup);
             writer.WriteStringValue("sha", Sha);
+            writer.WriteDoubleValue("storageVersion", StorageVersion);
             writer.WriteCollectionOfEnumValues<global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiKernelsByNamespaceValueByRepo200ResponseSupportedDriverFamiliesItem>("supportedDriverFamilies", SupportedDriverFamilies);
             writer.WriteBoolValue("trustedPublisher", TrustedPublisher);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

@@ -84,6 +84,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         ZaiOrg,
         #pragma warning restore CS1591
+        [EnumMember(Value = "cloudflare")]
+        #pragma warning disable CS1591
+        Cloudflare,
+        #pragma warning restore CS1591
         [EnumMember(Value = "featherless")]
         #pragma warning disable CS1591
         Featherless,

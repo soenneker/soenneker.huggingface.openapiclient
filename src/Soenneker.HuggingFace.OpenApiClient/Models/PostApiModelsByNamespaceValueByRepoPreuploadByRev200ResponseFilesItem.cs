@@ -25,6 +25,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("shouldIgnore") is { } nullNodeShouldIgnore && nullNodeShouldIgnore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShouldIgnore = null;
             if (parseNode.GetChildNode("uploadMode") is null) { _explicitNullValueUploadMode = default!; _explicitNullProperties?.Remove("uploadMode"); }
             else if (parseNode.GetChildNode("uploadMode") is { } nullNodeUploadMode && nullNodeUploadMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UploadMode = null;
+            if (parseNode.GetChildNode("xetHash") is null) { _explicitNullValueXetHash = default!; _explicitNullProperties?.Remove("xetHash"); }
+            else if (parseNode.GetChildNode("xetHash") is { } nullNodeXetHash && nullNodeXetHash.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) XetHash = null;
         }
 
         /// <summary>The oid of the blob if it already exists in the repository. If the blob is a LFS file, it&apos;ll be the lfs oid.</summary>
@@ -53,6 +55,16 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>The uploadMode property</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiModelsByNamespaceValueByRepoPreuploadByRev200ResponseFilesItemUploadMode? UploadMode { get => _explicitNullValueUploadMode; set { _explicitNullValueUploadMode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uploadMode"); else _explicitNullProperties?.Remove("uploadMode"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiModelsByNamespaceValueByRepoPreuploadByRev200ResponseFilesItemUploadMode? _explicitNullValueUploadMode = default!;
+        /// <summary>Xet hash of the large file already at this path, Xet V2 repositories only.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? XetHash { get => _explicitNullValueXetHash; set { _explicitNullValueXetHash = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("xetHash"); else _explicitNullProperties?.Remove("xetHash"); } }
+        private string? _explicitNullValueXetHash = default!;
+#nullable restore
+#else
+        public string XetHash { get => _explicitNullValueXetHash; set { _explicitNullValueXetHash = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("xetHash"); else _explicitNullProperties?.Remove("xetHash"); } }
+        private string _explicitNullValueXetHash = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -69,12 +81,13 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "oid", n => { Oid = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "shouldIgnore", n => { ShouldIgnore = n.GetBoolValue(); } },
                 { "uploadMode", n => { UploadMode = n.GetEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiModelsByNamespaceValueByRepoPreuploadByRev200ResponseFilesItemUploadMode>(); } },
+                { "xetHash", n => { XetHash = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -87,7 +100,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteStringValue("oid", Oid);
             writer.WriteStringValue("path", Path);
             writer.WriteBoolValue("shouldIgnore", ShouldIgnore);
-            writer.WriteEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiModelsByNamespaceValueByRepoPreuploadByRev200ResponseFilesItemUploadMode>("uploadMode", UploadMode);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiModelsByNamespaceValueByRepoPreuploadByRev200ResponseFilesItemUploadMode>("uploadMode", UploadMode);
+            writer.WriteStringValue("xetHash", XetHash);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

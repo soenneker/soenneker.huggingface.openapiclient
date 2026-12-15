@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.HuggingFace.OpenApiClient.Models
 {
-    /// <summary>`pending` while the token awaits an administrator&apos;s decision, `approved` once it may act on the organization, `denied` if an administrator refused it, and `revoked` if an administrator withdrew access it had already been granted</summary>
+    /// <summary>`pending` while the token awaits an administrator&apos;s decision, `approved` once it may act on the organization, `denied` if an administrator refused it, `revoked` if an administrator withdrew access it had already been granted, and `exempt` for `read` and `write` tokens created before the organization exempted existing tokens from its token policy: they work without being fine-grained or approved, and an administrator can still revoke them</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetApiOrganizationsByNameSettingsTokens200ResponseItemAuthorizationStatus
     {
@@ -22,6 +22,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         [EnumMember(Value = "denied")]
         #pragma warning disable CS1591
         Denied,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "exempt")]
+        #pragma warning disable CS1591
+        Exempt,
         #pragma warning restore CS1591
     }
 }

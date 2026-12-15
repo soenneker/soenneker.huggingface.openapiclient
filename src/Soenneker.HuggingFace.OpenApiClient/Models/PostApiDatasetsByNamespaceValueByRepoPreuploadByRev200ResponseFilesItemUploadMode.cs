@@ -16,5 +16,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         Regular,
         #pragma warning restore CS1591
+        [EnumMember(Value = "xet")]
+        #pragma warning disable CS1591
+        Xet,
+        #pragma warning restore CS1591
     }
 }

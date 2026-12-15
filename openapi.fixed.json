@@ -1089,7 +1089,7 @@
           "orgs"
         ],
         "summary": "Update token policy",
-        "description": "Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. Omitted \u0060requiresApproval\u0060 and \u0060requiresRepoScope\u0060 keep their current value. Both are stored as false when \u0060enforceFineGrained\u0060 is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.",
+        "description": "Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. With \u0060exemptExistingClassicTokens\u0060, READ/WRITE tokens created before it was enabled keep working without approval, so members can migrate to fine-grained tokens at their own pace. Fine-grained tokens are not exempt. Omitted \u0060exemptExistingClassicTokens\u0060, \u0060requiresApproval\u0060 and \u0060requiresRepoScope\u0060 keep their current value. They are stored as false when \u0060enforceFineGrained\u0060 is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.",
         "operationId": "PostApiOrganizationsByNameSettingsTokens",
         "parameters": [
           {
@@ -6865,7 +6865,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-11T14:12:58.114Z"
+              "default": "2026-12-15T12:50:45.143Z"
             }
           }
         ],
@@ -6917,7 +6917,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-11T14:12:58.115Z"
+              "default": "2026-12-15T12:50:45.144Z"
             }
           }
         ],
@@ -6969,7 +6969,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-11T14:12:58.115Z"
+              "default": "2026-12-15T12:50:45.145Z"
             }
           },
           {
@@ -7255,7 +7255,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-11T14:12:58.115Z"
+              "default": "2026-12-15T12:50:45.144Z"
             }
           }
         ],
@@ -7851,6 +7851,17 @@
             }
           },
           {
+            "name": "billed_resource_group_id",
+            "in": "query",
+            "schema": {
+              "maxLength": 24,
+              "minLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string",
+              "description": "Resource group the endpoint is billed to, checked against its spend limit when \u0060incur_cost\u0060 is set. Unlike \u0060resource_group_id\u0060, it doesn\u0027t change the access check."
+            }
+          },
+          {
             "name": "repo_id",
             "in": "query",
             "schema": {
@@ -7960,6 +7971,17 @@
               "minLength": 24,
               "pattern": "^[0-9a-fA-F]{24}$",
               "type": "string"
+            }
+          },
+          {
+            "name": "billed_resource_group_id",
+            "in": "query",
+            "schema": {
+              "maxLength": 24,
+              "minLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string",
+              "description": "Resource group the endpoint is billed to, checked against its spend limit when \u0060incur_cost\u0060 is set. Unlike \u0060resource_group_id\u0060, it doesn\u0027t change the access check."
             }
           },
           {
@@ -8541,9 +8563,8 @@
             "name": "cursor",
             "in": "query",
             "schema": {
-              "contentEncoding": "base64",
-              "contentMediaType": "application/json",
-              "type": "string"
+              "type": "string",
+              "x-client-inline-scalar": true
             }
           },
           {
@@ -8630,9 +8651,8 @@
             "name": "cursor",
             "in": "query",
             "schema": {
-              "contentEncoding": "base64",
-              "contentMediaType": "application/json",
-              "type": "string"
+              "type": "string",
+              "x-client-inline-scalar": true
             }
           },
           {
@@ -8719,9 +8739,8 @@
             "name": "cursor",
             "in": "query",
             "schema": {
-              "contentEncoding": "base64",
-              "contentMediaType": "application/json",
-              "type": "string"
+              "type": "string",
+              "x-client-inline-scalar": true
             }
           },
           {
@@ -11117,7 +11136,7 @@
           "models"
         ],
         "summary": "Commit",
-        "description": "For legacy reason, we support both \u0060application/json\u0060 and \u0060application/x-ndjson\u0060 but we recommend using \u0060application/x-ndjson\u0060 to create a commit.\n\nJSON-lines payload:\n\u0060\u0060\u0060json\n{\n  \u0022key\u0022: \u0022header\u0022,\n  \u0022value\u0022: {\n    \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n    \u0022parentCommit\u0022: \u0022string (OPTIONAL - 40-character hex SHA)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022file\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n    \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022deletedEntry\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022lfsFile\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n    \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n    \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n    \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n\u0060\u0060\u0060\n\nJSON payload:\n\u0060\u0060\u0060json\n{\n  \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n  \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n  \u0022parentCommit\u0022: \u0022string (OPTIONAL - 40-character hex SHA)\u0022\n  \u0022files\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n      \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n      \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ],\n  \u0022deletedEntries\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022\n    }\n  ],\n  \u0022lfsFiles\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n      \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n      \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n      \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ]\n}\n\u0060\u0060\u0060\n",
+        "description": "For legacy reason, we support both \u0060application/json\u0060 and \u0060application/x-ndjson\u0060 but we recommend using \u0060application/x-ndjson\u0060 to create a commit.\n\nJSON-lines payload:\n\u0060\u0060\u0060json\n{\n  \u0022key\u0022: \u0022header\u0022,\n  \u0022value\u0022: {\n    \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n    \u0022parentCommit\u0022: \u0022string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022file\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n    \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022deletedEntry\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022lfsFile\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n    \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n    \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n    \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n\u0060\u0060\u0060\n\nJSON payload:\n\u0060\u0060\u0060json\n{\n  \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n  \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n  \u0022parentCommit\u0022: \u0022string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\u0022\n  \u0022files\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n      \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n      \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ],\n  \u0022deletedEntries\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022\n    }\n  ],\n  \u0022lfsFiles\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n      \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n      \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n      \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ]\n}\n\u0060\u0060\u0060\n",
         "operationId": "PostApiModelsByNamespaceValueByRepoCommitByRev",
         "parameters": [
           {
@@ -11188,7 +11207,7 @@
           "datasets"
         ],
         "summary": "Commit",
-        "description": "For legacy reason, we support both \u0060application/json\u0060 and \u0060application/x-ndjson\u0060 but we recommend using \u0060application/x-ndjson\u0060 to create a commit.\n\nJSON-lines payload:\n\u0060\u0060\u0060json\n{\n  \u0022key\u0022: \u0022header\u0022,\n  \u0022value\u0022: {\n    \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n    \u0022parentCommit\u0022: \u0022string (OPTIONAL - 40-character hex SHA)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022file\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n    \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022deletedEntry\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022lfsFile\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n    \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n    \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n    \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n\u0060\u0060\u0060\n\nJSON payload:\n\u0060\u0060\u0060json\n{\n  \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n  \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n  \u0022parentCommit\u0022: \u0022string (OPTIONAL - 40-character hex SHA)\u0022\n  \u0022files\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n      \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n      \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ],\n  \u0022deletedEntries\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022\n    }\n  ],\n  \u0022lfsFiles\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n      \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n      \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n      \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ]\n}\n\u0060\u0060\u0060\n",
+        "description": "For legacy reason, we support both \u0060application/json\u0060 and \u0060application/x-ndjson\u0060 but we recommend using \u0060application/x-ndjson\u0060 to create a commit.\n\nJSON-lines payload:\n\u0060\u0060\u0060json\n{\n  \u0022key\u0022: \u0022header\u0022,\n  \u0022value\u0022: {\n    \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n    \u0022parentCommit\u0022: \u0022string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022file\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n    \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022deletedEntry\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022lfsFile\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n    \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n    \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n    \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n\u0060\u0060\u0060\n\nJSON payload:\n\u0060\u0060\u0060json\n{\n  \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n  \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n  \u0022parentCommit\u0022: \u0022string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\u0022\n  \u0022files\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n      \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n      \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ],\n  \u0022deletedEntries\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022\n    }\n  ],\n  \u0022lfsFiles\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n      \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n      \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n      \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ]\n}\n\u0060\u0060\u0060\n",
         "operationId": "PostApiDatasetsByNamespaceValueByRepoCommitByRev",
         "parameters": [
           {
@@ -11259,7 +11278,7 @@
           "spaces"
         ],
         "summary": "Commit",
-        "description": "For legacy reason, we support both \u0060application/json\u0060 and \u0060application/x-ndjson\u0060 but we recommend using \u0060application/x-ndjson\u0060 to create a commit.\n\nJSON-lines payload:\n\u0060\u0060\u0060json\n{\n  \u0022key\u0022: \u0022header\u0022,\n  \u0022value\u0022: {\n    \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n    \u0022parentCommit\u0022: \u0022string (OPTIONAL - 40-character hex SHA)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022file\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n    \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022deletedEntry\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022lfsFile\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n    \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n    \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n    \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n\u0060\u0060\u0060\n\nJSON payload:\n\u0060\u0060\u0060json\n{\n  \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n  \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n  \u0022parentCommit\u0022: \u0022string (OPTIONAL - 40-character hex SHA)\u0022\n  \u0022files\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n      \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n      \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ],\n  \u0022deletedEntries\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022\n    }\n  ],\n  \u0022lfsFiles\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n      \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n      \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n      \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ]\n}\n\u0060\u0060\u0060\n",
+        "description": "For legacy reason, we support both \u0060application/json\u0060 and \u0060application/x-ndjson\u0060 but we recommend using \u0060application/x-ndjson\u0060 to create a commit.\n\nJSON-lines payload:\n\u0060\u0060\u0060json\n{\n  \u0022key\u0022: \u0022header\u0022,\n  \u0022value\u0022: {\n    \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n    \u0022parentCommit\u0022: \u0022string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022file\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n    \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n    \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022deletedEntry\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED)\u0022\n  }\n}\n{\n  \u0022key\u0022: \u0022lfsFile\u0022,\n  \u0022value\u0022: {\n    \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n    \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n    \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n    \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n    \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n  }\n}\n\u0060\u0060\u0060\n\nJSON payload:\n\u0060\u0060\u0060json\n{\n  \u0022summary\u0022: \u0022string (REQUIRED)\u0022,\n  \u0022description\u0022: \u0022string (OPTIONAL - defaults to empty string)\u0022,\n  \u0022parentCommit\u0022: \u0022string (OPTIONAL - full commit SHA, 40 or 64 hex characters)\u0022\n  \u0022files\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022,\n      \u0022content\u0022: \u0022string (OPTIONAL - required if oldPath not set)\u0022,\n      \u0022encoding\u0022: \u0022utf-8 | base64 (OPTIONAL - defaults to utf-8)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ],\n  \u0022deletedEntries\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED)\u0022\n    }\n  ],\n  \u0022lfsFiles\u0022: [\n    {\n      \u0022path\u0022: \u0022string (REQUIRED - max 1000 chars)\u0022,\n      \u0022oid\u0022: \u0022string (OPTIONAL - required if oldPath not set, 64 hex chars)\u0022,\n      \u0022algo\u0022: \u0022sha256 (OPTIONAL - only sha256 supported)\u0022,\n      \u0022size\u0022: \u0022number (OPTIONAL - required if oldPath is set)\u0022,\n      \u0022oldPath\u0022: \u0022string (OPTIONAL - for move/rename operations)\u0022\n    }\n  ]\n}\n\u0060\u0060\u0060\n",
         "operationId": "PostApiSpacesByNamespaceValueByRepoCommitByRev",
         "parameters": [
           {
@@ -23533,6 +23552,617 @@
         }
       }
     },
+    "/api/vps/hardware": {
+      "get": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Get VPS hardware",
+        "operationId": "GetApiVpsHardware",
+        "responses": {
+          "200": {
+            "description": "The hardware a VPS can be created with",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiVpsHardware200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vps/disk-performances": {
+      "get": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Get disk performances",
+        "operationId": "GetApiVpsDiskPerformances",
+        "responses": {
+          "200": {
+            "description": "The disk performance tiers a VPS can use, besides custom IOPS and throughput",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiVpsDiskPerformances200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vps/{namespaceValue}": {
+      "get": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "List VPS",
+        "operationId": "GetApiVpsByNamespaceValue",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 20
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "maxLength": 4096,
+              "type": "string",
+              "description": "Pagination cursor, from a link of a previous response\u0027s \u0060Link\u0060 header. Other filters are ignored."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The VPS of the namespace, newest first",
+            "headers": {
+              "Link": {
+                "description": "Link header for pagination, can contain a \u0060rel=\u0022next\u0022\u0060 link",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Create a VPS",
+        "operationId": "PostApiVpsByNamespaceValue",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The VPS, being created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vps/{namespaceValue}/{vpsId}": {
+      "get": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Get a VPS",
+        "operationId": "GetApiVpsByNamespaceValueByVpsId",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The VPS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Update a VPS",
+        "operationId": "PatchApiVpsByNamespaceValueByVpsId",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsIdRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The VPS after the update",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Delete a VPS",
+        "description": "Delete a VPS with its disk and its public IP",
+        "operationId": "DeleteApiVpsByNamespaceValueByVpsId",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            },
+            "x-client-success-response-status": "204"
+          }
+        }
+      }
+    },
+    "/api/vps/{namespaceValue}/{vpsId}/start": {
+      "post": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Start a VPS",
+        "description": "Start a stopped VPS",
+        "operationId": "PostApiVpsByNamespaceValueByVpsIdStart",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The VPS, being started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vps/{namespaceValue}/{vpsId}/stop": {
+      "post": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Stop a VPS",
+        "description": "Stop a running VPS. Its disk is kept, and billed, until it is deleted.",
+        "operationId": "PostApiVpsByNamespaceValueByVpsIdStop",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The VPS, being stopped",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vps/{namespaceValue}/{vpsId}/restart": {
+      "post": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Restart a VPS",
+        "description": "Restart a running VPS",
+        "operationId": "PostApiVpsByNamespaceValueByVpsIdRestart",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The VPS, being restarted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vps/{namespaceValue}/{vpsId}/disk": {
+      "get": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Get VPS disk",
+        "operationId": "GetApiVpsByNamespaceValueByVpsIdDisk",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The disk of the VPS and its last measured usage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdDisk200Response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Grow VPS disk",
+        "operationId": "PostApiVpsByNamespaceValueByVpsIdDisk",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDiskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The VPS, its disk being grown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vps/{namespaceValue}/{vpsId}/logs": {
+      "get": {
+        "tags": [
+          "vps"
+        ],
+        "summary": "Get VPS logs",
+        "description": "Get the logs of a VPS as a paginated JSON array, or stream them with server-sent events when the request has \u0060Accept: text/event-stream\u0060.",
+        "operationId": "GetApiVpsByNamespaceValueByVpsIdLogs",
+        "parameters": [
+          {
+            "name": "namespaceValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vpsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Filter by log level"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "maxLength": 1024,
+              "type": "string",
+              "description": "Case-insensitive substring search on the log line"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Lower bound of the time window, inclusive (RFC 3339)"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Upper bound of the time window, inclusive (RFC 3339). JSON only."
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdLogsOrderParameter"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 5000,
+              "minimum": 1,
+              "type": "integer",
+              "description": "JSON only"
+            }
+          },
+          {
+            "name": "tail",
+            "in": "query",
+            "schema": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer",
+              "description": "Maximum number of recent lines to send first. Stream only.",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "line_max_length",
+            "in": "query",
+            "schema": {
+              "maximum": 9007199254740991,
+              "exclusiveMinimum": 0,
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "maxLength": 4096,
+              "type": "string",
+              "description": "Pagination cursor, from a link of a previous response\u0027s \u0060Link\u0060 header. Other filters are ignored."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Log entries",
+            "headers": {
+              "Link": {
+                "description": "Link header for pagination, can contain \u0060rel=\u0022next\u0022\u0060, \u0060rel=\u0022prev\u0022\u0060 and \u0060rel=\u0022next_sse\u0022\u0060 links. Request \u0060next_sse\u0060 with \u0060Accept: text/event-stream\u0060 to stream the logs that follow.",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdLogs200ResponseSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/partners/{provider}/models": {
       "post": {
         "tags": [
@@ -24105,6 +24735,9 @@
           "enforceFineGrained": {
             "type": "boolean"
           },
+          "exemptExistingClassicTokens": {
+            "type": "boolean"
+          },
           "requiresApproval": {
             "type": "boolean"
           },
@@ -24117,12 +24750,16 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "required": [
           "enforceFineGrained",
+          "exemptExistingClassicTokens",
           "requiresApproval",
           "requiresRepoScope"
         ],
         "type": "object",
         "properties": {
           "enforceFineGrained": {
+            "type": "boolean"
+          },
+          "exemptExistingClassicTokens": {
             "type": "boolean"
           },
           "requiresApproval": {
@@ -29110,6 +29747,10 @@
           "gitIgnore": {
             "type": "string",
             "description": "Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of \u0060.gitignore\u0060 for the revision."
+          },
+          "supportsXetUploadMode": {
+            "type": "boolean",
+            "description": "Set to true to receive \u0060uploadMode: \u0022xet\u0022\u0060 for large files in Xet V2 repositories and commit them with \u0060lfsFile\u0060 entries of \u0060algo: \u0022xet\u0022\u0060. Otherwise they get \u0060uploadMode: \u0022lfs\u0022\u0060, upload with Xet, and commit the sha256."
           }
         }
       },
@@ -29154,6 +29795,10 @@
           "gitIgnore": {
             "type": "string",
             "description": "Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of \u0060.gitignore\u0060 for the revision."
+          },
+          "supportsXetUploadMode": {
+            "type": "boolean",
+            "description": "Set to true to receive \u0060uploadMode: \u0022xet\u0022\u0060 for large files in Xet V2 repositories and commit them with \u0060lfsFile\u0060 entries of \u0060algo: \u0022xet\u0022\u0060. Otherwise they get \u0060uploadMode: \u0022lfs\u0022\u0060, upload with Xet, and commit the sha256."
           }
         }
       },
@@ -29198,6 +29843,10 @@
           "gitIgnore": {
             "type": "string",
             "description": "Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of \u0060.gitignore\u0060 for the revision."
+          },
+          "supportsXetUploadMode": {
+            "type": "boolean",
+            "description": "Set to true to receive \u0060uploadMode: \u0022xet\u0022\u0060 for large files in Xet V2 repositories and commit them with \u0060lfsFile\u0060 entries of \u0060algo: \u0022xet\u0022\u0060. Otherwise they get \u0060uploadMode: \u0022lfs\u0022\u0060, upload with Xet, and commit the sha256."
           }
         }
       },
@@ -30798,6 +31447,12 @@
           },
           "trustedPublisher": {
             "type": "boolean"
+          },
+          "hashAlgorithm": {
+            "$ref": "#/components/schemas/GetApiKernelsByNamespaceValueByRepo200ResponseHashAlgorithm"
+          },
+          "storageVersion": {
+            "$ref": "#/components/schemas/GetApiKernelsByNamespaceValueByRepo200ResponseStorageVersion"
           }
         },
         "additionalProperties": false
@@ -30874,6 +31529,12 @@
           },
           "trustedPublisher": {
             "type": "boolean"
+          },
+          "hashAlgorithm": {
+            "$ref": "#/components/schemas/GetApiKernelsByNamespaceValueByRepoRevisionByRev200ResponseHashAlgorithm"
+          },
+          "storageVersion": {
+            "$ref": "#/components/schemas/GetApiKernelsByNamespaceValueByRepoRevisionByRev200ResponseStorageVersion"
           }
         },
         "additionalProperties": false
@@ -35304,6 +35965,683 @@
         },
         "additionalProperties": false
       },
+      "PostApiVpsByNamespaceValueRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "flavor",
+          "dockerImage",
+          "disk"
+        ],
+        "type": "object",
+        "properties": {
+          "flavor": {
+            "type": "string",
+            "description": "Hardware flavor, from \u0060GET /api/vps/hardware\u0060"
+          },
+          "dockerImage": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Docker image the VPS boots from, e.g. \u0060ubuntu:24.04\u0060"
+          },
+          "name": {
+            "maxLength": 64,
+            "type": "string",
+            "description": "Free text, not unique within the namespace"
+          },
+          "sshPublicKeys": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "OpenSSH public keys allowed to log in as root. When empty, users with write access to the namespace log in with their Hub SSH keys."
+          },
+          "disk": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequestDisk"
+          },
+          "initScript": {
+            "type": "string",
+            "description": "Shell script of at most 16 KiB run once as root at the first boot. Stored in clear: no secrets."
+          },
+          "keepPublicIp": {
+            "type": "boolean",
+            "description": "Keep the public IP while the VPS is stopped (billed) instead of releasing it"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequestLabels"
+          }
+        }
+      },
+      "PostApiVpsByNamespaceValue200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "id",
+          "createdAt",
+          "owner",
+          "createdBy",
+          "name",
+          "flavor",
+          "dockerImage",
+          "labels",
+          "sshPublicKeys",
+          "initScript",
+          "keepPublicIp",
+          "disk",
+          "status",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 date"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseOwner"
+          },
+          "createdBy": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseCreatedBy"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseLabels"
+          },
+          "sshPublicKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initScript": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseDisk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseStatus"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsId200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "id",
+          "createdAt",
+          "owner",
+          "createdBy",
+          "name",
+          "flavor",
+          "dockerImage",
+          "labels",
+          "sshPublicKeys",
+          "initScript",
+          "keepPublicIp",
+          "disk",
+          "status",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 date"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseOwner"
+          },
+          "createdBy": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseCreatedBy"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseLabels"
+          },
+          "sshPublicKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initScript": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseDisk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseStatus"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchApiVpsByNamespaceValueByVpsIdRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 64,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 clears the name"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsIdRequestLabels"
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsIdRequestAutoGrow"
+          },
+          "diskPerformance": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance"
+          }
+        }
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "id",
+          "createdAt",
+          "owner",
+          "createdBy",
+          "name",
+          "flavor",
+          "dockerImage",
+          "labels",
+          "sshPublicKeys",
+          "initScript",
+          "keepPublicIp",
+          "disk",
+          "status",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 date"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseOwner"
+          },
+          "createdBy": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseCreatedBy"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseLabels"
+          },
+          "sshPublicKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initScript": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseDisk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseStatus"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "id",
+          "createdAt",
+          "owner",
+          "createdBy",
+          "name",
+          "flavor",
+          "dockerImage",
+          "labels",
+          "sshPublicKeys",
+          "initScript",
+          "keepPublicIp",
+          "disk",
+          "status",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 date"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseOwner"
+          },
+          "createdBy": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseCreatedBy"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseLabels"
+          },
+          "sshPublicKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initScript": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseDisk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatus"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "id",
+          "createdAt",
+          "owner",
+          "createdBy",
+          "name",
+          "flavor",
+          "dockerImage",
+          "labels",
+          "sshPublicKeys",
+          "initScript",
+          "keepPublicIp",
+          "disk",
+          "status",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 date"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseOwner"
+          },
+          "createdBy": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseCreatedBy"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseLabels"
+          },
+          "sshPublicKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initScript": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseDisk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatus"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "id",
+          "createdAt",
+          "owner",
+          "createdBy",
+          "name",
+          "flavor",
+          "dockerImage",
+          "labels",
+          "sshPublicKeys",
+          "initScript",
+          "keepPublicIp",
+          "disk",
+          "status",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 date"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseOwner"
+          },
+          "createdBy": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseCreatedBy"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseLabels"
+          },
+          "sshPublicKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initScript": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseDisk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatus"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsIdDisk200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow",
+          "usage",
+          "usedPercent",
+          "change"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdDisk200ResponsePerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdDisk200ResponseAutoGrow"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdDisk200ResponseUsage"
+          },
+          "usedPercent": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "change": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdDisk200ResponseChange"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDiskRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "sizeGb"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "New disk size, rounded up to a whole GiB: a disk can only grow"
+          }
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "id",
+          "createdAt",
+          "owner",
+          "createdBy",
+          "name",
+          "flavor",
+          "dockerImage",
+          "labels",
+          "sshPublicKeys",
+          "initScript",
+          "keepPublicIp",
+          "disk",
+          "status",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 date"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseOwner"
+          },
+          "createdBy": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseCreatedBy"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseLabels"
+          },
+          "sshPublicKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initScript": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseDisk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatus"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+          }
+        },
+        "additionalProperties": false
+      },
       "PostApiPartnersByProviderModelsRequest": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "anyOf": [
@@ -35357,6 +36695,7 @@
             "together",
             "wavespeed",
             "zai-org",
+            "cloudflare",
             "featherless",
             "fireworks",
             "z-ai",
@@ -35455,6 +36794,10 @@
               {
                 "value": "zai-org",
                 "name": "ZaiOrg"
+              },
+              {
+                "value": "cloudflare",
+                "name": "Cloudflare"
               },
               {
                 "value": "featherless",
@@ -36326,6 +37669,34 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseSchemaItem"
+        }
+      },
+      "GetApiVpsHardware200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetApiVpsHardware200ResponseSchemaItem"
+        }
+      },
+      "GetApiVpsDiskPerformances200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetApiVpsDiskPerformances200ResponseSchemaItem"
+        }
+      },
+      "GetApiVpsByNamespaceValue200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseSchemaItem"
+        }
+      },
+      "GetApiVpsByNamespaceValueByVpsIdLogs200ResponseSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdLogs200ResponseSchemaItem"
         }
       },
       "GetApiNotifications200ResponseNotificationsItem": {
@@ -38844,6 +40215,11 @@
           "type"
         ]
       },
+      "GetApiKernelsByNamespaceValueByRepo200ResponseStorageVersion": {
+        "type": "number",
+        "default": 1,
+        "x-client-original-const": 1
+      },
       "GetApiKernelsByNamespaceValueByRepoRevisionByRev200ResponseGated": {
         "anyOf": [
           {
@@ -38890,6 +40266,11 @@
         "required": [
           "type"
         ]
+      },
+      "GetApiKernelsByNamespaceValueByRepoRevisionByRev200ResponseStorageVersion": {
+        "type": "number",
+        "default": 1,
+        "x-client-original-const": 1
       },
       "GetApiDatasetsByNamespaceValueByRepoLeaderboard200ResponseItemAuthor": {
         "discriminator": {
@@ -39565,6 +40946,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -39662,6 +41044,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -41499,6 +42885,30 @@
         "required": [
           "type"
         ]
+      },
+      "PostApiVpsByNamespaceValueRequestDiskPerformance": {
+        "anyOf": [
+          {
+            "type": "string",
+            "description": "A disk performance tier, from \u0060GET /api/vps/disk-performances\u0060"
+          },
+          {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequestDiskPerformanceAnyOf2"
+          }
+        ],
+        "description": "A disk performance tier, or custom IOPS and throughput"
+      },
+      "PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance": {
+        "anyOf": [
+          {
+            "type": "string",
+            "description": "A disk performance tier, from \u0060GET /api/vps/disk-performances\u0060"
+          },
+          {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformanceAnyOf2"
+          }
+        ],
+        "description": "Changes the disk performance live"
       },
       "PostApiPartnersByProviderModelsRequestAnyOf1": {
         "required": [
@@ -44570,6 +45980,44 @@
           }
         }
       },
+      "PostApiVpsByNamespaceValueRequestDiskPerformanceAnyOf2": {
+        "required": [
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "iops": {
+            "maximum": 9007199254740991,
+            "exclusiveMinimum": 0,
+            "type": "integer",
+            "format": "int64"
+          },
+          "throughputMBps": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        }
+      },
+      "PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformanceAnyOf2": {
+        "required": [
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "iops": {
+            "maximum": 9007199254740991,
+            "exclusiveMinimum": 0,
+            "type": "integer",
+            "format": "int64"
+          },
+          "throughputMBps": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        }
+      },
       "PostApiOrganizationsByNameResourceGroupsByResourceGroupIdSettingsRequestAutoJoinOneOf1Enabled": {
         "anyOf": [
           {
@@ -44627,6 +46075,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -44724,6 +46173,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -44974,6 +46427,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -45071,6 +46525,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -45378,6 +46836,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -45475,6 +46934,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -45760,6 +47223,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -45857,6 +47321,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -46164,6 +47632,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -46261,6 +47730,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -46546,6 +48019,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -46643,6 +48117,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -46928,6 +48406,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -47025,6 +48504,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -47310,6 +48793,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -47407,6 +48891,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -49102,6 +50590,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -49199,6 +50688,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -53800,8 +55293,7 @@
       },
       "PostApiModelsByNamespaceValueByRepoLfsFilesDuplicateRequestFilesItem": {
         "required": [
-          "xetHash",
-          "sha256"
+          "xetHash"
         ],
         "type": "object",
         "properties": {
@@ -53826,7 +55318,6 @@
       "PostApiModelsByNamespaceValueByRepoLfsFilesDuplicate200ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -53837,7 +55328,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -53849,7 +55340,6 @@
       "PostApiModelsByNamespaceValueByRepoLfsFilesDuplicate207ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -53860,7 +55350,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -53887,8 +55377,7 @@
       },
       "PostApiKernelsByNamespaceValueByRepoLfsFilesDuplicateRequestFilesItem": {
         "required": [
-          "xetHash",
-          "sha256"
+          "xetHash"
         ],
         "type": "object",
         "properties": {
@@ -53913,7 +55402,6 @@
       "PostApiKernelsByNamespaceValueByRepoLfsFilesDuplicate200ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -53924,7 +55412,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -53936,7 +55424,6 @@
       "PostApiKernelsByNamespaceValueByRepoLfsFilesDuplicate207ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -53947,7 +55434,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -53974,8 +55461,7 @@
       },
       "PostApiDatasetsByNamespaceValueByRepoLfsFilesDuplicateRequestFilesItem": {
         "required": [
-          "xetHash",
-          "sha256"
+          "xetHash"
         ],
         "type": "object",
         "properties": {
@@ -54000,7 +55486,6 @@
       "PostApiDatasetsByNamespaceValueByRepoLfsFilesDuplicate200ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -54011,7 +55496,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -54023,7 +55508,6 @@
       "PostApiDatasetsByNamespaceValueByRepoLfsFilesDuplicate207ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -54034,7 +55518,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -54061,8 +55545,7 @@
       },
       "PostApiSpacesByNamespaceValueByRepoLfsFilesDuplicateRequestFilesItem": {
         "required": [
-          "xetHash",
-          "sha256"
+          "xetHash"
         ],
         "type": "object",
         "properties": {
@@ -54087,7 +55570,6 @@
       "PostApiSpacesByNamespaceValueByRepoLfsFilesDuplicate200ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -54098,7 +55580,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -54110,7 +55592,6 @@
       "PostApiSpacesByNamespaceValueByRepoLfsFilesDuplicate207ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -54121,7 +55602,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -54148,8 +55629,7 @@
       },
       "PostApiBucketsByNamespaceValueByRepoLfsFilesDuplicateRequestFilesItem": {
         "required": [
-          "xetHash",
-          "sha256"
+          "xetHash"
         ],
         "type": "object",
         "properties": {
@@ -54174,7 +55654,6 @@
       "PostApiBucketsByNamespaceValueByRepoLfsFilesDuplicate200ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -54185,7 +55664,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -54197,7 +55676,6 @@
       "PostApiBucketsByNamespaceValueByRepoLfsFilesDuplicate207ResponseFailedItem": {
         "required": [
           "xetHash",
-          "sha256",
           "error"
         ],
         "type": "object",
@@ -54208,7 +55686,7 @@
           },
           "sha256": {
             "type": "string",
-            "description": "sha256 of the file that failed"
+            "description": "sha256 of the file that failed, if given"
           },
           "error": {
             "type": "string",
@@ -54496,6 +55974,10 @@
           "oid": {
             "type": "string",
             "description": "The oid of the blob if it already exists in the repository. If the blob is a LFS file, it\u0027ll be the lfs oid."
+          },
+          "xetHash": {
+            "type": "string",
+            "description": "Xet hash of the large file already at this path, Xet V2 repositories only."
           }
         },
         "additionalProperties": false
@@ -54539,6 +56021,10 @@
           "oid": {
             "type": "string",
             "description": "The oid of the blob if it already exists in the repository. If the blob is a LFS file, it\u0027ll be the lfs oid."
+          },
+          "xetHash": {
+            "type": "string",
+            "description": "Xet hash of the large file already at this path, Xet V2 repositories only."
           }
         },
         "additionalProperties": false
@@ -54582,6 +56068,10 @@
           "oid": {
             "type": "string",
             "description": "The oid of the blob if it already exists in the repository. If the blob is a LFS file, it\u0027ll be the lfs oid."
+          },
+          "xetHash": {
+            "type": "string",
+            "description": "Xet hash of the large file already at this path, Xet V2 repositories only."
           }
         },
         "additionalProperties": false
@@ -59063,6 +60553,918 @@
         },
         "additionalProperties": false
       },
+      "PostApiVpsByNamespaceValueRequestDisk": {
+        "required": [
+          "sizeGb"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Rounded up to a whole GiB"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequestDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequestDiskAutoGrow"
+          }
+        }
+      },
+      "PostApiVpsByNamespaceValueRequestLabels": {
+        "propertyNames": {
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]\u002B$",
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]*$",
+          "type": "string"
+        },
+        "description": "At most 20 labels of the VPS as key-value pairs, with the same rules as the labels of a job"
+      },
+      "PostApiVpsByNamespaceValue200ResponseOwner": {
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseOwnerType"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValue200ResponseCreatedBy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValue200ResponseLabels": {
+        "propertyNames": {
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "PostApiVpsByNamespaceValue200ResponseDisk": {
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseDiskAutoGrow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValue200ResponseStatus": {
+        "required": [
+          "stage",
+          "message",
+          "publicIp",
+          "sshReady",
+          "diskChange"
+        ],
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseStatusStage"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the VPS is not running, when known"
+          },
+          "publicIp": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sshReady": {
+            "type": "boolean",
+            "description": "Whether the VPS answers SSH on its public IP"
+          },
+          "diskChange": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseStatusDiskChange"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseOwner": {
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseOwnerType"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseCreatedBy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseLabels": {
+        "propertyNames": {
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseDisk": {
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseDiskAutoGrow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseStatus": {
+        "required": [
+          "stage",
+          "message",
+          "publicIp",
+          "sshReady",
+          "diskChange"
+        ],
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseStatusStage"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the VPS is not running, when known"
+          },
+          "publicIp": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sshReady": {
+            "type": "boolean",
+            "description": "Whether the VPS answers SSH on its public IP"
+          },
+          "diskChange": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChange"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchApiVpsByNamespaceValueByVpsIdRequestLabels": {
+        "propertyNames": {
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]\u002B$",
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]*$",
+          "type": "string"
+        },
+        "description": "Replaces all the labels; an empty object clears them"
+      },
+      "PatchApiVpsByNamespaceValueByVpsIdRequestAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "description": "\u0060null\u0060 turns auto-grow off"
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseOwner": {
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseOwnerType"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseCreatedBy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseLabels": {
+        "propertyNames": {
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseDisk": {
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseDiskAutoGrow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseStatus": {
+        "required": [
+          "stage",
+          "message",
+          "publicIp",
+          "sshReady",
+          "diskChange"
+        ],
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseStatusStage"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the VPS is not running, when known"
+          },
+          "publicIp": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sshReady": {
+            "type": "boolean",
+            "description": "Whether the VPS answers SSH on its public IP"
+          },
+          "diskChange": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChange"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseOwner": {
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseOwnerType"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseCreatedBy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseLabels": {
+        "propertyNames": {
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseDisk": {
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseDiskAutoGrow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatus": {
+        "required": [
+          "stage",
+          "message",
+          "publicIp",
+          "sshReady",
+          "diskChange"
+        ],
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatusStage"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the VPS is not running, when known"
+          },
+          "publicIp": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sshReady": {
+            "type": "boolean",
+            "description": "Whether the VPS answers SSH on its public IP"
+          },
+          "diskChange": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatusDiskChange"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseOwner": {
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseOwnerType"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseCreatedBy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseLabels": {
+        "propertyNames": {
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseDisk": {
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseDiskAutoGrow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatus": {
+        "required": [
+          "stage",
+          "message",
+          "publicIp",
+          "sshReady",
+          "diskChange"
+        ],
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatusStage"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the VPS is not running, when known"
+          },
+          "publicIp": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sshReady": {
+            "type": "boolean",
+            "description": "Whether the VPS answers SSH on its public IP"
+          },
+          "diskChange": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatusDiskChange"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseOwner": {
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseOwnerType"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseCreatedBy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseLabels": {
+        "propertyNames": {
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseDisk": {
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseDiskAutoGrow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatus": {
+        "required": [
+          "stage",
+          "message",
+          "publicIp",
+          "sshReady",
+          "diskChange"
+        ],
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatusStage"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the VPS is not running, when known"
+          },
+          "publicIp": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sshReady": {
+            "type": "boolean",
+            "description": "Whether the VPS answers SSH on its public IP"
+          },
+          "diskChange": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatusDiskChange"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsIdDisk200ResponsePerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsIdDisk200ResponseAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsIdDisk200ResponseUsage": {
+        "required": [
+          "usedBytes",
+          "capacityBytes",
+          "measuredAt"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "usedBytes": {
+            "type": "number"
+          },
+          "capacityBytes": {
+            "type": "number"
+          },
+          "measuredAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "\u0060null\u0060 until the VPS has run long enough to be measured"
+      },
+      "GetApiVpsByNamespaceValueByVpsIdDisk200ResponseChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdDisk200ResponseChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseOwner": {
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseOwnerType"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseCreatedBy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseLabels": {
+        "propertyNames": {
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseDisk": {
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseDiskAutoGrow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatus": {
+        "required": [
+          "stage",
+          "message",
+          "publicIp",
+          "sshReady",
+          "diskChange"
+        ],
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatusStage"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the VPS is not running, when known"
+          },
+          "publicIp": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sshReady": {
+            "type": "boolean",
+            "description": "Whether the VPS answers SSH on its public IP"
+          },
+          "diskChange": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatusDiskChange"
+          }
+        },
+        "additionalProperties": false
+      },
       "GetApiSettingsWebhooks200ResponseSchemaItem": {
         "required": [
           "id",
@@ -61551,6 +63953,163 @@
           },
           "jobSpec": {
             "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseSchemaItemJobSpec"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsHardware200ResponseSchemaItem": {
+        "required": [
+          "name",
+          "cpu",
+          "memoryGb",
+          "accelerator"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "cpu": {
+            "type": "number"
+          },
+          "memoryGb": {
+            "type": "number"
+          },
+          "accelerator": {
+            "$ref": "#/components/schemas/GetApiVpsHardware200ResponseSchemaItemAccelerator"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsDiskPerformances200ResponseSchemaItem": {
+        "required": [
+          "name",
+          "description",
+          "iops",
+          "throughputMBps",
+          "default"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          },
+          "default": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValue200ResponseSchemaItem": {
+        "required": [
+          "id",
+          "createdAt",
+          "owner",
+          "createdBy",
+          "name",
+          "flavor",
+          "dockerImage",
+          "labels",
+          "sshPublicKeys",
+          "initScript",
+          "keepPublicIp",
+          "disk",
+          "status",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 date"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseSchemaItemOwner"
+          },
+          "createdBy": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseSchemaItemCreatedBy"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "flavor": {
+            "type": "string"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseSchemaItemLabels"
+          },
+          "sshPublicKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initScript": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "keepPublicIp": {
+            "type": "boolean"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseSchemaItemDisk"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseSchemaItemStatus"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsIdLogs200ResponseSchemaItem": {
+        "required": [
+          "timestamp",
+          "level",
+          "stream",
+          "line"
+        ],
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string"
+          },
+          "level": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "stream": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -75828,6 +78387,558 @@
         },
         "additionalProperties": false
       },
+      "PostApiVpsByNamespaceValueRequestDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": "object",
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        }
+      },
+      "PostApiVpsByNamespaceValue200ResponseDiskPerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValue200ResponseDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValue200ResponseStatusDiskChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValue200ResponseStatusDiskChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseDiskPerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseDiskPerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseDiskPerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatusDiskChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatusDiskChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseDiskPerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatusDiskChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatusDiskChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseDiskPerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatusDiskChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatusDiskChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseDiskPerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatusDiskChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatusDiskChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
+      },
       "GetApiOrganizationsByNameSettingsTokens200ResponseSchemaItemOwner": {
         "required": [
           "_id",
@@ -75860,8 +78971,7 @@
       },
       "GetApiOrganizationsByNameSettingsTokens200ResponseSchemaItemAuthorization": {
         "required": [
-          "status",
-          "requestedAt"
+          "status"
         ],
         "type": "object",
         "properties": {
@@ -75871,7 +78981,7 @@
           "requestedAt": {
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
             "type": "string",
-            "description": "Date the token first requested access to the organization",
+            "description": "Date the token first requested access to the organization. Absent on \u0060exempt\u0060 tokens",
             "format": "date-time"
           },
           "authorizedAt": {
@@ -75885,7 +78995,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Where the token stands in the organization\u0027s approval flow. Reported by organizations that require administrator approval of member tokens, and on any token whose access has been revoked"
+        "description": "Where the token stands in the organization\u0027s approval flow. Reported by organizations that require administrator approval of member tokens, on any token whose access has been revoked, and on \u0060exempt\u0060 tokens"
       },
       "GetApiOrganizationsByNameSettingsTokens200ResponseSchemaItemFineGrained": {
         "required": [
@@ -78092,6 +81202,137 @@
           },
           "hfToken": {
             "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseItemJobSpecHfToken"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsHardware200ResponseSchemaItemAccelerator": {
+        "required": [
+          "model",
+          "quantity",
+          "vramGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "vramGb": {
+            "type": [
+              "null",
+              "number"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValue200ResponseSchemaItemOwner": {
+        "required": [
+          "id",
+          "name",
+          "type",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemOwnerType"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValue200ResponseSchemaItemCreatedBy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValue200ResponseSchemaItemLabels": {
+        "propertyNames": {
+          "type": "string"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "GetApiVpsByNamespaceValue200ResponseSchemaItemDisk": {
+        "required": [
+          "sizeGb",
+          "performance",
+          "autoGrow"
+        ],
+        "type": "object",
+        "properties": {
+          "sizeGb": {
+            "type": "number"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemDiskPerformance"
+          },
+          "autoGrow": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemDiskAutoGrow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValue200ResponseSchemaItemStatus": {
+        "required": [
+          "stage",
+          "message",
+          "publicIp",
+          "sshReady",
+          "diskChange"
+        ],
+        "type": "object",
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemStatusStage"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the VPS is not running, when known"
+          },
+          "publicIp": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sshReady": {
+            "type": "boolean",
+            "description": "Whether the VPS answers SSH on its public IP"
+          },
+          "diskChange": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemStatusDiskChange"
           }
         },
         "additionalProperties": false
@@ -82535,32 +85776,14 @@
         "additionalProperties": false
       },
       "GetApiModelsByNamespaceValueByRepoUserAccessRequestByStatus200ResponseItemUserServiceAccount": {
-        "required": [
-          "id",
-          "org",
-          "orgAvatarUrl"
-        ],
         "type": "object",
         "properties": {
-          "id": {
-            "maxLength": 24,
-            "minLength": 24,
-            "pattern": "^[0-9a-f]{24}$",
-            "type": "string",
-            "description": "A hex string of 24 characters representing an ObjectId."
-          },
-          "org": {
-            "type": "string"
-          },
-          "orgAvatarUrl": {
-            "type": "string"
-          },
-          "description": {
+          "orgName": {
             "type": "string"
           }
         },
         "additionalProperties": false,
-        "description": "Set when the user is a service account"
+        "description": "Present when the requester is a service account acting for an organization"
       },
       "GetApiDatasetsByNamespaceValueByRepoUserAccessRequestByStatus200ResponseItemUserOrgsItem": {
         "required": [
@@ -82587,32 +85810,14 @@
         "additionalProperties": false
       },
       "GetApiDatasetsByNamespaceValueByRepoUserAccessRequestByStatus200ResponseItemUserServiceAccount": {
-        "required": [
-          "id",
-          "org",
-          "orgAvatarUrl"
-        ],
         "type": "object",
         "properties": {
-          "id": {
-            "maxLength": 24,
-            "minLength": 24,
-            "pattern": "^[0-9a-f]{24}$",
-            "type": "string",
-            "description": "A hex string of 24 characters representing an ObjectId."
-          },
-          "org": {
-            "type": "string"
-          },
-          "orgAvatarUrl": {
-            "type": "string"
-          },
-          "description": {
+          "orgName": {
             "type": "string"
           }
         },
         "additionalProperties": false,
-        "description": "Set when the user is a service account"
+        "description": "Present when the requester is a service account acting for an organization"
       },
       "GetApiDailyPapers200ResponseItemPaperAuthorsItem": {
         "required": [
@@ -83261,6 +86466,81 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValue200ResponseItemDiskPerformance": {
+        "required": [
+          "tier",
+          "iops",
+          "throughputMBps"
+        ],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060null\u0060 for custom IOPS and throughput"
+          },
+          "iops": {
+            "type": "number"
+          },
+          "throughputMBps": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValue200ResponseItemDiskAutoGrow": {
+        "required": [
+          "maxSizeGb"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "maxSizeGb": {
+            "exclusiveMinimum": 0,
+            "type": "number",
+            "description": "Size the disk never grows past"
+          },
+          "stepGb": {
+            "exclusiveMinimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Size added each time; by default 25% of the disk, at least 10.74 GB (10 GiB)"
+          },
+          "thresholdPercent": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Usage that triggers a grow"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetApiVpsByNamespaceValue200ResponseItemStatusDiskChange": {
+        "required": [
+          "state",
+          "message"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemStatusDiskChangeState"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A disk size or performance change not applied yet, or refused"
       },
       "GetApiWhoamiV2200ResponseAnyOf1AuthAccessTokenFineGrained": {
         "required": [
@@ -86881,6 +90161,27 @@
           ]
         }
       },
+      "GetApiKernelsByNamespaceValueByRepo200ResponseHashAlgorithm": {
+        "enum": [
+          "sha1",
+          "sha256"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiKernelsByNamespaceValueByRepo200ResponseHashAlgorithm",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "sha1",
+              "name": "Sha1"
+            },
+            {
+              "value": "sha256",
+              "name": "Sha256"
+            }
+          ]
+        }
+      },
       "GetApiKernelsByNamespaceValueByRepoRevisionByRev200ResponseRepoType": {
         "enum": [
           "kernel"
@@ -86935,6 +90236,27 @@
             {
               "value": "webgpu",
               "name": "Webgpu"
+            }
+          ]
+        }
+      },
+      "GetApiKernelsByNamespaceValueByRepoRevisionByRev200ResponseHashAlgorithm": {
+        "enum": [
+          "sha1",
+          "sha256"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiKernelsByNamespaceValueByRepoRevisionByRev200ResponseHashAlgorithm",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "sha1",
+              "name": "Sha1"
+            },
+            {
+              "value": "sha256",
+              "name": "Sha256"
             }
           ]
         }
@@ -109153,6 +112475,7 @@
           "org.settings.profile",
           "org.settings.resource_groups",
           "org.settings.publisher_gating",
+          "org.settings.gated_repositories",
           "org.settings.inference_providers",
           "org.settings.inference_providers.keys.add",
           "org.settings.inference_providers.keys.remove",
@@ -109180,6 +112503,10 @@
           "org.token_approval.authorization_request.denied",
           "org.token_repo_scope.enabled",
           "org.token_repo_scope.disabled",
+          "org.token_fine_grained.enabled",
+          "org.token_fine_grained.disabled",
+          "org.token_classic_exemption.enabled",
+          "org.token_classic_exemption.disabled",
           "org.oauth_app_approval.enabled",
           "org.oauth_app_approval.disabled",
           "org.oauth_app_approval.requested",
@@ -109438,6 +112765,10 @@
               "name": "OrgSettingsPublisherGating"
             },
             {
+              "value": "org.settings.gated_repositories",
+              "name": "OrgSettingsGatedRepositories"
+            },
+            {
               "value": "org.settings.inference_providers",
               "name": "OrgSettingsInferenceProviders"
             },
@@ -109544,6 +112875,22 @@
             {
               "value": "org.token_repo_scope.disabled",
               "name": "OrgTokenRepoScopeDisabled"
+            },
+            {
+              "value": "org.token_fine_grained.enabled",
+              "name": "OrgTokenFineGrainedEnabled"
+            },
+            {
+              "value": "org.token_fine_grained.disabled",
+              "name": "OrgTokenFineGrainedDisabled"
+            },
+            {
+              "value": "org.token_classic_exemption.enabled",
+              "name": "OrgTokenClassicExemptionEnabled"
+            },
+            {
+              "value": "org.token_classic_exemption.disabled",
+              "name": "OrgTokenClassicExemptionDisabled"
             },
             {
               "value": "org.oauth_app_approval.enabled",
@@ -112113,7 +115460,8 @@
       "PostApiModelsByNamespaceValueByRepoPreuploadByRev200ResponseFilesItemUploadMode": {
         "enum": [
           "lfs",
-          "regular"
+          "regular",
+          "xet"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -112127,6 +115475,10 @@
             {
               "value": "regular",
               "name": "Regular"
+            },
+            {
+              "value": "xet",
+              "name": "Xet"
             }
           ]
         }
@@ -112134,7 +115486,8 @@
       "PostApiSpacesByNamespaceValueByRepoPreuploadByRev200ResponseFilesItemUploadMode": {
         "enum": [
           "lfs",
-          "regular"
+          "regular",
+          "xet"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -112148,6 +115501,10 @@
             {
               "value": "regular",
               "name": "Regular"
+            },
+            {
+              "value": "xet",
+              "name": "Xet"
             }
           ]
         }
@@ -112155,7 +115512,8 @@
       "PostApiDatasetsByNamespaceValueByRepoPreuploadByRev200ResponseFilesItemUploadMode": {
         "enum": [
           "lfs",
-          "regular"
+          "regular",
+          "xet"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -112169,6 +115527,10 @@
             {
               "value": "regular",
               "name": "Regular"
+            },
+            {
+              "value": "xet",
+              "name": "Xet"
             }
           ]
         }
@@ -115540,6 +118902,391 @@
             {
               "value": "inf2x6",
               "name": "Inf2X6"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValue200ResponseOwnerType": {
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValue200ResponseOwnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValue200ResponseStatusStage": {
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "STOPPED",
+          "ERROR"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValue200ResponseStatusStage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "RUNNING",
+              "name": "Running"
+            },
+            {
+              "value": "STOPPED",
+              "name": "Stopped"
+            },
+            {
+              "value": "ERROR",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseOwnerType": {
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiVpsByNamespaceValueByVpsId200ResponseOwnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseStatusStage": {
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "STOPPED",
+          "ERROR"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiVpsByNamespaceValueByVpsId200ResponseStatusStage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "RUNNING",
+              "name": "Running"
+            },
+            {
+              "value": "STOPPED",
+              "name": "Stopped"
+            },
+            {
+              "value": "ERROR",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseOwnerType": {
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchApiVpsByNamespaceValueByVpsId200ResponseOwnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseStatusStage": {
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "STOPPED",
+          "ERROR"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchApiVpsByNamespaceValueByVpsId200ResponseStatusStage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "RUNNING",
+              "name": "Running"
+            },
+            {
+              "value": "STOPPED",
+              "name": "Stopped"
+            },
+            {
+              "value": "ERROR",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseOwnerType": {
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdStart200ResponseOwnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatusStage": {
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "STOPPED",
+          "ERROR"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatusStage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "RUNNING",
+              "name": "Running"
+            },
+            {
+              "value": "STOPPED",
+              "name": "Stopped"
+            },
+            {
+              "value": "ERROR",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseOwnerType": {
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdStop200ResponseOwnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatusStage": {
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "STOPPED",
+          "ERROR"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatusStage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "RUNNING",
+              "name": "Running"
+            },
+            {
+              "value": "STOPPED",
+              "name": "Stopped"
+            },
+            {
+              "value": "ERROR",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseOwnerType": {
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseOwnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatusStage": {
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "STOPPED",
+          "ERROR"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatusStage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "RUNNING",
+              "name": "Running"
+            },
+            {
+              "value": "STOPPED",
+              "name": "Stopped"
+            },
+            {
+              "value": "ERROR",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "GetApiVpsByNamespaceValueByVpsIdDisk200ResponseChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiVpsByNamespaceValueByVpsIdDisk200ResponseChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseOwnerType": {
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseOwnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatusStage": {
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "STOPPED",
+          "ERROR"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatusStage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "RUNNING",
+              "name": "Running"
+            },
+            {
+              "value": "STOPPED",
+              "name": "Stopped"
+            },
+            {
+              "value": "ERROR",
+              "name": "Error"
             }
           ]
         }
@@ -130755,10 +134502,11 @@
           "pending",
           "approved",
           "revoked",
-          "denied"
+          "denied",
+          "exempt"
         ],
         "type": "string",
-        "description": "\u0060pending\u0060 while the token awaits an administrator\u0027s decision, \u0060approved\u0060 once it may act on the organization, \u0060denied\u0060 if an administrator refused it, and \u0060revoked\u0060 if an administrator withdrew access it had already been granted",
+        "description": "\u0060pending\u0060 while the token awaits an administrator\u0027s decision, \u0060approved\u0060 once it may act on the organization, \u0060denied\u0060 if an administrator refused it, \u0060revoked\u0060 if an administrator withdrew access it had already been granted, and \u0060exempt\u0060 for \u0060read\u0060 and \u0060write\u0060 tokens created before the organization exempted existing tokens from its token policy: they work without being fine-grained or approved, and an administrator can still revoke them",
         "x-ms-enum": {
           "name": "GetApiOrganizationsByNameSettingsTokens200ResponseItemAuthorizationStatus",
           "modelAsString": false,
@@ -130778,6 +134526,10 @@
             {
               "value": "denied",
               "name": "Denied"
+            },
+            {
+              "value": "exempt",
+              "name": "Exempt"
             }
           ]
         }
@@ -130802,6 +134554,7 @@
           "read-memberships",
           "inference-api",
           "jobs",
+          "vps",
           "read-endpoints",
           "write-endpoints",
           "webhooks",
@@ -130884,6 +134637,10 @@
             {
               "value": "jobs",
               "name": "Jobs"
+            },
+            {
+              "value": "vps",
+              "name": "Vps"
             },
             {
               "value": "read-endpoints",
@@ -133276,6 +137033,205 @@
             {
               "value": "fineGrained",
               "name": "FineGrained"
+            }
+          ]
+        }
+      },
+      "GetApiVpsByNamespaceValue200ResponseItemOwnerType": {
+        "enum": [
+          "user",
+          "org"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiVpsByNamespaceValue200ResponseItemOwnerType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            }
+          ]
+        }
+      },
+      "GetApiVpsByNamespaceValue200ResponseItemStatusStage": {
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "STOPPED",
+          "ERROR"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiVpsByNamespaceValue200ResponseItemStatusStage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "RUNNING",
+              "name": "Running"
+            },
+            {
+              "value": "STOPPED",
+              "name": "Stopped"
+            },
+            {
+              "value": "ERROR",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValue200ResponseStatusDiskChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValue200ResponseStatusDiskChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "GetApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "PatchApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchApiVpsByNamespaceValueByVpsId200ResponseStatusDiskChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatusDiskChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdStart200ResponseStatusDiskChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatusDiskChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdStop200ResponseStatusDiskChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatusDiskChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdRestart200ResponseStatusDiskChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatusDiskChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiVpsByNamespaceValueByVpsIdDisk200ResponseStatusDiskChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
             }
           ]
         }
@@ -137136,7 +141092,8 @@
           "job.read",
           "job.write",
           "vps.read",
-          "vps.write"
+          "vps.write",
+          "zero-gpu.write"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -137486,6 +141443,10 @@
             {
               "value": "vps.write",
               "name": "VpsWrite"
+            },
+            {
+              "value": "zero-gpu.write",
+              "name": "ZeroGpuWrite"
             }
           ]
         }
@@ -140314,6 +144275,27 @@
             {
               "value": "fineGrained",
               "name": "FineGrained"
+            }
+          ]
+        }
+      },
+      "GetApiVpsByNamespaceValue200ResponseItemStatusDiskChangeState": {
+        "enum": [
+          "in_progress",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetApiVpsByNamespaceValue200ResponseItemStatusDiskChangeState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
             }
           ]
         }
@@ -145466,6 +149448,28 @@
             {
               "value": "SCHEDULING",
               "name": "Scheduling"
+            }
+          ]
+        }
+      },
+      "GetApiVpsByNamespaceValueByVpsIdLogsOrderParameter": {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "type": "string",
+        "description": "JSON only",
+        "x-ms-enum": {
+          "name": "GetApiVpsByNamespaceValueByVpsIdLogsOrderParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "asc",
+              "name": "Asc"
+            },
+            {
+              "value": "desc",
+              "name": "Desc"
             }
           ]
         }
@@ -166645,6 +170649,11 @@
       "x-displayName": "Jobs"
     },
     {
+      "name": "vps",
+      "description": "The following endpoints manage VPS: long-lived instances owned by a user or an organization.",
+      "x-displayName": "VPS"
+    },
+    {
       "name": "resource-groups",
       "description": "The following endpoints manage resource groups. Resource groups are a Team or Enterprise feature.",
       "x-displayName": "Resource groups"
@@ -167044,6 +171053,7 @@
           "together",
           "wavespeed",
           "zai-org",
+          "cloudflare",
           "featherless",
           "fireworks",
           "z-ai",
@@ -167142,6 +171152,10 @@
             {
               "value": "zai-org",
               "name": "ZaiOrg"
+            },
+            {
+              "value": "cloudflare",
+              "name": "Cloudflare"
             },
             {
               "value": "featherless",
@@ -168013,6 +172027,34 @@
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseItem"
+      }
+    },
+    "GetApiVpsHardware200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GetApiVpsHardware200ResponseItem"
+      }
+    },
+    "GetApiVpsDiskPerformances200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GetApiVpsDiskPerformances200ResponseItem"
+      }
+    },
+    "GetApiVpsByNamespaceValue200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItem"
+      }
+    },
+    "GetApiVpsByNamespaceValueByVpsIdLogs200Response": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GetApiVpsByNamespaceValueByVpsIdLogs200ResponseItem"
       }
     },
     "ExamplePayload": {
@@ -188981,6 +193023,163 @@
       },
       "additionalProperties": false
     },
+    "GetApiVpsHardware200ResponseItem": {
+      "required": [
+        "name",
+        "cpu",
+        "memoryGb",
+        "accelerator"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "cpu": {
+          "type": "number"
+        },
+        "memoryGb": {
+          "type": "number"
+        },
+        "accelerator": {
+          "$ref": "#/components/schemas/GetApiVpsHardware200ResponseItemAccelerator"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiVpsDiskPerformances200ResponseItem": {
+      "required": [
+        "name",
+        "description",
+        "iops",
+        "throughputMBps",
+        "default"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "iops": {
+          "type": "number"
+        },
+        "throughputMBps": {
+          "type": "number"
+        },
+        "default": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiVpsByNamespaceValue200ResponseItem": {
+      "required": [
+        "id",
+        "createdAt",
+        "owner",
+        "createdBy",
+        "name",
+        "flavor",
+        "dockerImage",
+        "labels",
+        "sshPublicKeys",
+        "initScript",
+        "keepPublicIp",
+        "disk",
+        "status",
+        "warnings"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "RFC 3339 date"
+        },
+        "owner": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemOwner"
+        },
+        "createdBy": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemCreatedBy"
+        },
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "flavor": {
+          "type": "string"
+        },
+        "dockerImage": {
+          "type": "string"
+        },
+        "labels": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemLabels"
+        },
+        "sshPublicKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "initScript": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "keepPublicIp": {
+          "type": "boolean"
+        },
+        "disk": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemDisk"
+        },
+        "status": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemStatus"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Accepted settings worth a second look, e.g. a small auto-grow step"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiVpsByNamespaceValueByVpsIdLogs200ResponseItem": {
+      "required": [
+        "timestamp",
+        "level",
+        "stream",
+        "line"
+      ],
+      "type": "object",
+      "properties": {
+        "timestamp": {
+          "type": "string"
+        },
+        "level": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "stream": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "GetApiOrganizationsByNameSettingsTokens200ResponseItemOwner": {
       "required": [
         "_id",
@@ -189013,8 +193212,7 @@
     },
     "GetApiOrganizationsByNameSettingsTokens200ResponseItemAuthorization": {
       "required": [
-        "status",
-        "requestedAt"
+        "status"
       ],
       "type": "object",
       "properties": {
@@ -189024,7 +193222,7 @@
         "requestedAt": {
           "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
           "type": "string",
-          "description": "Date the token first requested access to the organization",
+          "description": "Date the token first requested access to the organization. Absent on \u0060exempt\u0060 tokens",
           "format": "date-time"
         },
         "authorizedAt": {
@@ -189038,7 +193236,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "Where the token stands in the organization\u0027s approval flow. Reported by organizations that require administrator approval of member tokens, and on any token whose access has been revoked"
+      "description": "Where the token stands in the organization\u0027s approval flow. Reported by organizations that require administrator approval of member tokens, on any token whose access has been revoked, and on \u0060exempt\u0060 tokens"
     },
     "GetApiOrganizationsByNameSettingsTokens200ResponseItemFineGrained": {
       "required": [
@@ -191245,6 +195443,137 @@
         },
         "hfToken": {
           "$ref": "#/components/schemas/GetApiScheduledJobsByNamespaceValue200ResponseItemJobSpecHfToken"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiVpsHardware200ResponseItemAccelerator": {
+      "required": [
+        "model",
+        "quantity",
+        "vramGb"
+      ],
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "vramGb": {
+          "type": [
+            "null",
+            "number"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiVpsByNamespaceValue200ResponseItemOwner": {
+      "required": [
+        "id",
+        "name",
+        "type",
+        "avatarUrl"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemOwnerType"
+        },
+        "avatarUrl": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiVpsByNamespaceValue200ResponseItemCreatedBy": {
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiVpsByNamespaceValue200ResponseItemLabels": {
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "GetApiVpsByNamespaceValue200ResponseItemDisk": {
+      "required": [
+        "sizeGb",
+        "performance",
+        "autoGrow"
+      ],
+      "type": "object",
+      "properties": {
+        "sizeGb": {
+          "type": "number"
+        },
+        "performance": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemDiskPerformance"
+        },
+        "autoGrow": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemDiskAutoGrow"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GetApiVpsByNamespaceValue200ResponseItemStatus": {
+      "required": [
+        "stage",
+        "message",
+        "publicIp",
+        "sshReady",
+        "diskChange"
+      ],
+      "type": "object",
+      "properties": {
+        "stage": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemStatusStage"
+        },
+        "message": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Why the VPS is not running, when known"
+        },
+        "publicIp": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "sshReady": {
+          "type": "boolean",
+          "description": "Whether the VPS answers SSH on its public IP"
+        },
+        "diskChange": {
+          "$ref": "#/components/schemas/GetApiVpsByNamespaceValue200ResponseItemStatusDiskChange"
         }
       },
       "additionalProperties": false
@@ -194948,6 +199277,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -194981,6 +199311,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -195423,6 +199757,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -195456,6 +199791,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -195650,6 +199989,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -195683,6 +200023,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -195877,6 +200221,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -195910,6 +200255,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -196104,6 +200453,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -196137,6 +200487,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -196331,6 +200685,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -196364,6 +200719,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -196558,6 +200917,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -196591,6 +200951,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -196785,6 +201149,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -196818,6 +201183,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -197012,6 +201381,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -197045,6 +201415,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",
@@ -197239,6 +201613,7 @@
       "enum": [
         "baseten",
         "cerebras",
+        "cloudflare",
         "cohere",
         "deepinfra",
         "featherless",
@@ -197272,6 +201647,10 @@
           {
             "value": "cerebras",
             "name": "Cerebras"
+          },
+          {
+            "value": "cloudflare",
+            "name": "Cloudflare"
           },
           {
             "value": "cohere",

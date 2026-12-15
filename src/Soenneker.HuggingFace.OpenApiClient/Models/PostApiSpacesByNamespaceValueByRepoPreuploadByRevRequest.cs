@@ -23,6 +23,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("gitAttributes") is { } nullNodeGitAttributes && nullNodeGitAttributes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitAttributes = null;
             if (parseNode.GetChildNode("gitIgnore") is null) { _explicitNullValueGitIgnore = default!; _explicitNullProperties?.Remove("gitIgnore"); }
             else if (parseNode.GetChildNode("gitIgnore") is { } nullNodeGitIgnore && nullNodeGitIgnore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitIgnore = null;
+            if (parseNode.GetChildNode("supportsXetUploadMode") is null) { _explicitNullValueSupportsXetUploadMode = default!; _explicitNullProperties?.Remove("supportsXetUploadMode"); }
+            else if (parseNode.GetChildNode("supportsXetUploadMode") is { } nullNodeSupportsXetUploadMode && nullNodeSupportsXetUploadMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportsXetUploadMode = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -57,6 +59,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public string GitIgnore { get => _explicitNullValueGitIgnore; set { _explicitNullValueGitIgnore = value; AdditionalData?.Remove("gitIgnore"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitIgnore"); else _explicitNullProperties?.Remove("gitIgnore"); } }
         private string _explicitNullValueGitIgnore = default!;
 #endif
+        /// <summary>Set to true to receive `uploadMode: &quot;xet&quot;` for large files in Xet V2 repositories and commit them with `lfsFile` entries of `algo: &quot;xet&quot;`. Otherwise they get `uploadMode: &quot;lfs&quot;`, upload with Xet, and commit the sha256.</summary>
+        public bool? SupportsXetUploadMode { get => _explicitNullValueSupportsXetUploadMode; set { _explicitNullValueSupportsXetUploadMode = value; AdditionalData?.Remove("supportsXetUploadMode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supportsXetUploadMode"); else _explicitNullProperties?.Remove("supportsXetUploadMode"); } }
+        private bool? _explicitNullValueSupportsXetUploadMode = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSpacesByNamespaceValueByRepoPreuploadByRevRequest"/> and sets the default values.
         /// </summary>
@@ -80,11 +85,12 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "files", n => { Files = n.GetCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSpacesByNamespaceValueByRepoPreuploadByRevRequestFilesItem>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSpacesByNamespaceValueByRepoPreuploadByRevRequestFilesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "gitAttributes", n => { GitAttributes = n.GetStringValue(); } },
                 { "gitIgnore", n => { GitIgnore = n.GetStringValue(); } },
+                { "supportsXetUploadMode", n => { SupportsXetUploadMode = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -97,6 +103,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSpacesByNamespaceValueByRepoPreuploadByRevRequestFilesItem>("files", Files);
             writer.WriteStringValue("gitAttributes", GitAttributes);
             writer.WriteStringValue("gitIgnore", GitIgnore);
+            writer.WriteBoolValue("supportsXetUploadMode", SupportsXetUploadMode);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

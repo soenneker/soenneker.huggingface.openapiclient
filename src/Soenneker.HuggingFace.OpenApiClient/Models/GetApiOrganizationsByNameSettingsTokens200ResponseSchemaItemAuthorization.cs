@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.HuggingFace.OpenApiClient.Models
 {
     /// <summary>
-    /// Where the token stands in the organization&apos;s approval flow. Reported by organizations that require administrator approval of member tokens, and on any token whose access has been revoked
+    /// Where the token stands in the organization&apos;s approval flow. Reported by organizations that require administrator approval of member tokens, on any token whose access has been revoked, and on `exempt` tokens
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GetApiOrganizationsByNameSettingsTokens200ResponseSchemaItemAuthorization : IParsable
@@ -41,10 +41,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiOrganizationsByNameSettingsTokens200ResponseItemAuthorizationAuthorizer Authorizer { get => _explicitNullValueAuthorizer; set { _explicitNullValueAuthorizer = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authorizer"); else _explicitNullProperties?.Remove("authorizer"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiOrganizationsByNameSettingsTokens200ResponseItemAuthorizationAuthorizer _explicitNullValueAuthorizer = default!;
 #endif
-        /// <summary>Date the token first requested access to the organization</summary>
+        /// <summary>Date the token first requested access to the organization. Absent on `exempt` tokens</summary>
         public DateTimeOffset? RequestedAt { get => _explicitNullValueRequestedAt; set { _explicitNullValueRequestedAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedAt"); else _explicitNullProperties?.Remove("requestedAt"); } }
         private DateTimeOffset? _explicitNullValueRequestedAt = default!;
-        /// <summary>`pending` while the token awaits an administrator&apos;s decision, `approved` once it may act on the organization, `denied` if an administrator refused it, and `revoked` if an administrator withdrew access it had already been granted</summary>
+        /// <summary>`pending` while the token awaits an administrator&apos;s decision, `approved` once it may act on the organization, `denied` if an administrator refused it, `revoked` if an administrator withdrew access it had already been granted, and `exempt` for `read` and `write` tokens created before the organization exempted existing tokens from its token policy: they work without being fine-grained or approved, and an administrator can still revoke them</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiOrganizationsByNameSettingsTokens200ResponseItemAuthorizationStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.GetApiOrganizationsByNameSettingsTokens200ResponseItemAuthorizationStatus? _explicitNullValueStatus = default!;
         /// <summary>

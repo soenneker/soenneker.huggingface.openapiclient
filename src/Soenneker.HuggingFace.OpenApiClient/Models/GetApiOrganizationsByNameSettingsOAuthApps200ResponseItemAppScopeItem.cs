@@ -80,6 +80,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         Jobs,
         #pragma warning restore CS1591
+        [EnumMember(Value = "vps")]
+        #pragma warning disable CS1591
+        Vps,
+        #pragma warning restore CS1591
         [EnumMember(Value = "read-endpoints")]
         #pragma warning disable CS1591
         ReadEndpoints,

@@ -22,7 +22,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.InferenceEndpoints.Item.AuthCh
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPermsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/inference-endpoints/{namespaceValue}/auth-check/{perms}{?creator_id*,incur_cost*,is_creator*,own*,repo_id*,resource_group_id*}", pathParameters)
+        public WithPermsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/inference-endpoints/{namespaceValue}/auth-check/{perms}{?billed_resource_group_id*,creator_id*,incur_cost*,is_creator*,own*,repo_id*,resource_group_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.InferenceEndpoints.Item.AuthCh
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPermsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/inference-endpoints/{namespaceValue}/auth-check/{perms}{?creator_id*,incur_cost*,is_creator*,own*,repo_id*,resource_group_id*}", rawUrl)
+        public WithPermsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/inference-endpoints/{namespaceValue}/auth-check/{perms}{?billed_resource_group_id*,creator_id*,incur_cost*,is_creator*,own*,repo_id*,resource_group_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -85,6 +85,19 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.InferenceEndpoints.Item.AuthCh
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPermsItemRequestBuilderPostQueryParameters 
         {
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            #pragma warning disable CS1591
+            [QueryParameter("billed_resource_group_id")]
+            public string? BilledResourceGroupId { get; set; }
+            #pragma warning restore CS1591
+#nullable restore
+#else
+            #pragma warning disable CS1591
+            [QueryParameter("billed_resource_group_id")]
+            public string BilledResourceGroupId { get; set; }
+            #pragma warning restore CS1591
+#endif
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             #pragma warning disable CS1591

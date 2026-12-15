@@ -180,6 +180,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         OrgSettingsPublisherGating,
         #pragma warning restore CS1591
+        [EnumMember(Value = "org.settings.gated_repositories")]
+        #pragma warning disable CS1591
+        OrgSettingsGatedRepositories,
+        #pragma warning restore CS1591
         [EnumMember(Value = "org.settings.inference_providers")]
         #pragma warning disable CS1591
         OrgSettingsInferenceProviders,
@@ -287,6 +291,22 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         [EnumMember(Value = "org.token_repo_scope.disabled")]
         #pragma warning disable CS1591
         OrgTokenRepoScopeDisabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org.token_fine_grained.enabled")]
+        #pragma warning disable CS1591
+        OrgTokenFineGrainedEnabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org.token_fine_grained.disabled")]
+        #pragma warning disable CS1591
+        OrgTokenFineGrainedDisabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org.token_classic_exemption.enabled")]
+        #pragma warning disable CS1591
+        OrgTokenClassicExemptionEnabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org.token_classic_exemption.disabled")]
+        #pragma warning disable CS1591
+        OrgTokenClassicExemptionDisabled,
         #pragma warning restore CS1591
         [EnumMember(Value = "org.oauth_app_approval.enabled")]
         #pragma warning disable CS1591
