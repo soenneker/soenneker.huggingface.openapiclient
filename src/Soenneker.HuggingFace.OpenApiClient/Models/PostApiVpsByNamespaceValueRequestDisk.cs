@@ -37,15 +37,15 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskAutoGrow AutoGrow { get => _explicitNullValueAutoGrow; set { _explicitNullValueAutoGrow = value; AdditionalData?.Remove("autoGrow"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("autoGrow"); else _explicitNullProperties?.Remove("autoGrow"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskAutoGrow _explicitNullValueAutoGrow = default!;
 #endif
-        /// <summary>A disk performance tier, or custom IOPS and throughput</summary>
+        /// <summary>A disk performance tier, from `GET /api/vps/disk-performances`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskPerformance? Performance { get => _explicitNullValuePerformance; set { _explicitNullValuePerformance = value; AdditionalData?.Remove("performance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performance"); else _explicitNullProperties?.Remove("performance"); } }
-        private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskPerformance? _explicitNullValuePerformance = default!;
+        public string? Performance { get => _explicitNullValuePerformance; set { _explicitNullValuePerformance = value; AdditionalData?.Remove("performance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performance"); else _explicitNullProperties?.Remove("performance"); } }
+        private string? _explicitNullValuePerformance = default!;
 #nullable restore
 #else
-        public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskPerformance Performance { get => _explicitNullValuePerformance; set { _explicitNullValuePerformance = value; AdditionalData?.Remove("performance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performance"); else _explicitNullProperties?.Remove("performance"); } }
-        private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskPerformance _explicitNullValuePerformance = default!;
+        public string Performance { get => _explicitNullValuePerformance; set { _explicitNullValuePerformance = value; AdditionalData?.Remove("performance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performance"); else _explicitNullProperties?.Remove("performance"); } }
+        private string _explicitNullValuePerformance = default!;
 #endif
         /// <summary>Rounded up to a whole GiB</summary>
         public double? SizeGb { get => _explicitNullValueSizeGb; set { _explicitNullValueSizeGb = value; AdditionalData?.Remove("sizeGb"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sizeGb"); else _explicitNullProperties?.Remove("sizeGb"); } }
@@ -76,7 +76,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "autoGrow", n => { AutoGrow = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskAutoGrow>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskAutoGrow.CreateFromDiscriminatorValue); } },
-                { "performance", n => { Performance = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskPerformance>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskPerformance.CreateFromDiscriminatorValue); } },
+                { "performance", n => { Performance = n.GetStringValue(); } },
                 { "sizeGb", n => { SizeGb = n.GetDoubleValue(); } },
             };
         }
@@ -88,7 +88,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskAutoGrow>("autoGrow", AutoGrow);
-            writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiVpsByNamespaceValueRequestDiskPerformance>("performance", Performance);
+            writer.WriteStringValue("performance", Performance);
             writer.WriteDoubleValue("sizeGb", SizeGb);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

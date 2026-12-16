@@ -44,12 +44,12 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>Changes the disk performance live</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance? DiskPerformance { get => _explicitNullValueDiskPerformance; set { _explicitNullValueDiskPerformance = value; AdditionalData?.Remove("diskPerformance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diskPerformance"); else _explicitNullProperties?.Remove("diskPerformance"); } }
-        private global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance? _explicitNullValueDiskPerformance = default!;
+        public string? DiskPerformance { get => _explicitNullValueDiskPerformance; set { _explicitNullValueDiskPerformance = value; AdditionalData?.Remove("diskPerformance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diskPerformance"); else _explicitNullProperties?.Remove("diskPerformance"); } }
+        private string? _explicitNullValueDiskPerformance = default!;
 #nullable restore
 #else
-        public global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance DiskPerformance { get => _explicitNullValueDiskPerformance; set { _explicitNullValueDiskPerformance = value; AdditionalData?.Remove("diskPerformance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diskPerformance"); else _explicitNullProperties?.Remove("diskPerformance"); } }
-        private global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance _explicitNullValueDiskPerformance = default!;
+        public string DiskPerformance { get => _explicitNullValueDiskPerformance; set { _explicitNullValueDiskPerformance = value; AdditionalData?.Remove("diskPerformance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("diskPerformance"); else _explicitNullProperties?.Remove("diskPerformance"); } }
+        private string _explicitNullValueDiskPerformance = default!;
 #endif
         /// <summary>The keepPublicIp property</summary>
         public bool? KeepPublicIp { get => _explicitNullValueKeepPublicIp; set { _explicitNullValueKeepPublicIp = value; AdditionalData?.Remove("keepPublicIp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keepPublicIp"); else _explicitNullProperties?.Remove("keepPublicIp"); } }
@@ -100,7 +100,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "autoGrow", n => { AutoGrow = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestAutoGrow>(global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestAutoGrow.CreateFromDiscriminatorValue); } },
-                { "diskPerformance", n => { DiskPerformance = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance>(global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance.CreateFromDiscriminatorValue); } },
+                { "diskPerformance", n => { DiskPerformance = n.GetStringValue(); } },
                 { "keepPublicIp", n => { KeepPublicIp = n.GetBoolValue(); } },
                 { "labels", n => { Labels = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestLabels>(global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestLabels.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -114,7 +114,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestAutoGrow>("autoGrow", AutoGrow);
-            writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance>("diskPerformance", DiskPerformance);
+            writer.WriteStringValue("diskPerformance", DiskPerformance);
             writer.WriteBoolValue("keepPublicIp", KeepPublicIp);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PatchApiVpsByNamespaceValueByVpsIdRequestLabels>("labels", Labels);
             writer.WriteStringValue("name", Name);

@@ -6922,7 +6922,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-15T18:03:35.068Z"
+              "default": "2026-12-16T16:46:52.997Z"
             }
           }
         ],
@@ -6974,7 +6974,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-15T18:03:35.068Z"
+              "default": "2026-12-16T16:46:52.997Z"
             }
           }
         ],
@@ -7026,7 +7026,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-15T18:03:35.068Z"
+              "default": "2026-12-16T16:46:52.998Z"
             }
           },
           {
@@ -7312,7 +7312,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-15T18:03:35.068Z"
+              "default": "2026-12-16T16:46:52.997Z"
             }
           }
         ],
@@ -22883,38 +22883,6 @@
         }
       }
     },
-    "/api/jobs/{namespaceValue}/label-counts": {
-      "get": {
-        "tags": [
-          "jobs"
-        ],
-        "summary": "List job labels",
-        "description": "List the labels used by an entity\u0027s jobs with the number of jobs for each, up to 200 labels. Labels of the most recent jobs come first.",
-        "operationId": "GetApiJobsByNamespaceValueLabelCounts",
-        "parameters": [
-          {
-            "name": "namespaceValue",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The labels and their job counts",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetApiJobsByNamespaceValueLabelCounts200ResponseSchema"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/jobs/{namespaceValue}/{jobId}": {
       "get": {
         "tags": [
@@ -36407,7 +36375,8 @@
             "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsIdRequestAutoGrow"
           },
           "diskPerformance": {
-            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance"
+            "type": "string",
+            "description": "Changes the disk performance live"
           }
         }
       },
@@ -37869,13 +37838,6 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseSchemaItem"
-        }
-      },
-      "GetApiJobsByNamespaceValueLabelCounts200ResponseSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "type": "array",
-        "items": {
-          "$ref": "#/components/schemas/GetApiJobsByNamespaceValueLabelCounts200ResponseSchemaItem"
         }
       },
       "GetApiScheduledJobsByNamespaceValue200ResponseSchema": {
@@ -43100,30 +43062,6 @@
           "type"
         ]
       },
-      "PostApiVpsByNamespaceValueRequestDiskPerformance": {
-        "anyOf": [
-          {
-            "type": "string",
-            "description": "A disk performance tier, from \u0060GET /api/vps/disk-performances\u0060"
-          },
-          {
-            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequestDiskPerformanceAnyOf2"
-          }
-        ],
-        "description": "A disk performance tier, or custom IOPS and throughput"
-      },
-      "PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformance": {
-        "anyOf": [
-          {
-            "type": "string",
-            "description": "A disk performance tier, from \u0060GET /api/vps/disk-performances\u0060"
-          },
-          {
-            "$ref": "#/components/schemas/PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformanceAnyOf2"
-          }
-        ],
-        "description": "Changes the disk performance live"
-      },
       "PostApiPartnersByProviderModelsRequestAnyOf1": {
         "required": [
           "hfModel",
@@ -46191,44 +46129,6 @@
             "minLength": 24,
             "pattern": "^[0-9a-fA-F]{24}$",
             "type": "string"
-          }
-        }
-      },
-      "PostApiVpsByNamespaceValueRequestDiskPerformanceAnyOf2": {
-        "required": [
-          "iops",
-          "throughputMBps"
-        ],
-        "type": "object",
-        "properties": {
-          "iops": {
-            "maximum": 9007199254740991,
-            "exclusiveMinimum": 0,
-            "type": "integer",
-            "format": "int64"
-          },
-          "throughputMBps": {
-            "exclusiveMinimum": 0,
-            "type": "number"
-          }
-        }
-      },
-      "PatchApiVpsByNamespaceValueByVpsIdRequestDiskPerformanceAnyOf2": {
-        "required": [
-          "iops",
-          "throughputMBps"
-        ],
-        "type": "object",
-        "properties": {
-          "iops": {
-            "maximum": 9007199254740991,
-            "exclusiveMinimum": 0,
-            "type": "integer",
-            "format": "int64"
-          },
-          "throughputMBps": {
-            "exclusiveMinimum": 0,
-            "type": "number"
           }
         }
       },
@@ -60791,7 +60691,8 @@
             "description": "Rounded up to a whole GiB"
           },
           "performance": {
-            "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequestDiskPerformance"
+            "type": "string",
+            "description": "A disk performance tier, from \u0060GET /api/vps/disk-performances\u0060"
           },
           "autoGrow": {
             "$ref": "#/components/schemas/PostApiVpsByNamespaceValueRequestDiskAutoGrow"
@@ -64109,24 +64010,6 @@
           },
           "hfToken": {
             "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseSchemaItemHfToken"
-          }
-        },
-        "additionalProperties": false
-      },
-      "GetApiJobsByNamespaceValueLabelCounts200ResponseSchemaItem": {
-        "required": [
-          "label",
-          "count"
-        ],
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string",
-            "description": "The label, formatted as \u0027key=value\u0027"
-          },
-          "count": {
-            "type": "number",
-            "description": "The number of jobs with this label"
           }
         },
         "additionalProperties": false
@@ -172241,13 +172124,6 @@
         "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseItem"
       }
     },
-    "GetApiJobsByNamespaceValueLabelCounts200Response": {
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "type": "array",
-      "items": {
-        "$ref": "#/components/schemas/GetApiJobsByNamespaceValueLabelCounts200ResponseItem"
-      }
-    },
     "GetApiScheduledJobsByNamespaceValue200Response": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "array",
@@ -193175,24 +193051,6 @@
         },
         "hfToken": {
           "$ref": "#/components/schemas/GetApiJobsByNamespaceValue200ResponseItemHfToken"
-        }
-      },
-      "additionalProperties": false
-    },
-    "GetApiJobsByNamespaceValueLabelCounts200ResponseItem": {
-      "required": [
-        "label",
-        "count"
-      ],
-      "type": "object",
-      "properties": {
-        "label": {
-          "type": "string",
-          "description": "The label, formatted as \u0027key=value\u0027"
-        },
-        "count": {
-          "type": "number",
-          "description": "The number of jobs with this label"
         }
       },
       "additionalProperties": false
