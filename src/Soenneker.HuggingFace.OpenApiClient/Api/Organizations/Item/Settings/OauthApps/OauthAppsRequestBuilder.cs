@@ -66,6 +66,26 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Oa
             return collectionResult?.AsList();
         }
         /// <summary>
+        /// Turn admin approval of third-party OAuth apps on or off.While it&apos;s on, OAuth tokens only get a member&apos;s rights in the organization for apps an admin has approved.Third-party means any app not made by Hugging Face and not owned by or bound to the organization.That includes the apps of the organization&apos;s own Spaces, because any member who can write to a Space can enable OAuth on it.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthApps200Response"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthApps200Response?> PostAsync(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthAppsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthApps200Response> PostAsync(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthAppsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            return await RequestAdapter.SendAsync<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthApps200Response>(requestInfo, global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthApps200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// List the organization&apos;s OAuth app requests and decisions, newest first.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -82,6 +102,28 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Organizations.Item.Settings.Oa
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Turn admin approval of third-party OAuth apps on or off.While it&apos;s on, OAuth tokens only get a member&apos;s rights in the organization for apps an admin has approved.Third-party means any app not made by Hugging Face and not owned by or bound to the organization.That includes the apps of the organization&apos;s own Spaces, because any member who can write to a Space can enable OAuth on it.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthAppsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiOrganizationsByNameSettingsOAuthAppsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

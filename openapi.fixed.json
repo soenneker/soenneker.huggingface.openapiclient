@@ -1423,6 +1423,63 @@
             "position": "before"
           }
         ]
+      },
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "OAuth app policy",
+        "description": "Turn admin approval of third-party OAuth apps on or off.\nWhile it\u0027s on, OAuth tokens only get a member\u0027s rights in the organization for apps an admin has approved.\nThird-party means any app not made by Hugging Face and not owned by or bound to the organization.\nThat includes the apps of the organization\u0027s own Spaces, because any member who can write to a Space can enable OAuth on it.",
+        "operationId": "PostApiOrganizationsByNameSettingsOAuthApps",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostApiOrganizationsByNameSettingsOAuthAppsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The organization\u0027s OAuth app policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostApiOrganizationsByNameSettingsOAuthApps200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
       }
     },
     "/api/organizations/{name}/settings/oauth-apps/{appId}/approve": {
@@ -6865,7 +6922,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-15T12:50:45.143Z"
+              "default": "2026-12-15T18:03:35.068Z"
             }
           }
         ],
@@ -6917,7 +6974,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-15T12:50:45.144Z"
+              "default": "2026-12-15T18:03:35.068Z"
             }
           }
         ],
@@ -6969,7 +7026,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-15T12:50:45.145Z"
+              "default": "2026-12-15T18:03:35.068Z"
             }
           },
           {
@@ -7255,7 +7312,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-15T12:50:45.144Z"
+              "default": "2026-12-15T18:03:35.068Z"
             }
           }
         ],
@@ -8135,6 +8192,27 @@
             }
           },
           {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Page size. Omit to return all likes."
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "maxLength": 24,
+              "minLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string",
+              "description": "Cursor for pagination"
+            }
+          },
+          {
             "name": "expand",
             "in": "query",
             "schema": {
@@ -8183,6 +8261,27 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Page size. Omit to return all likes."
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "maxLength": 24,
+              "minLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string",
+              "description": "Cursor for pagination"
             }
           },
           {
@@ -8237,6 +8336,27 @@
             }
           },
           {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Page size. Omit to return all likes."
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "maxLength": 24,
+              "minLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string",
+              "description": "Cursor for pagination"
+            }
+          },
+          {
             "name": "expand",
             "in": "query",
             "schema": {
@@ -8285,6 +8405,27 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Page size. Omit to return all likes."
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "maxLength": 24,
+              "minLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string",
+              "description": "Cursor for pagination"
             }
           },
           {
@@ -24771,6 +24912,31 @@
         },
         "additionalProperties": false
       },
+      "PostApiOrganizationsByNameSettingsOAuthAppsRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "requiresApproval"
+        ],
+        "type": "object",
+        "properties": {
+          "requiresApproval": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PostApiOrganizationsByNameSettingsOAuthApps200Response": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "requiresApproval"
+        ],
+        "type": "object",
+        "properties": {
+          "requiresApproval": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "PutApiOrganizationsByNameScimGroupsByGroupIdResourceGroupsByResourceGroupIdRequest": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "required": [
@@ -26262,6 +26428,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -26335,6 +26504,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -26436,6 +26608,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -26558,6 +26733,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -26729,6 +26907,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -26789,6 +26970,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -26885,6 +27069,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -26974,6 +27161,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -27124,6 +27314,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -27197,6 +27390,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -27298,6 +27494,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -27400,6 +27599,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -27571,6 +27773,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -27631,6 +27836,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -27727,6 +27935,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -27816,6 +28027,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -53133,6 +53347,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -53587,6 +53804,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -53784,6 +54004,9 @@
             "type": "string"
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"
@@ -54192,6 +54415,9 @@
             }
           },
           "externalId": {
+            "examples": [
+              "unique-identifier"
+            ],
             "type": [
               "null",
               "string"

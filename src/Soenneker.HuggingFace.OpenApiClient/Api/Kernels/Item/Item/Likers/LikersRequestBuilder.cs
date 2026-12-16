@@ -22,7 +22,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Kernels.Item.Item.Likers
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LikersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/kernels/{namespaceValue}/{repo}/likers{?expand*}", pathParameters)
+        public LikersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/kernels/{namespaceValue}/{repo}/likers{?cursor*,expand*,limit*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Kernels.Item.Item.Likers
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LikersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/kernels/{namespaceValue}/{repo}/likers{?expand*}", rawUrl)
+        public LikersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/kernels/{namespaceValue}/{repo}/likers{?cursor*,expand*,limit*}", rawUrl)
         {
         }
         /// <summary>
@@ -88,6 +88,19 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Kernels.Item.Item.Likers
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             #pragma warning disable CS1591
+            [QueryParameter("cursor")]
+            public string? Cursor { get; set; }
+            #pragma warning restore CS1591
+#nullable restore
+#else
+            #pragma warning disable CS1591
+            [QueryParameter("cursor")]
+            public string Cursor { get; set; }
+            #pragma warning restore CS1591
+#endif
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            #pragma warning disable CS1591
             [QueryParameter("expand")]
             public global::Soenneker.HuggingFace.OpenApiClient.Models.LikedAtItem[]? Expand { get; set; }
             #pragma warning restore CS1591
@@ -98,6 +111,10 @@ namespace Soenneker.HuggingFace.OpenApiClient.Api.Kernels.Item.Item.Likers
             public global::Soenneker.HuggingFace.OpenApiClient.Models.LikedAtItem[] Expand { get; set; }
             #pragma warning restore CS1591
 #endif
+            #pragma warning disable CS1591
+            [QueryParameter("limit")]
+            public int? Limit { get; set; }
+            #pragma warning restore CS1591
         }
     }
 }
