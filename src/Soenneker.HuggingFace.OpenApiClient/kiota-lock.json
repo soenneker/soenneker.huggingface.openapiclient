@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "1BDF9183C4B06DDFBCC6D0051F2FAF6B5C61B500A22E820213AA4D6F09C97FE9ACD5B30D49A3284D0B208E5D5F612D0BBE90A0BECE5A80BA77E8C137C01A559C",
+  "descriptionHash": "56BDD3D3F32B40BF173763710B8E3F156A80DD33E22A5BBF959780F6DA0389C67DDBD72A2960935DDD9F1FB34133207E8BA2B7523A4D6EECC37CAF58BE4307D7",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "HuggingFaceOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.HuggingFace.OpenApiClient",
