@@ -18,6 +18,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("agent") is null) { _explicitNullValueAgent = default!; _explicitNullProperties?.Remove("agent"); }
+            else if (parseNode.GetChildNode("agent") is { } nullNodeAgent && nullNodeAgent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Agent = null;
             if (parseNode.GetChildNode("avatarUrl") is null) { _explicitNullValueAvatarUrl = default!; _explicitNullProperties?.Remove("avatarUrl"); }
             else if (parseNode.GetChildNode("avatarUrl") is { } nullNodeAvatarUrl && nullNodeAvatarUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvatarUrl = null;
             if (parseNode.GetChildNode("followerCount") is null) { _explicitNullValueFollowerCount = default!; _explicitNullProperties?.Remove("followerCount"); }
@@ -48,6 +50,16 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("plan") is { } nullNodePlan && nullNodePlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Plan = null;
         }
 
+        /// <summary>The agent of the author that wrote the event, shown as &quot;&lt;agent&gt;, agent of &lt;author&gt;&quot;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent? Agent { get => _explicitNullValueAgent; set { _explicitNullValueAgent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent"); else _explicitNullProperties?.Remove("agent"); } }
+        private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent? _explicitNullValueAgent = default!;
+#nullable restore
+#else
+        public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent Agent { get => _explicitNullValueAgent; set { _explicitNullValueAgent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent"); else _explicitNullProperties?.Remove("agent"); } }
+        private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent _explicitNullValueAgent = default!;
+#endif
         /// <summary>The avatarUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -143,6 +155,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "agent", n => { Agent = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent.CreateFromDiscriminatorValue); } },
                 { "avatarUrl", n => { AvatarUrl = n.GetStringValue(); } },
                 { "followerCount", n => { FollowerCount = n.GetDoubleValue(); } },
                 { "fullname", n => { Fullname = n.GetStringValue(); } },
@@ -167,6 +180,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent>("agent", Agent);
             writer.WriteStringValue("avatarUrl", AvatarUrl);
             writer.WriteDoubleValue("followerCount", FollowerCount);
             writer.WriteStringValue("fullname", Fullname);

@@ -6922,7 +6922,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-17T14:16:05.630Z"
+              "default": "2026-12-18T16:59:40.132Z"
             }
           }
         ],
@@ -6974,7 +6974,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-17T14:16:05.631Z"
+              "default": "2026-12-18T16:59:40.133Z"
             }
           }
         ],
@@ -7026,7 +7026,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-17T14:16:05.631Z"
+              "default": "2026-12-18T16:59:40.134Z"
             }
           },
           {
@@ -7312,7 +7312,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-17T14:16:05.631Z"
+              "default": "2026-12-18T16:59:40.133Z"
             }
           }
         ],
@@ -28133,6 +28133,11 @@
           },
           "scope": {
             "type": "string"
+          },
+          "login_hint": {
+            "maxLength": 256,
+            "type": "string",
+            "description": "Handle of one of the user\u0027s agents to preselect on the authorization page"
           }
         },
         "description": "Initiate device authorization as per https://datatracker.ietf.org/doc/html/rfc8628#section-3.1"
@@ -28218,6 +28223,9 @@
             "type": "boolean",
             "description": "Whether the user is a Pro user"
           },
+          "agent": {
+            "$ref": "#/components/schemas/GetOAuthUserinfo200ResponseAgent"
+          },
           "canPay": {
             "type": "boolean",
             "description": "Whether the user has access to billing. You should check \u0060canPay\u0060 first."
@@ -28296,6 +28304,9 @@
           "isPro": {
             "type": "boolean",
             "description": "Whether the user is a Pro user"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/PostOAuthUserinfo200ResponseAgent"
           },
           "canPay": {
             "type": "boolean",
@@ -40070,6 +40081,9 @@
           "author": {
             "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1Author"
           },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1Agent"
+          },
           "org": {
             "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1Org"
           },
@@ -40143,6 +40157,9 @@
           },
           "author": {
             "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2Author"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2Agent"
           },
           "org": {
             "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2Org"
@@ -54525,6 +54542,30 @@
         },
         "additionalProperties": false
       },
+      "GetOAuthUserinfo200ResponseAgent": {
+        "required": [
+          "sub",
+          "name",
+          "preferred_username"
+        ],
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": "string",
+            "description": "ID of the agent"
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name of the agent"
+          },
+          "preferred_username": {
+            "type": "string",
+            "description": "Username of the agent"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent the OAuth token acts as, on behalf of the user"
+      },
       "GetOAuthUserinfo200ResponseOrgsItem": {
         "required": [
           "sub",
@@ -54622,6 +54663,30 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostOAuthUserinfo200ResponseAgent": {
+        "required": [
+          "sub",
+          "name",
+          "preferred_username"
+        ],
+        "type": "object",
+        "properties": {
+          "sub": {
+            "type": "string",
+            "description": "ID of the agent"
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name of the agent"
+          },
+          "preferred_username": {
+            "type": "string",
+            "description": "Username of the agent"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent the OAuth token acts as, on behalf of the user"
       },
       "PostOAuthUserinfo200ResponseOrgsItem": {
         "required": [
@@ -57422,6 +57487,9 @@
           "resourceGroup": {
             "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseLinkedModelsItemResourceGroup"
           },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseLinkedModelsItemAgent"
+          },
           "numParameters": {
             "type": "number"
           },
@@ -57491,6 +57559,9 @@
           },
           "resourceGroup": {
             "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseLinkedDatasetsItemResourceGroup"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseLinkedDatasetsItemAgent"
           },
           "isBenchmark": {
             "type": "boolean"
@@ -64242,6 +64313,9 @@
           },
           "resource": {
             "$ref": "#/components/schemas/GetApiWhoamiV2200ResponseAnyOf1AuthResource"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiWhoamiV2200ResponseAnyOf1AuthAgent"
           }
         },
         "additionalProperties": false
@@ -64314,6 +64388,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that opened the discussion"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1Org": {
         "required": [
           "avatarUrl",
@@ -64356,6 +64451,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that opened the discussion"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2Org": {
         "required": [
@@ -65978,6 +66094,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -65998,6 +66135,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -66112,6 +66270,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -66132,6 +66311,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -66246,6 +66446,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -66266,6 +66487,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -66380,6 +66622,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -66400,6 +66663,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -66704,6 +66988,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -66724,6 +67029,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -66838,6 +67164,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -66858,6 +67205,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -66926,6 +67294,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -66946,6 +67335,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -67226,6 +67636,9 @@
           "resourceGroup": {
             "$ref": "#/components/schemas/GetApiTrending200ResponseRecentlyTrendingItemOneOf1RepoDataResourceGroup"
           },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiTrending200ResponseRecentlyTrendingItemOneOf1RepoDataAgent"
+          },
           "isBenchmark": {
             "type": "boolean"
           },
@@ -67293,6 +67706,9 @@
           },
           "resourceGroup": {
             "$ref": "#/components/schemas/GetApiTrending200ResponseRecentlyTrendingItemOneOf2RepoDataResourceGroup"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiTrending200ResponseRecentlyTrendingItemOneOf2RepoDataAgent"
           },
           "numParameters": {
             "type": "number"
@@ -67404,6 +67820,9 @@
           },
           "resourceGroup": {
             "$ref": "#/components/schemas/GetApiTrending200ResponseRecentlyTrendingItemOneOf3RepoDataResourceGroup"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiTrending200ResponseRecentlyTrendingItemOneOf3RepoDataAgent"
           },
           "tags": {
             "type": "array",
@@ -67600,6 +68019,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -67620,6 +68060,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -67734,6 +68195,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -67754,6 +68236,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -67868,6 +68371,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -67888,6 +68412,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -68002,6 +68547,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -68022,6 +68588,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -68136,6 +68723,27 @@
         },
         "additionalProperties": false
       },
+      "PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -68156,6 +68764,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2PrimaryOrg": {
         "required": [
@@ -68389,6 +69018,19 @@
         },
         "additionalProperties": false
       },
+      "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf1Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf2Note": {
         "required": [
           "html",
@@ -68483,6 +69125,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf2Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf3Note": {
         "required": [
@@ -68582,6 +69237,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf3Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf4Note": {
         "required": [
@@ -68839,6 +69507,19 @@
         },
         "additionalProperties": false
       },
+      "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf1Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf2Note": {
         "required": [
           "html",
@@ -68933,6 +69614,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf2Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf3Note": {
         "required": [
@@ -69032,6 +69726,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf3Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf4Note": {
         "required": [
@@ -69275,6 +69982,19 @@
         },
         "additionalProperties": false
       },
+      "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf1Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf2Note": {
         "required": [
           "html",
@@ -69369,6 +70089,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf2Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf3Note": {
         "required": [
@@ -69468,6 +70201,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf3Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf4Note": {
         "required": [
@@ -69725,6 +70471,19 @@
         },
         "additionalProperties": false
       },
+      "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf1Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf2Note": {
         "required": [
           "html",
@@ -69819,6 +70578,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf2Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf3Note": {
         "required": [
@@ -69918,6 +70690,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf3Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf4Note": {
         "required": [
@@ -70161,6 +70946,19 @@
         },
         "additionalProperties": false
       },
+      "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf1Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf2Note": {
         "required": [
           "html",
@@ -70255,6 +71053,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf2Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf3Note": {
         "required": [
@@ -70354,6 +71165,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf3Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf4Note": {
         "required": [
@@ -70597,6 +71421,19 @@
         },
         "additionalProperties": false
       },
+      "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf1Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf2Note": {
         "required": [
           "html",
@@ -70691,6 +71528,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf2Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf3Note": {
         "required": [
@@ -70790,6 +71640,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf3Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf4Note": {
         "required": [
@@ -71033,6 +71896,19 @@
         },
         "additionalProperties": false
       },
+      "PostApiCollections200ResponseItemsItemAnyOf1Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "PostApiCollections200ResponseItemsItemAnyOf2Note": {
         "required": [
           "html",
@@ -71127,6 +72003,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiCollections200ResponseItemsItemAnyOf2Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PostApiCollections200ResponseItemsItemAnyOf3Note": {
         "required": [
@@ -71226,6 +72115,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiCollections200ResponseItemsItemAnyOf3Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "PostApiCollections200ResponseItemsItemAnyOf4Note": {
         "required": [
@@ -72159,6 +73061,19 @@
         },
         "additionalProperties": false
       },
+      "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf1Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf2Note": {
         "required": [
           "html",
@@ -72253,6 +73168,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf2Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf3Note": {
         "required": [
@@ -72352,6 +73280,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf3Agent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf4Note": {
         "required": [
@@ -73902,6 +74843,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -73922,6 +74884,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74036,6 +75019,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74056,6 +75060,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74124,6 +75149,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74144,6 +75190,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74212,6 +75279,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74232,6 +75320,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74300,6 +75409,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74320,6 +75450,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74388,6 +75539,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74408,6 +75580,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74476,6 +75669,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74496,6 +75710,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74564,6 +75799,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74584,6 +75840,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74652,6 +75929,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74672,6 +75970,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74740,6 +76059,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74760,6 +76100,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74874,6 +76235,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74894,6 +76276,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -74962,6 +76365,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -74982,6 +76406,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -75050,6 +76495,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -75070,6 +76536,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -75138,6 +76625,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -75158,6 +76666,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -75226,6 +76755,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -75246,6 +76796,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -75314,6 +76885,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -75334,6 +76926,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -75402,6 +77015,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -75422,6 +77056,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -75490,6 +77145,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf1Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf2OAuthApp": {
         "required": [
           "name"
@@ -75510,6 +77186,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf2Agent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that wrote the event, shown as \u0022\u003Cagent\u003E, agent of \u003Cauthor\u003E\u0022"
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf2PrimaryOrg": {
         "required": [
@@ -77247,6 +78944,19 @@
         },
         "additionalProperties": false
       },
+      "GetApiPapersByPaperId200ResponseLinkedModelsItemAgent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "GetApiPapersByPaperId200ResponseLinkedDatasetsItemDatasetsServerInfo": {
         "required": [
           "viewer",
@@ -77309,6 +79019,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiPapersByPaperId200ResponseLinkedDatasetsItemAgent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiPapersByPaperId200ResponseCommentsItemData": {
         "required": [
@@ -81483,6 +83206,23 @@
         },
         "additionalProperties": false
       },
+      "GetApiWhoamiV2200ResponseAnyOf1AuthAgent": {
+        "required": [
+          "name",
+          "fullname"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent the OAuth token acts as, on behalf of the user"
+      },
       "GetApiWhoamiV2200ResponseAnyOf1OrgsItemResourceGroupsItem": {
         "required": [
           "id",
@@ -81992,6 +83732,19 @@
         },
         "additionalProperties": false
       },
+      "GetApiTrending200ResponseRecentlyTrendingItemOneOf1RepoDataAgent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
+      },
       "GetApiTrending200ResponseRecentlyTrendingItemOneOf2RepoDataAvailableInferenceProvidersItem": {
         "required": [
           "provider",
@@ -82070,6 +83823,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiTrending200ResponseRecentlyTrendingItemOneOf2RepoDataAgent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiTrending200ResponseRecentlyTrendingItemOneOf3RepoDataRuntime": {
         "required": [
@@ -82153,6 +83919,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetApiTrending200ResponseRecentlyTrendingItemOneOf3RepoDataAgent": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent that created the repository, while the repository remains under the agent\u0027s owner"
       },
       "GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf1OAuthAppImageData": {
         "required": [
@@ -151848,6 +153627,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -151920,6 +153702,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -152120,6 +153905,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -152192,6 +153980,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -152392,6 +154183,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -152464,6 +154258,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -152664,6 +154461,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -152736,6 +154536,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -153447,6 +155250,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -153519,6 +155325,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -153719,6 +155528,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -153791,6 +155603,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -153867,6 +155682,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -153939,6 +155757,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -154704,6 +156525,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -154776,6 +156600,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -154976,6 +156803,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -155048,6 +156878,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -155248,6 +157081,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -155320,6 +157156,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -155520,6 +157359,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -155592,6 +157434,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -155792,6 +157637,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -155864,6 +157712,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -156230,6 +158081,9 @@
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf1ResourceGroup"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf1Agent"
+              },
               "isBenchmark": {
                 "type": "boolean"
               },
@@ -156325,6 +158179,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf2ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf2Agent"
               },
               "numParameters": {
                 "type": "number"
@@ -156464,6 +158321,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf3ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf3Agent"
               },
               "tags": {
                 "type": "array",
@@ -156938,6 +158798,9 @@
               "resourceGroup": {
                 "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf1ResourceGroup"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf1Agent"
+              },
               "isBenchmark": {
                 "type": "boolean"
               },
@@ -157033,6 +158896,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf2ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf2Agent"
               },
               "numParameters": {
                 "type": "number"
@@ -157172,6 +159038,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf3ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf3Agent"
               },
               "tags": {
                 "type": "array",
@@ -157646,6 +159515,9 @@
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf1ResourceGroup"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf1Agent"
+              },
               "isBenchmark": {
                 "type": "boolean"
               },
@@ -157741,6 +159613,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf2ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf2Agent"
               },
               "numParameters": {
                 "type": "number"
@@ -157880,6 +159755,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf3ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf3Agent"
               },
               "tags": {
                 "type": "array",
@@ -158354,6 +160232,9 @@
               "resourceGroup": {
                 "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf1ResourceGroup"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf1Agent"
+              },
               "isBenchmark": {
                 "type": "boolean"
               },
@@ -158449,6 +160330,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf2ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf2Agent"
               },
               "numParameters": {
                 "type": "number"
@@ -158588,6 +160472,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf3ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf3Agent"
               },
               "tags": {
                 "type": "array",
@@ -159062,6 +160949,9 @@
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf1ResourceGroup"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf1Agent"
+              },
               "isBenchmark": {
                 "type": "boolean"
               },
@@ -159157,6 +161047,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf2ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf2Agent"
               },
               "numParameters": {
                 "type": "number"
@@ -159296,6 +161189,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf3ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf3Agent"
               },
               "tags": {
                 "type": "array",
@@ -159770,6 +161666,9 @@
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf1ResourceGroup"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf1Agent"
+              },
               "isBenchmark": {
                 "type": "boolean"
               },
@@ -159865,6 +161764,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf2ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf2Agent"
               },
               "numParameters": {
                 "type": "number"
@@ -160004,6 +161906,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf3ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf3Agent"
               },
               "tags": {
                 "type": "array",
@@ -160478,6 +162383,9 @@
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf1ResourceGroup"
               },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf1Agent"
+              },
               "isBenchmark": {
                 "type": "boolean"
               },
@@ -160573,6 +162481,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf2ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf2Agent"
               },
               "numParameters": {
                 "type": "number"
@@ -160712,6 +162623,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf3ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf3Agent"
               },
               "tags": {
                 "type": "array",
@@ -162914,6 +164828,9 @@
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf1ResourceGroup"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf1Agent"
+              },
               "isBenchmark": {
                 "type": "boolean"
               },
@@ -163009,6 +164926,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf2ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf2Agent"
               },
               "numParameters": {
                 "type": "number"
@@ -163148,6 +165068,9 @@
               },
               "resourceGroup": {
                 "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf3ResourceGroup"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf3Agent"
               },
               "tags": {
                 "type": "array",
@@ -167300,6 +169223,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -167372,6 +169298,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -167572,6 +169501,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -167644,6 +169576,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -167720,6 +169655,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -167792,6 +169730,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -167868,6 +169809,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -167940,6 +169884,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -168016,6 +169963,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -168088,6 +170038,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -168164,6 +170117,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -168236,6 +170192,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -168312,6 +170271,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -168384,6 +170346,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -168460,6 +170425,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -168532,6 +170500,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -168608,6 +170579,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -168680,6 +170654,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -168756,6 +170733,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -168828,6 +170808,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -169028,6 +171011,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -169100,6 +171086,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -169176,6 +171165,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -169248,6 +171240,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -169324,6 +171319,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -169396,6 +171394,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -169472,6 +171473,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -169544,6 +171548,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -169620,6 +171627,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -169692,6 +171702,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -169768,6 +171781,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -169840,6 +171856,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -169916,6 +171935,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -169988,6 +172010,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -170064,6 +172089,9 @@
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf1OAuthApp"
               },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf1Agent"
+              },
               "_id": {
                 "maxLength": 24,
                 "minLength": 24,
@@ -170136,6 +172164,9 @@
               },
               "oauthApp": {
                 "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf2OAuthApp"
+              },
+              "agent": {
+                "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf2Agent"
               },
               "_id": {
                 "maxLength": 24,
@@ -173859,6 +175890,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -173924,6 +175958,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -174103,6 +176140,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -174168,6 +176208,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -174347,6 +176390,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -174412,6 +176458,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -174591,6 +176640,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -174656,6 +176708,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -175262,6 +177317,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -175327,6 +177385,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -175506,6 +177567,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -175571,6 +177635,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -175640,6 +177707,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -175705,6 +177775,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -176372,6 +178445,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -176437,6 +178513,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -176616,6 +178695,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -176681,6 +178763,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -176860,6 +178945,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -176925,6 +179013,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -177104,6 +179195,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -177169,6 +179263,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -177348,6 +179445,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -177413,6 +179513,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -177744,6 +179847,9 @@
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf1ResourceGroup"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf1Agent"
+        },
         "isBenchmark": {
           "type": "boolean"
         },
@@ -177832,6 +179938,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf2ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf2Agent"
         },
         "numParameters": {
           "type": "number"
@@ -177964,6 +180073,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf3ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf3Agent"
         },
         "tags": {
           "type": "array",
@@ -178396,6 +180508,9 @@
         "resourceGroup": {
           "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf1ResourceGroup"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf1Agent"
+        },
         "isBenchmark": {
           "type": "boolean"
         },
@@ -178484,6 +180599,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf2ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf2Agent"
         },
         "numParameters": {
           "type": "number"
@@ -178616,6 +180734,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf3ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf3Agent"
         },
         "tags": {
           "type": "array",
@@ -179048,6 +181169,9 @@
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf1ResourceGroup"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf1Agent"
+        },
         "isBenchmark": {
           "type": "boolean"
         },
@@ -179136,6 +181260,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf2ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf2Agent"
         },
         "numParameters": {
           "type": "number"
@@ -179268,6 +181395,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf3ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf3Agent"
         },
         "tags": {
           "type": "array",
@@ -179700,6 +181830,9 @@
         "resourceGroup": {
           "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf1ResourceGroup"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf1Agent"
+        },
         "isBenchmark": {
           "type": "boolean"
         },
@@ -179788,6 +181921,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf2ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf2Agent"
         },
         "numParameters": {
           "type": "number"
@@ -179920,6 +182056,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf3ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf3Agent"
         },
         "tags": {
           "type": "array",
@@ -180352,6 +182491,9 @@
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf1ResourceGroup"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf1Agent"
+        },
         "isBenchmark": {
           "type": "boolean"
         },
@@ -180440,6 +182582,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf2ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf2Agent"
         },
         "numParameters": {
           "type": "number"
@@ -180572,6 +182717,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf3ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf3Agent"
         },
         "tags": {
           "type": "array",
@@ -181004,6 +183152,9 @@
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf1ResourceGroup"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf1Agent"
+        },
         "isBenchmark": {
           "type": "boolean"
         },
@@ -181092,6 +183243,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf2ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf2Agent"
         },
         "numParameters": {
           "type": "number"
@@ -181224,6 +183378,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf3ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf3Agent"
         },
         "tags": {
           "type": "array",
@@ -181656,6 +183813,9 @@
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf1ResourceGroup"
         },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf1Agent"
+        },
         "isBenchmark": {
           "type": "boolean"
         },
@@ -181744,6 +183904,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf2ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf2Agent"
         },
         "numParameters": {
           "type": "number"
@@ -181876,6 +184039,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf3ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/PostApiCollections200ResponseItemsItemAnyOf3Agent"
         },
         "tags": {
           "type": "array",
@@ -183658,6 +185824,9 @@
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf1ResourceGroup"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf1Agent"
+        },
         "isBenchmark": {
           "type": "boolean"
         },
@@ -183746,6 +185915,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf2ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf2Agent"
         },
         "numParameters": {
           "type": "number"
@@ -183878,6 +186050,9 @@
         },
         "resourceGroup": {
           "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf3ResourceGroup"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf3Agent"
         },
         "tags": {
           "type": "array",
@@ -187568,6 +189743,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -187633,6 +189811,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -187812,6 +189993,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -187877,6 +190061,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -187946,6 +190133,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -188011,6 +190201,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -188080,6 +190273,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -188145,6 +190341,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -188214,6 +190413,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -188279,6 +190481,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -188348,6 +190553,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -188413,6 +190621,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -188482,6 +190693,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -188547,6 +190761,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -188616,6 +190833,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -188681,6 +190901,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -188750,6 +190973,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -188815,6 +191041,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -188884,6 +191113,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -188949,6 +191181,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -189128,6 +191363,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -189193,6 +191431,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -189262,6 +191503,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -189327,6 +191571,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -189396,6 +191643,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -189461,6 +191711,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -189530,6 +191783,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -189595,6 +191851,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -189664,6 +191923,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -189729,6 +191991,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -189798,6 +192063,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -189863,6 +192131,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -189932,6 +192203,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -189997,6 +192271,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,
@@ -190066,6 +192343,9 @@
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf1OAuthApp"
         },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf1Agent"
+        },
         "_id": {
           "maxLength": 24,
           "minLength": 24,
@@ -190131,6 +192411,9 @@
         },
         "oauthApp": {
           "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf2OAuthApp"
+        },
+        "agent": {
+          "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf2Agent"
         },
         "_id": {
           "maxLength": 24,

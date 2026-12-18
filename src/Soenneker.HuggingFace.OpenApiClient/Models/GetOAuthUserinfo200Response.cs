@@ -17,6 +17,8 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("agent") is null) { _explicitNullValueAgent = default!; _explicitNullProperties?.Remove("agent"); }
+            else if (parseNode.GetChildNode("agent") is { } nullNodeAgent && nullNodeAgent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Agent = null;
             if (parseNode.GetChildNode("billingMode") is null) { _explicitNullValueBillingMode = default!; _explicitNullProperties?.Remove("billingMode"); }
             else if (parseNode.GetChildNode("billingMode") is { } nullNodeBillingMode && nullNodeBillingMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BillingMode = null;
             if (parseNode.GetChildNode("canPay") is null) { _explicitNullValueCanPay = default!; _explicitNullProperties?.Remove("canPay"); }
@@ -47,6 +49,16 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             else if (parseNode.GetChildNode("website") is { } nullNodeWebsite && nullNodeWebsite.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Website = null;
         }
 
+        /// <summary>The agent the OAuth token acts as, on behalf of the user</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseAgent? Agent { get => _explicitNullValueAgent; set { _explicitNullValueAgent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent"); else _explicitNullProperties?.Remove("agent"); } }
+        private global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseAgent? _explicitNullValueAgent = default!;
+#nullable restore
+#else
+        public global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseAgent Agent { get => _explicitNullValueAgent; set { _explicitNullValueAgent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent"); else _explicitNullProperties?.Remove("agent"); } }
+        private global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseAgent _explicitNullValueAgent = default!;
+#endif
         /// <summary>Whether the user is on prepaid or postpaid billing</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseBillingMode? BillingMode { get => _explicitNullValueBillingMode; set { _explicitNullValueBillingMode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billingMode"); else _explicitNullProperties?.Remove("billingMode"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseBillingMode? _explicitNullValueBillingMode = default!;
@@ -175,8 +187,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
+                { "agent", n => { Agent = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseAgent>(global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseAgent.CreateFromDiscriminatorValue); } },
                 { "billingMode", n => { BillingMode = n.GetEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseBillingMode>(); } },
                 { "canPay", n => { CanPay = n.GetBoolValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
@@ -200,6 +213,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseAgent>("agent", Agent);
             writer.WriteEnumValue<global::Soenneker.HuggingFace.OpenApiClient.Models.GetOAuthUserinfo200ResponseBillingMode>("billingMode", BillingMode);
             writer.WriteBoolValue("canPay", CanPay);
             writer.WriteStringValue("email", Email);
