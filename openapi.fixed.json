@@ -6922,7 +6922,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-18T21:44:25.849Z"
+              "default": "2026-12-21T14:33:25.593Z"
             }
           }
         ],
@@ -6974,7 +6974,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-18T21:44:25.850Z"
+              "default": "2026-12-21T14:33:25.593Z"
             }
           }
         ],
@@ -7026,7 +7026,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-18T21:44:25.851Z"
+              "default": "2026-12-21T14:33:25.594Z"
             }
           },
           {
@@ -7312,7 +7312,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-18T21:44:25.850Z"
+              "default": "2026-12-21T14:33:25.593Z"
             }
           }
         ],
@@ -199481,6 +199481,7 @@
         "akeratos",
         "alkove",
         "allennlp",
+        "amafloat",
         "aneforge",
         "anemoi",
         "antinet",
@@ -199533,6 +199534,7 @@
         "depth-pro",
         "derm-foundation",
         "describe-anything",
+        "desert-ant",
         "dewml",
         "dia-tts",
         "dia2",
@@ -199543,6 +199545,7 @@
         "docking-at-home",
         "doctr",
         "drinkme",
+        "dudz-kestrel",
         "duo-world-model",
         "easydetect",
         "edsnlp",
@@ -199551,8 +199554,10 @@
         "encoderfile",
         "ensomi",
         "epicl",
+        "erallm",
         "espnet",
         "eupe",
+        "f2edit",
         "fahr-face",
         "fairseq",
         "fastai",
@@ -199565,6 +199570,7 @@
         "flide",
         "fme",
         "fse",
+        "gapiring",
         "gaussianformer",
         "gemma.cpp",
         "geometry-crafter",
@@ -199581,6 +199587,7 @@
         "minimax-h3",
         "mect",
         "hermes",
+        "holobrain",
         "holomotion",
         "hezar",
         "hrx-loom",
@@ -199633,8 +199640,11 @@
         "magi-1",
         "magenta-realtime",
         "magenta-realtime-2",
+        "magenta-realtime-3",
         "mamba-ssm",
         "manas-1",
+        "mantle",
+        "marcos",
         "mars5-tts",
         "matanyone",
         "mediapipe",
@@ -199648,6 +199658,7 @@
         "mitie",
         "mjlab",
         "ml-agents",
+        "ml-flito",
         "ml-sharp",
         "mlx",
         "mlx-image",
@@ -199661,13 +199672,17 @@
         "multimolecule",
         "nemo",
         "neurobrix",
+        "nexttransformer",
         "ninfer",
         "nobg",
         "nv-medtech",
+        "nyra-forced-aligner",
+        "onnx-asr",
         "onnxruntime-genai",
         "open-oasis",
         "open_clip",
         "openasr",
+        "opencomplex2",
         "opendde",
         "opendecision",
         "openpeerllm",
@@ -199688,9 +199703,12 @@
         "pxia",
         "pyannote-audio",
         "py-feat",
+        "py123d_garage",
         "pythae",
+        "quantum-morph-laboratory",
         "quantumpeer",
         "qwen3_tts",
+        "radiance",
         "recurrentgemma",
         "redefiner",
         "relik",
@@ -199707,6 +199725,7 @@
         "saelens",
         "sage-music",
         "scail-2",
+        "salunblo",
         "sam2",
         "sam-3d-body",
         "sam-3d-objects",
@@ -199717,6 +199736,7 @@
         "sapiens",
         "sapiens2",
         "seedvr",
+        "segmento",
         "self-forcing",
         "sentence-transformers",
         "seq-drifting",
@@ -199726,6 +199746,7 @@
         "sklearn",
         "spacy",
         "span-marker",
+        "sparrow-vision",
         "speechbrain",
         "ssr-speech",
         "stable-audio-3",
@@ -199770,6 +199791,7 @@
         "uni-3dar",
         "unity-sentis",
         "sana",
+        "versormt",
         "videoprism",
         "verto-asr",
         "vfi-mamba",
@@ -199781,6 +199803,7 @@
         "vqweb",
         "vibevoice",
         "videox_fun",
+        "vidu-s3",
         "wan2.2",
         "wavegen",
         "wham",
@@ -199822,6 +199845,10 @@
           {
             "value": "allennlp",
             "name": "Allennlp"
+          },
+          {
+            "value": "amafloat",
+            "name": "Amafloat"
           },
           {
             "value": "aneforge",
@@ -200032,6 +200059,10 @@
             "name": "DescribeAnything"
           },
           {
+            "value": "desert-ant",
+            "name": "DesertAnt"
+          },
+          {
             "value": "dewml",
             "name": "Dewml"
           },
@@ -200072,6 +200103,10 @@
             "name": "Drinkme"
           },
           {
+            "value": "dudz-kestrel",
+            "name": "DudzKestrel"
+          },
+          {
             "value": "duo-world-model",
             "name": "DuoWorldModel"
           },
@@ -200104,12 +200139,20 @@
             "name": "Epicl"
           },
           {
+            "value": "erallm",
+            "name": "Erallm"
+          },
+          {
             "value": "espnet",
             "name": "Espnet"
           },
           {
             "value": "eupe",
             "name": "Eupe"
+          },
+          {
+            "value": "f2edit",
+            "name": "F2Edit"
           },
           {
             "value": "fahr-face",
@@ -200158,6 +200201,10 @@
           {
             "value": "fse",
             "name": "Fse"
+          },
+          {
+            "value": "gapiring",
+            "name": "Gapiring"
           },
           {
             "value": "gaussianformer",
@@ -200222,6 +200269,10 @@
           {
             "value": "hermes",
             "name": "Hermes"
+          },
+          {
+            "value": "holobrain",
+            "name": "Holobrain"
           },
           {
             "value": "holomotion",
@@ -200432,12 +200483,24 @@
             "name": "MagentaRealtime2"
           },
           {
+            "value": "magenta-realtime-3",
+            "name": "MagentaRealtime3"
+          },
+          {
             "value": "mamba-ssm",
             "name": "MambaSsm"
           },
           {
             "value": "manas-1",
             "name": "Manas1"
+          },
+          {
+            "value": "mantle",
+            "name": "Mantle"
+          },
+          {
+            "value": "marcos",
+            "name": "Marcos"
           },
           {
             "value": "mars5-tts",
@@ -200492,6 +200555,10 @@
             "name": "MlAgents"
           },
           {
+            "value": "ml-flito",
+            "name": "MlFlito"
+          },
+          {
             "value": "ml-sharp",
             "name": "MlSharp"
           },
@@ -200544,6 +200611,10 @@
             "name": "Neurobrix"
           },
           {
+            "value": "nexttransformer",
+            "name": "Nexttransformer"
+          },
+          {
             "value": "ninfer",
             "name": "Ninfer"
           },
@@ -200554,6 +200625,14 @@
           {
             "value": "nv-medtech",
             "name": "NvMedtech"
+          },
+          {
+            "value": "nyra-forced-aligner",
+            "name": "NyraForcedAligner"
+          },
+          {
+            "value": "onnx-asr",
+            "name": "OnnxAsr"
           },
           {
             "value": "onnxruntime-genai",
@@ -200570,6 +200649,10 @@
           {
             "value": "openasr",
             "name": "Openasr"
+          },
+          {
+            "value": "opencomplex2",
+            "name": "Opencomplex2"
           },
           {
             "value": "opendde",
@@ -200652,8 +200735,16 @@
             "name": "PyFeat"
           },
           {
+            "value": "py123d_garage",
+            "name": "Py123DGarage"
+          },
+          {
             "value": "pythae",
             "name": "Pythae"
+          },
+          {
+            "value": "quantum-morph-laboratory",
+            "name": "QuantumMorphLaboratory"
           },
           {
             "value": "quantumpeer",
@@ -200662,6 +200753,10 @@
           {
             "value": "qwen3_tts",
             "name": "Qwen3Tts"
+          },
+          {
+            "value": "radiance",
+            "name": "Radiance"
           },
           {
             "value": "recurrentgemma",
@@ -200728,6 +200823,10 @@
             "name": "Scail2"
           },
           {
+            "value": "salunblo",
+            "name": "Salunblo"
+          },
+          {
             "value": "sam2",
             "name": "Sam2"
           },
@@ -200768,6 +200867,10 @@
             "name": "Seedvr"
           },
           {
+            "value": "segmento",
+            "name": "Segmento"
+          },
+          {
             "value": "self-forcing",
             "name": "SelfForcing"
           },
@@ -200802,6 +200905,10 @@
           {
             "value": "span-marker",
             "name": "SpanMarker"
+          },
+          {
+            "value": "sparrow-vision",
+            "name": "SparrowVision"
           },
           {
             "value": "speechbrain",
@@ -200980,6 +201087,10 @@
             "name": "Sana"
           },
           {
+            "value": "versormt",
+            "name": "Versormt"
+          },
+          {
             "value": "videoprism",
             "name": "Videoprism"
           },
@@ -201022,6 +201133,10 @@
           {
             "value": "videox_fun",
             "name": "VideoxFun"
+          },
+          {
+            "value": "vidu-s3",
+            "name": "ViduS3"
           },
           {
             "value": "wan2.2",
@@ -205142,6 +205257,7 @@
         "akeratos",
         "alkove",
         "allennlp",
+        "amafloat",
         "aneforge",
         "anemoi",
         "antinet",
@@ -205194,6 +205310,7 @@
         "depth-pro",
         "derm-foundation",
         "describe-anything",
+        "desert-ant",
         "dewml",
         "dia-tts",
         "dia2",
@@ -205204,6 +205321,7 @@
         "docking-at-home",
         "doctr",
         "drinkme",
+        "dudz-kestrel",
         "duo-world-model",
         "easydetect",
         "edsnlp",
@@ -205212,8 +205330,10 @@
         "encoderfile",
         "ensomi",
         "epicl",
+        "erallm",
         "espnet",
         "eupe",
+        "f2edit",
         "fahr-face",
         "fairseq",
         "fastai",
@@ -205226,6 +205346,7 @@
         "flide",
         "fme",
         "fse",
+        "gapiring",
         "gaussianformer",
         "gemma.cpp",
         "geometry-crafter",
@@ -205242,6 +205363,7 @@
         "minimax-h3",
         "mect",
         "hermes",
+        "holobrain",
         "holomotion",
         "hezar",
         "hrx-loom",
@@ -205294,8 +205416,11 @@
         "magi-1",
         "magenta-realtime",
         "magenta-realtime-2",
+        "magenta-realtime-3",
         "mamba-ssm",
         "manas-1",
+        "mantle",
+        "marcos",
         "mars5-tts",
         "matanyone",
         "mediapipe",
@@ -205309,6 +205434,7 @@
         "mitie",
         "mjlab",
         "ml-agents",
+        "ml-flito",
         "ml-sharp",
         "mlx",
         "mlx-image",
@@ -205322,13 +205448,17 @@
         "multimolecule",
         "nemo",
         "neurobrix",
+        "nexttransformer",
         "ninfer",
         "nobg",
         "nv-medtech",
+        "nyra-forced-aligner",
+        "onnx-asr",
         "onnxruntime-genai",
         "open-oasis",
         "open_clip",
         "openasr",
+        "opencomplex2",
         "opendde",
         "opendecision",
         "openpeerllm",
@@ -205349,9 +205479,12 @@
         "pxia",
         "pyannote-audio",
         "py-feat",
+        "py123d_garage",
         "pythae",
+        "quantum-morph-laboratory",
         "quantumpeer",
         "qwen3_tts",
+        "radiance",
         "recurrentgemma",
         "redefiner",
         "relik",
@@ -205368,6 +205501,7 @@
         "saelens",
         "sage-music",
         "scail-2",
+        "salunblo",
         "sam2",
         "sam-3d-body",
         "sam-3d-objects",
@@ -205378,6 +205512,7 @@
         "sapiens",
         "sapiens2",
         "seedvr",
+        "segmento",
         "self-forcing",
         "sentence-transformers",
         "seq-drifting",
@@ -205387,6 +205522,7 @@
         "sklearn",
         "spacy",
         "span-marker",
+        "sparrow-vision",
         "speechbrain",
         "ssr-speech",
         "stable-audio-3",
@@ -205431,6 +205567,7 @@
         "uni-3dar",
         "unity-sentis",
         "sana",
+        "versormt",
         "videoprism",
         "verto-asr",
         "vfi-mamba",
@@ -205442,6 +205579,7 @@
         "vqweb",
         "vibevoice",
         "videox_fun",
+        "vidu-s3",
         "wan2.2",
         "wavegen",
         "wham",
@@ -205483,6 +205621,10 @@
           {
             "value": "allennlp",
             "name": "Allennlp"
+          },
+          {
+            "value": "amafloat",
+            "name": "Amafloat"
           },
           {
             "value": "aneforge",
@@ -205693,6 +205835,10 @@
             "name": "DescribeAnything"
           },
           {
+            "value": "desert-ant",
+            "name": "DesertAnt"
+          },
+          {
             "value": "dewml",
             "name": "Dewml"
           },
@@ -205733,6 +205879,10 @@
             "name": "Drinkme"
           },
           {
+            "value": "dudz-kestrel",
+            "name": "DudzKestrel"
+          },
+          {
             "value": "duo-world-model",
             "name": "DuoWorldModel"
           },
@@ -205765,12 +205915,20 @@
             "name": "Epicl"
           },
           {
+            "value": "erallm",
+            "name": "Erallm"
+          },
+          {
             "value": "espnet",
             "name": "Espnet"
           },
           {
             "value": "eupe",
             "name": "Eupe"
+          },
+          {
+            "value": "f2edit",
+            "name": "F2Edit"
           },
           {
             "value": "fahr-face",
@@ -205819,6 +205977,10 @@
           {
             "value": "fse",
             "name": "Fse"
+          },
+          {
+            "value": "gapiring",
+            "name": "Gapiring"
           },
           {
             "value": "gaussianformer",
@@ -205883,6 +206045,10 @@
           {
             "value": "hermes",
             "name": "Hermes"
+          },
+          {
+            "value": "holobrain",
+            "name": "Holobrain"
           },
           {
             "value": "holomotion",
@@ -206093,12 +206259,24 @@
             "name": "MagentaRealtime2"
           },
           {
+            "value": "magenta-realtime-3",
+            "name": "MagentaRealtime3"
+          },
+          {
             "value": "mamba-ssm",
             "name": "MambaSsm"
           },
           {
             "value": "manas-1",
             "name": "Manas1"
+          },
+          {
+            "value": "mantle",
+            "name": "Mantle"
+          },
+          {
+            "value": "marcos",
+            "name": "Marcos"
           },
           {
             "value": "mars5-tts",
@@ -206153,6 +206331,10 @@
             "name": "MlAgents"
           },
           {
+            "value": "ml-flito",
+            "name": "MlFlito"
+          },
+          {
             "value": "ml-sharp",
             "name": "MlSharp"
           },
@@ -206205,6 +206387,10 @@
             "name": "Neurobrix"
           },
           {
+            "value": "nexttransformer",
+            "name": "Nexttransformer"
+          },
+          {
             "value": "ninfer",
             "name": "Ninfer"
           },
@@ -206215,6 +206401,14 @@
           {
             "value": "nv-medtech",
             "name": "NvMedtech"
+          },
+          {
+            "value": "nyra-forced-aligner",
+            "name": "NyraForcedAligner"
+          },
+          {
+            "value": "onnx-asr",
+            "name": "OnnxAsr"
           },
           {
             "value": "onnxruntime-genai",
@@ -206231,6 +206425,10 @@
           {
             "value": "openasr",
             "name": "Openasr"
+          },
+          {
+            "value": "opencomplex2",
+            "name": "Opencomplex2"
           },
           {
             "value": "opendde",
@@ -206313,8 +206511,16 @@
             "name": "PyFeat"
           },
           {
+            "value": "py123d_garage",
+            "name": "Py123DGarage"
+          },
+          {
             "value": "pythae",
             "name": "Pythae"
+          },
+          {
+            "value": "quantum-morph-laboratory",
+            "name": "QuantumMorphLaboratory"
           },
           {
             "value": "quantumpeer",
@@ -206323,6 +206529,10 @@
           {
             "value": "qwen3_tts",
             "name": "Qwen3Tts"
+          },
+          {
+            "value": "radiance",
+            "name": "Radiance"
           },
           {
             "value": "recurrentgemma",
@@ -206389,6 +206599,10 @@
             "name": "Scail2"
           },
           {
+            "value": "salunblo",
+            "name": "Salunblo"
+          },
+          {
             "value": "sam2",
             "name": "Sam2"
           },
@@ -206429,6 +206643,10 @@
             "name": "Seedvr"
           },
           {
+            "value": "segmento",
+            "name": "Segmento"
+          },
+          {
             "value": "self-forcing",
             "name": "SelfForcing"
           },
@@ -206463,6 +206681,10 @@
           {
             "value": "span-marker",
             "name": "SpanMarker"
+          },
+          {
+            "value": "sparrow-vision",
+            "name": "SparrowVision"
           },
           {
             "value": "speechbrain",
@@ -206641,6 +206863,10 @@
             "name": "Sana"
           },
           {
+            "value": "versormt",
+            "name": "Versormt"
+          },
+          {
             "value": "videoprism",
             "name": "Videoprism"
           },
@@ -206683,6 +206909,10 @@
           {
             "value": "videox_fun",
             "name": "VideoxFun"
+          },
+          {
+            "value": "vidu-s3",
+            "name": "ViduS3"
           },
           {
             "value": "wan2.2",
@@ -208134,6 +208364,7 @@
         "akeratos",
         "alkove",
         "allennlp",
+        "amafloat",
         "aneforge",
         "anemoi",
         "antinet",
@@ -208186,6 +208417,7 @@
         "depth-pro",
         "derm-foundation",
         "describe-anything",
+        "desert-ant",
         "dewml",
         "dia-tts",
         "dia2",
@@ -208196,6 +208428,7 @@
         "docking-at-home",
         "doctr",
         "drinkme",
+        "dudz-kestrel",
         "duo-world-model",
         "easydetect",
         "edsnlp",
@@ -208204,8 +208437,10 @@
         "encoderfile",
         "ensomi",
         "epicl",
+        "erallm",
         "espnet",
         "eupe",
+        "f2edit",
         "fahr-face",
         "fairseq",
         "fastai",
@@ -208218,6 +208453,7 @@
         "flide",
         "fme",
         "fse",
+        "gapiring",
         "gaussianformer",
         "gemma.cpp",
         "geometry-crafter",
@@ -208234,6 +208470,7 @@
         "minimax-h3",
         "mect",
         "hermes",
+        "holobrain",
         "holomotion",
         "hezar",
         "hrx-loom",
@@ -208286,8 +208523,11 @@
         "magi-1",
         "magenta-realtime",
         "magenta-realtime-2",
+        "magenta-realtime-3",
         "mamba-ssm",
         "manas-1",
+        "mantle",
+        "marcos",
         "mars5-tts",
         "matanyone",
         "mediapipe",
@@ -208301,6 +208541,7 @@
         "mitie",
         "mjlab",
         "ml-agents",
+        "ml-flito",
         "ml-sharp",
         "mlx",
         "mlx-image",
@@ -208314,13 +208555,17 @@
         "multimolecule",
         "nemo",
         "neurobrix",
+        "nexttransformer",
         "ninfer",
         "nobg",
         "nv-medtech",
+        "nyra-forced-aligner",
+        "onnx-asr",
         "onnxruntime-genai",
         "open-oasis",
         "open_clip",
         "openasr",
+        "opencomplex2",
         "opendde",
         "opendecision",
         "openpeerllm",
@@ -208341,9 +208586,12 @@
         "pxia",
         "pyannote-audio",
         "py-feat",
+        "py123d_garage",
         "pythae",
+        "quantum-morph-laboratory",
         "quantumpeer",
         "qwen3_tts",
+        "radiance",
         "recurrentgemma",
         "redefiner",
         "relik",
@@ -208360,6 +208608,7 @@
         "saelens",
         "sage-music",
         "scail-2",
+        "salunblo",
         "sam2",
         "sam-3d-body",
         "sam-3d-objects",
@@ -208370,6 +208619,7 @@
         "sapiens",
         "sapiens2",
         "seedvr",
+        "segmento",
         "self-forcing",
         "sentence-transformers",
         "seq-drifting",
@@ -208379,6 +208629,7 @@
         "sklearn",
         "spacy",
         "span-marker",
+        "sparrow-vision",
         "speechbrain",
         "ssr-speech",
         "stable-audio-3",
@@ -208423,6 +208674,7 @@
         "uni-3dar",
         "unity-sentis",
         "sana",
+        "versormt",
         "videoprism",
         "verto-asr",
         "vfi-mamba",
@@ -208434,6 +208686,7 @@
         "vqweb",
         "vibevoice",
         "videox_fun",
+        "vidu-s3",
         "wan2.2",
         "wavegen",
         "wham",
@@ -208475,6 +208728,10 @@
           {
             "value": "allennlp",
             "name": "Allennlp"
+          },
+          {
+            "value": "amafloat",
+            "name": "Amafloat"
           },
           {
             "value": "aneforge",
@@ -208685,6 +208942,10 @@
             "name": "DescribeAnything"
           },
           {
+            "value": "desert-ant",
+            "name": "DesertAnt"
+          },
+          {
             "value": "dewml",
             "name": "Dewml"
           },
@@ -208725,6 +208986,10 @@
             "name": "Drinkme"
           },
           {
+            "value": "dudz-kestrel",
+            "name": "DudzKestrel"
+          },
+          {
             "value": "duo-world-model",
             "name": "DuoWorldModel"
           },
@@ -208757,12 +209022,20 @@
             "name": "Epicl"
           },
           {
+            "value": "erallm",
+            "name": "Erallm"
+          },
+          {
             "value": "espnet",
             "name": "Espnet"
           },
           {
             "value": "eupe",
             "name": "Eupe"
+          },
+          {
+            "value": "f2edit",
+            "name": "F2Edit"
           },
           {
             "value": "fahr-face",
@@ -208811,6 +209084,10 @@
           {
             "value": "fse",
             "name": "Fse"
+          },
+          {
+            "value": "gapiring",
+            "name": "Gapiring"
           },
           {
             "value": "gaussianformer",
@@ -208875,6 +209152,10 @@
           {
             "value": "hermes",
             "name": "Hermes"
+          },
+          {
+            "value": "holobrain",
+            "name": "Holobrain"
           },
           {
             "value": "holomotion",
@@ -209085,12 +209366,24 @@
             "name": "MagentaRealtime2"
           },
           {
+            "value": "magenta-realtime-3",
+            "name": "MagentaRealtime3"
+          },
+          {
             "value": "mamba-ssm",
             "name": "MambaSsm"
           },
           {
             "value": "manas-1",
             "name": "Manas1"
+          },
+          {
+            "value": "mantle",
+            "name": "Mantle"
+          },
+          {
+            "value": "marcos",
+            "name": "Marcos"
           },
           {
             "value": "mars5-tts",
@@ -209145,6 +209438,10 @@
             "name": "MlAgents"
           },
           {
+            "value": "ml-flito",
+            "name": "MlFlito"
+          },
+          {
             "value": "ml-sharp",
             "name": "MlSharp"
           },
@@ -209197,6 +209494,10 @@
             "name": "Neurobrix"
           },
           {
+            "value": "nexttransformer",
+            "name": "Nexttransformer"
+          },
+          {
             "value": "ninfer",
             "name": "Ninfer"
           },
@@ -209207,6 +209508,14 @@
           {
             "value": "nv-medtech",
             "name": "NvMedtech"
+          },
+          {
+            "value": "nyra-forced-aligner",
+            "name": "NyraForcedAligner"
+          },
+          {
+            "value": "onnx-asr",
+            "name": "OnnxAsr"
           },
           {
             "value": "onnxruntime-genai",
@@ -209223,6 +209532,10 @@
           {
             "value": "openasr",
             "name": "Openasr"
+          },
+          {
+            "value": "opencomplex2",
+            "name": "Opencomplex2"
           },
           {
             "value": "opendde",
@@ -209305,8 +209618,16 @@
             "name": "PyFeat"
           },
           {
+            "value": "py123d_garage",
+            "name": "Py123DGarage"
+          },
+          {
             "value": "pythae",
             "name": "Pythae"
+          },
+          {
+            "value": "quantum-morph-laboratory",
+            "name": "QuantumMorphLaboratory"
           },
           {
             "value": "quantumpeer",
@@ -209315,6 +209636,10 @@
           {
             "value": "qwen3_tts",
             "name": "Qwen3Tts"
+          },
+          {
+            "value": "radiance",
+            "name": "Radiance"
           },
           {
             "value": "recurrentgemma",
@@ -209381,6 +209706,10 @@
             "name": "Scail2"
           },
           {
+            "value": "salunblo",
+            "name": "Salunblo"
+          },
+          {
             "value": "sam2",
             "name": "Sam2"
           },
@@ -209421,6 +209750,10 @@
             "name": "Seedvr"
           },
           {
+            "value": "segmento",
+            "name": "Segmento"
+          },
+          {
             "value": "self-forcing",
             "name": "SelfForcing"
           },
@@ -209455,6 +209788,10 @@
           {
             "value": "span-marker",
             "name": "SpanMarker"
+          },
+          {
+            "value": "sparrow-vision",
+            "name": "SparrowVision"
           },
           {
             "value": "speechbrain",
@@ -209633,6 +209970,10 @@
             "name": "Sana"
           },
           {
+            "value": "versormt",
+            "name": "Versormt"
+          },
+          {
             "value": "videoprism",
             "name": "Videoprism"
           },
@@ -209675,6 +210016,10 @@
           {
             "value": "videox_fun",
             "name": "VideoxFun"
+          },
+          {
+            "value": "vidu-s3",
+            "name": "ViduS3"
           },
           {
             "value": "wan2.2",
