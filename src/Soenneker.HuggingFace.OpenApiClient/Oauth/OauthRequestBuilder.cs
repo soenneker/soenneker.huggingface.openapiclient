@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.HuggingFace.OpenApiClient.Oauth.Device;
 using Soenneker.HuggingFace.OpenApiClient.Oauth.Register;
+using Soenneker.HuggingFace.OpenApiClient.Oauth.Revoke;
 using Soenneker.HuggingFace.OpenApiClient.Oauth.Userinfo;
 using System.Collections.Generic;
 using System.IO;
@@ -26,6 +27,11 @@ namespace Soenneker.HuggingFace.OpenApiClient.Oauth
         public global::Soenneker.HuggingFace.OpenApiClient.Oauth.Register.RegisterRequestBuilder Register
         {
             get => new global::Soenneker.HuggingFace.OpenApiClient.Oauth.Register.RegisterRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The revoke property</summary>
+        public global::Soenneker.HuggingFace.OpenApiClient.Oauth.Revoke.RevokeRequestBuilder Revoke
+        {
+            get => new global::Soenneker.HuggingFace.OpenApiClient.Oauth.Revoke.RevokeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The userinfo property</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Oauth.Userinfo.UserinfoRequestBuilder Userinfo

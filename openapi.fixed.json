@@ -5791,6 +5791,53 @@
         }
       }
     },
+    "/oauth/revoke": {
+      "post": {
+        "tags": [
+          "oauth"
+        ],
+        "summary": "Revoke OAuth token",
+        "description": "Revoke an OAuth 2.0 access token or refresh token (RFC 7009). Revoking a refresh token invalidates all access tokens minted from it; revoking an access token also invalidates its paired refresh token (if any) and sibling access tokens. Confidential clients must authenticate via HTTP Basic or \u0060client_id\u0060/\u0060client_secret\u0060 in the body; public clients pass \u0060client_id\u0060. Always returns 200 when client authentication succeeds, even if the token is invalid, already revoked, or does not belong to the client.",
+        "operationId": "PostOAuthRevoke",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostOAuthRevokeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DefaultResponse",
+                  "type": "object",
+                  "description": "Default response schema"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": []
+      }
+    },
     "/oauth/device": {
       "post": {
         "tags": [
@@ -6922,7 +6969,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-21T14:33:25.593Z"
+              "default": "2026-12-22T13:22:42.919Z"
             }
           }
         ],
@@ -6974,7 +7021,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-21T14:33:25.593Z"
+              "default": "2026-12-22T13:22:42.919Z"
             }
           }
         ],
@@ -7026,7 +7073,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-21T14:33:25.594Z"
+              "default": "2026-12-22T13:22:42.920Z"
             }
           },
           {
@@ -7312,7 +7359,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-21T14:33:25.593Z"
+              "default": "2026-12-22T13:22:42.919Z"
             }
           }
         ],
@@ -28120,6 +28167,35 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostOAuthRevokeRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "required": [
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string",
+            "description": "The OAuth access token or refresh token to revoke"
+          },
+          "token_type_hint": {
+            "type": "string",
+            "description": "Optional hint about the token type (\u0022access_token\u0022 or \u0022refresh_token\u0022)"
+          },
+          "client_id": {
+            "minLength": 1,
+            "type": "string",
+            "description": "OAuth client ID (required unless using Basic auth)"
+          },
+          "client_secret": {
+            "type": "string",
+            "description": "OAuth client secret for client_secret_post authentication"
+          }
+        },
+        "description": "Revoke an OAuth token as per https://datatracker.ietf.org/doc/html/rfc7009#section-2.1"
       },
       "PostOAuthDeviceRequest": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
