@@ -24,9 +24,5 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         Space,
         #pragma warning restore CS1591
-        [EnumMember(Value = "container-creds")]
-        #pragma warning disable CS1591
-        ContainerCreds,
-        #pragma warning restore CS1591
     }
 }

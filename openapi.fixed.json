@@ -6969,7 +6969,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-22T13:22:42.919Z"
+              "default": "2026-12-23T17:51:47.461Z"
             }
           }
         ],
@@ -7021,7 +7021,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-22T13:22:42.919Z"
+              "default": "2026-12-23T17:51:47.461Z"
             }
           }
         ],
@@ -7073,7 +7073,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-22T13:22:42.920Z"
+              "default": "2026-12-23T17:51:47.462Z"
             }
           },
           {
@@ -7359,7 +7359,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-22T13:22:42.919Z"
+              "default": "2026-12-23T17:51:47.461Z"
             }
           }
         ],
@@ -42705,7 +42705,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf1VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
+            "description": "HuggingFace Buckets or Repos to mount in the job container."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf1Expose"
@@ -42797,7 +42797,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf2VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
+            "description": "HuggingFace Buckets or Repos to mount in the job container."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf2Expose"
@@ -43439,7 +43439,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf1VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
+            "description": "HuggingFace Buckets or Repos to mount in the job container."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf1Expose"
@@ -43531,7 +43531,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf2VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
+            "description": "HuggingFace Buckets or Repos to mount in the job container."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf2Expose"
@@ -43879,7 +43879,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
+            "description": "HuggingFace Buckets or Repos to mount in the job container."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1Expose"
@@ -43971,7 +43971,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
+            "description": "HuggingFace Buckets or Repos to mount in the job container."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2Expose"
@@ -46041,6 +46041,68 @@
           "type"
         ]
       },
+      "PostApiJobsByNamespaceValueRequestOneOf1VolumesItemType": {
+        "enum": [
+          "bucket",
+          "model",
+          "dataset",
+          "space"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiJobsByNamespaceValueRequestOneOf1VolumesItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "model",
+              "name": "Model"
+            },
+            {
+              "value": "dataset",
+              "name": "Dataset"
+            },
+            {
+              "value": "space",
+              "name": "Space"
+            }
+          ]
+        }
+      },
+      "PostApiJobsByNamespaceValueRequestOneOf2VolumesItemType": {
+        "enum": [
+          "bucket",
+          "model",
+          "dataset",
+          "space"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiJobsByNamespaceValueRequestOneOf2VolumesItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "model",
+              "name": "Model"
+            },
+            {
+              "value": "dataset",
+              "name": "Dataset"
+            },
+            {
+              "value": "space",
+              "name": "Space"
+            }
+          ]
+        }
+      },
       "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1": {
         "required": [
           "flavor",
@@ -46114,7 +46176,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
+            "description": "HuggingFace Buckets or Repos to mount in the job container."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1Expose"
@@ -46206,7 +46268,7 @@
             "items": {
               "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItem"
             },
-            "description": "HuggingFace Buckets or Repos to mount in the job container. A \u0060container-creds\u0060 volume mounts a docker \u0060config.json\u0060 for one cr.hf.co container repo at \u0060mountPath\u0060, with push rights when \u0060readOnly\u0060 is false."
+            "description": "HuggingFace Buckets or Repos to mount in the job container."
           },
           "expose": {
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2Expose"
@@ -46223,6 +46285,130 @@
             "pattern": "^[0-9a-fA-F]{24}$",
             "type": "string"
           }
+        }
+      },
+      "PostApiSettingsWebhooksRequestJobOneOf1VolumesItemType": {
+        "enum": [
+          "bucket",
+          "model",
+          "dataset",
+          "space"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSettingsWebhooksRequestJobOneOf1VolumesItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "model",
+              "name": "Model"
+            },
+            {
+              "value": "dataset",
+              "name": "Dataset"
+            },
+            {
+              "value": "space",
+              "name": "Space"
+            }
+          ]
+        }
+      },
+      "PostApiSettingsWebhooksRequestJobOneOf2VolumesItemType": {
+        "enum": [
+          "bucket",
+          "model",
+          "dataset",
+          "space"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSettingsWebhooksRequestJobOneOf2VolumesItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "model",
+              "name": "Model"
+            },
+            {
+              "value": "dataset",
+              "name": "Dataset"
+            },
+            {
+              "value": "space",
+              "name": "Space"
+            }
+          ]
+        }
+      },
+      "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemType": {
+        "enum": [
+          "bucket",
+          "model",
+          "dataset",
+          "space"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "model",
+              "name": "Model"
+            },
+            {
+              "value": "dataset",
+              "name": "Dataset"
+            },
+            {
+              "value": "space",
+              "name": "Space"
+            }
+          ]
+        }
+      },
+      "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItemType": {
+        "enum": [
+          "bucket",
+          "model",
+          "dataset",
+          "space"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "model",
+              "name": "Model"
+            },
+            {
+              "value": "dataset",
+              "name": "Dataset"
+            },
+            {
+              "value": "space",
+              "name": "Space"
+            }
+          ]
         }
       },
       "PostApiOrganizationsByNameResourceGroupsByResourceGroupIdSettingsRequestAutoJoinOneOf1Enabled": {
@@ -49365,6 +49551,68 @@
           }
         },
         "additionalProperties": false
+      },
+      "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemType": {
+        "enum": [
+          "bucket",
+          "model",
+          "dataset",
+          "space"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "model",
+              "name": "Model"
+            },
+            {
+              "value": "dataset",
+              "name": "Dataset"
+            },
+            {
+              "value": "space",
+              "name": "Space"
+            }
+          ]
+        }
+      },
+      "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItemType": {
+        "enum": [
+          "bucket",
+          "model",
+          "dataset",
+          "space"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bucket",
+              "name": "Bucket"
+            },
+            {
+              "value": "model",
+              "name": "Model"
+            },
+            {
+              "value": "dataset",
+              "name": "Dataset"
+            },
+            {
+              "value": "space",
+              "name": "Space"
+            }
+          ]
+        }
       },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1Author": {
         "discriminator": {
@@ -57325,7 +57573,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -57419,7 +57667,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -64752,7 +65000,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -64907,7 +65155,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -65040,7 +65288,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -65372,7 +65620,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -65505,7 +65753,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -65734,7 +65982,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -65867,7 +66115,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -72368,7 +72616,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -72501,7 +72749,7 @@
           },
           "readOnly": {
             "type": "boolean",
-            "description": "Read-only mount: the default for repos and container creds (\u0060false\u0060 on \u0060container-creds\u0060 mounts a push credential), \u0060false\u0060 by default for buckets."
+            "description": "Read-only mount: the default for repos, \u0060false\u0060 by default for buckets."
           },
           "path": {
             "type": "string",
@@ -121653,78 +121901,6 @@
           ]
         }
       },
-      "PostApiJobsByNamespaceValueRequestOneOf1VolumesItemType": {
-        "enum": [
-          "bucket",
-          "model",
-          "dataset",
-          "space",
-          "container-creds"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostApiJobsByNamespaceValueRequestOneOf1VolumesItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bucket",
-              "name": "Bucket"
-            },
-            {
-              "value": "model",
-              "name": "Model"
-            },
-            {
-              "value": "dataset",
-              "name": "Dataset"
-            },
-            {
-              "value": "space",
-              "name": "Space"
-            },
-            {
-              "value": "container-creds",
-              "name": "ContainerCreds"
-            }
-          ]
-        }
-      },
-      "PostApiJobsByNamespaceValueRequestOneOf2VolumesItemType": {
-        "enum": [
-          "bucket",
-          "model",
-          "dataset",
-          "space",
-          "container-creds"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostApiJobsByNamespaceValueRequestOneOf2VolumesItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bucket",
-              "name": "Bucket"
-            },
-            {
-              "value": "model",
-              "name": "Model"
-            },
-            {
-              "value": "dataset",
-              "name": "Dataset"
-            },
-            {
-              "value": "space",
-              "name": "Space"
-            },
-            {
-              "value": "container-creds",
-              "name": "ContainerCreds"
-            }
-          ]
-        }
-      },
       "GetApiNotifications200ResponseNotificationsItemOneOf2DiscussionStatus": {
         "enum": [
           "draft",
@@ -121752,150 +121928,6 @@
             {
               "value": "merged",
               "name": "Merged"
-            }
-          ]
-        }
-      },
-      "PostApiSettingsWebhooksRequestJobOneOf1VolumesItemType": {
-        "enum": [
-          "bucket",
-          "model",
-          "dataset",
-          "space",
-          "container-creds"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostApiSettingsWebhooksRequestJobOneOf1VolumesItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bucket",
-              "name": "Bucket"
-            },
-            {
-              "value": "model",
-              "name": "Model"
-            },
-            {
-              "value": "dataset",
-              "name": "Dataset"
-            },
-            {
-              "value": "space",
-              "name": "Space"
-            },
-            {
-              "value": "container-creds",
-              "name": "ContainerCreds"
-            }
-          ]
-        }
-      },
-      "PostApiSettingsWebhooksRequestJobOneOf2VolumesItemType": {
-        "enum": [
-          "bucket",
-          "model",
-          "dataset",
-          "space",
-          "container-creds"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostApiSettingsWebhooksRequestJobOneOf2VolumesItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bucket",
-              "name": "Bucket"
-            },
-            {
-              "value": "model",
-              "name": "Model"
-            },
-            {
-              "value": "dataset",
-              "name": "Dataset"
-            },
-            {
-              "value": "space",
-              "name": "Space"
-            },
-            {
-              "value": "container-creds",
-              "name": "ContainerCreds"
-            }
-          ]
-        }
-      },
-      "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemType": {
-        "enum": [
-          "bucket",
-          "model",
-          "dataset",
-          "space",
-          "container-creds"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bucket",
-              "name": "Bucket"
-            },
-            {
-              "value": "model",
-              "name": "Model"
-            },
-            {
-              "value": "dataset",
-              "name": "Dataset"
-            },
-            {
-              "value": "space",
-              "name": "Space"
-            },
-            {
-              "value": "container-creds",
-              "name": "ContainerCreds"
-            }
-          ]
-        }
-      },
-      "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItemType": {
-        "enum": [
-          "bucket",
-          "model",
-          "dataset",
-          "space",
-          "container-creds"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bucket",
-              "name": "Bucket"
-            },
-            {
-              "value": "model",
-              "name": "Model"
-            },
-            {
-              "value": "dataset",
-              "name": "Dataset"
-            },
-            {
-              "value": "space",
-              "name": "Space"
-            },
-            {
-              "value": "container-creds",
-              "name": "ContainerCreds"
             }
           ]
         }
@@ -130411,78 +130443,6 @@
             {
               "value": "eu",
               "name": "Eu"
-            }
-          ]
-        }
-      },
-      "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemType": {
-        "enum": [
-          "bucket",
-          "model",
-          "dataset",
-          "space",
-          "container-creds"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bucket",
-              "name": "Bucket"
-            },
-            {
-              "value": "model",
-              "name": "Model"
-            },
-            {
-              "value": "dataset",
-              "name": "Dataset"
-            },
-            {
-              "value": "space",
-              "name": "Space"
-            },
-            {
-              "value": "container-creds",
-              "name": "ContainerCreds"
-            }
-          ]
-        }
-      },
-      "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItemType": {
-        "enum": [
-          "bucket",
-          "model",
-          "dataset",
-          "space",
-          "container-creds"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bucket",
-              "name": "Bucket"
-            },
-            {
-              "value": "model",
-              "name": "Model"
-            },
-            {
-              "value": "dataset",
-              "name": "Dataset"
-            },
-            {
-              "value": "space",
-              "name": "Space"
-            },
-            {
-              "value": "container-creds",
-              "name": "ContainerCreds"
             }
           ]
         }
@@ -202205,6 +202165,192 @@
         ]
       }
     },
+    "PostApiJobsByNamespaceValueRequestOneOf1VolumesItemTypeAnyOf1": {
+      "enum": [
+        "bucket",
+        "model",
+        "dataset",
+        "space"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "PostApiJobsByNamespaceValueRequestOneOf1VolumesItemTypeAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "model",
+            "name": "Model"
+          },
+          {
+            "value": "dataset",
+            "name": "Dataset"
+          },
+          {
+            "value": "space",
+            "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiJobsByNamespaceValueRequestOneOf2VolumesItemTypeAnyOf1": {
+      "enum": [
+        "bucket",
+        "model",
+        "dataset",
+        "space"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "PostApiJobsByNamespaceValueRequestOneOf2VolumesItemTypeAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "model",
+            "name": "Model"
+          },
+          {
+            "value": "dataset",
+            "name": "Dataset"
+          },
+          {
+            "value": "space",
+            "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiSettingsWebhooksRequestJobOneOf1VolumesItemTypeAnyOf1": {
+      "enum": [
+        "bucket",
+        "model",
+        "dataset",
+        "space"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "PostApiSettingsWebhooksRequestJobOneOf1VolumesItemTypeAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "model",
+            "name": "Model"
+          },
+          {
+            "value": "dataset",
+            "name": "Dataset"
+          },
+          {
+            "value": "space",
+            "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiSettingsWebhooksRequestJobOneOf2VolumesItemTypeAnyOf1": {
+      "enum": [
+        "bucket",
+        "model",
+        "dataset",
+        "space"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "PostApiSettingsWebhooksRequestJobOneOf2VolumesItemTypeAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "model",
+            "name": "Model"
+          },
+          {
+            "value": "dataset",
+            "name": "Dataset"
+          },
+          {
+            "value": "space",
+            "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemTypeAnyOf1": {
+      "enum": [
+        "bucket",
+        "model",
+        "dataset",
+        "space"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemTypeAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "model",
+            "name": "Model"
+          },
+          {
+            "value": "dataset",
+            "name": "Dataset"
+          },
+          {
+            "value": "space",
+            "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItemTypeAnyOf1": {
+      "enum": [
+        "bucket",
+        "model",
+        "dataset",
+        "space"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItemTypeAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "model",
+            "name": "Model"
+          },
+          {
+            "value": "dataset",
+            "name": "Dataset"
+          },
+          {
+            "value": "space",
+            "name": "Space"
+          }
+        ]
+      }
+    },
     "GetApiTrending200ResponseRecentlyTrendingItemOneOf2RepoDataAvailableInferenceProvidersItemProviderAnyOf1": {
       "enum": [
         "baseten",
@@ -204057,6 +204203,68 @@
           {
             "value": "tencent",
             "name": "Tencent"
+          }
+        ]
+      }
+    },
+    "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemTypeAnyOf1": {
+      "enum": [
+        "bucket",
+        "model",
+        "dataset",
+        "space"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemTypeAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "model",
+            "name": "Model"
+          },
+          {
+            "value": "dataset",
+            "name": "Dataset"
+          },
+          {
+            "value": "space",
+            "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItemTypeAnyOf1": {
+      "enum": [
+        "bucket",
+        "model",
+        "dataset",
+        "space"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItemTypeAnyOf1",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "bucket",
+            "name": "Bucket"
+          },
+          {
+            "value": "model",
+            "name": "Model"
+          },
+          {
+            "value": "dataset",
+            "name": "Dataset"
+          },
+          {
+            "value": "space",
+            "name": "Space"
           }
         ]
       }
