@@ -160,12 +160,12 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>The spaceId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? SpaceId { get => _explicitNullValueSpaceId; set { _explicitNullValueSpaceId = value; AdditionalData?.Remove("spaceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spaceId"); else _explicitNullProperties?.Remove("spaceId"); } }
-        private string? _explicitNullValueSpaceId = default!;
+        public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2SpaceId? SpaceId { get => _explicitNullValueSpaceId; set { _explicitNullValueSpaceId = value; AdditionalData?.Remove("spaceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spaceId"); else _explicitNullProperties?.Remove("spaceId"); } }
+        private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2SpaceId? _explicitNullValueSpaceId = default!;
 #nullable restore
 #else
-        public string SpaceId { get => _explicitNullValueSpaceId; set { _explicitNullValueSpaceId = value; AdditionalData?.Remove("spaceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spaceId"); else _explicitNullProperties?.Remove("spaceId"); } }
-        private string _explicitNullValueSpaceId = default!;
+        public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2SpaceId SpaceId { get => _explicitNullValueSpaceId; set { _explicitNullValueSpaceId = value; AdditionalData?.Remove("spaceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spaceId"); else _explicitNullProperties?.Remove("spaceId"); } }
+        private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2SpaceId _explicitNullValueSpaceId = default!;
 #endif
         /// <summary>When `enabled`, the job&apos;s container is reachable over SSH at `ssh &lt;job_id&gt;@ssh.hf.jobs`. Only the job&apos;s owner is allowed in, authenticated by an SSH public key registered on the Hub.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -229,7 +229,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
                 { "resourceGroupId", n => { ResourceGroupId = n.GetStringValue(); } },
                 { "schedulingTimeoutSeconds", n => { SchedulingTimeoutSeconds = n.GetIntValue(); } },
                 { "secrets", n => { Secrets = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2Secrets>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2Secrets.CreateFromDiscriminatorValue); } },
-                { "spaceId", n => { SpaceId = n.GetStringValue(); } },
+                { "spaceId", n => { SpaceId = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2SpaceId>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2SpaceId.CreateFromDiscriminatorValue); } },
                 { "ssh", n => { Ssh = n.GetObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2Ssh>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2Ssh.CreateFromDiscriminatorValue); } },
                 { "timeoutSeconds", n => { TimeoutSeconds = n.GetLongValue(); } },
                 { "volumes", n => { Volumes = n.GetCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2VolumesItem>(global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2VolumesItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -255,7 +255,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
             writer.WriteStringValue("resourceGroupId", ResourceGroupId);
             writer.WriteIntValue("schedulingTimeoutSeconds", SchedulingTimeoutSeconds);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2Secrets>("secrets", Secrets);
-            writer.WriteStringValue("spaceId", SpaceId);
+            writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2SpaceId>("spaceId", SpaceId);
             writer.WriteObjectValue<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2Ssh>("ssh", Ssh);
             writer.WriteLongValue("timeoutSeconds", TimeoutSeconds);
             writer.WriteCollectionOfObjectValues<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiSettingsWebhooksRequestJobOneOf2VolumesItem>("volumes", Volumes);

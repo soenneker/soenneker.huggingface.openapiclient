@@ -20,5 +20,9 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         #pragma warning disable CS1591
         ProtectedValue,
         #pragma warning restore CS1591
+        [EnumMember(Value = "protected-listed")]
+        #pragma warning disable CS1591
+        ProtectedListed,
+        #pragma warning restore CS1591
     }
 }

@@ -82,7 +82,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>The private property</summary>
         public bool? Private { get => _explicitNullValuePrivate; set { _explicitNullValuePrivate = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("private"); else _explicitNullProperties?.Remove("private"); } }
         private bool? _explicitNullValuePrivate = default!;
-        /// <summary>Repository visibility. `protected` is only supported for Spaces.</summary>
+        /// <summary>Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Models.PutApiModelsByNamespaceValueByRepoSettings200ResponseVisibility? Visibility { get => _explicitNullValueVisibility; set { _explicitNullValueVisibility = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visibility"); else _explicitNullProperties?.Remove("visibility"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.PutApiModelsByNamespaceValueByRepoSettings200ResponseVisibility? _explicitNullValueVisibility = default!;
         /// <summary>

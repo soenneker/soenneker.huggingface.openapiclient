@@ -117,7 +117,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         /// <summary>The type property</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Models.ModelType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.ModelType? _explicitNullValueType = default!;
-        /// <summary>Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private.</summary>
+        /// <summary>Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private.</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiReposCreateRequestOneOf2Visibility? Visibility { get => _explicitNullValueVisibility; set { _explicitNullValueVisibility = value; AdditionalData?.Remove("visibility"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visibility"); else _explicitNullProperties?.Remove("visibility"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiReposCreateRequestOneOf2Visibility? _explicitNullValueVisibility = default!;
         /// <summary>

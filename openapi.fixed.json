@@ -50,6 +50,8 @@
             "name": "repoName",
             "in": "query",
             "schema": {
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
               "type": "string"
             }
           },
@@ -144,6 +146,8 @@
             "name": "repoName",
             "in": "query",
             "schema": {
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
               "type": "string"
             }
           },
@@ -271,6 +275,8 @@
             "name": "repoName",
             "in": "query",
             "schema": {
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
               "type": "string"
             }
           },
@@ -6969,7 +6975,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-28T19:19:20.865Z"
+              "default": "2026-12-29T21:57:31.433Z"
             }
           }
         ],
@@ -7021,7 +7027,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-28T19:19:20.866Z"
+              "default": "2026-12-29T21:57:31.434Z"
             }
           }
         ],
@@ -7073,7 +7079,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-28T19:19:20.866Z"
+              "default": "2026-12-29T21:57:31.434Z"
             }
           },
           {
@@ -7359,7 +7365,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-28T19:19:20.866Z"
+              "default": "2026-12-29T21:57:31.434Z"
             }
           }
         ],
@@ -15993,6 +15999,8 @@
             "name": "repoName",
             "in": "query",
             "schema": {
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
               "type": "string"
             }
           },
@@ -16182,6 +16190,8 @@
             "name": "repoName",
             "in": "query",
             "schema": {
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
               "type": "string"
             }
           },
@@ -32129,6 +32139,8 @@
             ]
           },
           "repoName": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string"
           },
           "repoType": {
@@ -42640,8 +42652,7 @@
         "type": "object",
         "properties": {
           "spaceId": {
-            "minLength": 1,
-            "type": "string"
+            "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf1SpaceId"
           },
           "dockerImage": {
             "type": "string"
@@ -42732,7 +42743,7 @@
         "type": "object",
         "properties": {
           "spaceId": {
-            "type": "string"
+            "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf2SpaceId"
           },
           "dockerImage": {
             "minLength": 1,
@@ -43167,7 +43178,8 @@
             "$ref": "#/components/schemas/SingleModelType"
           },
           "hfModel": {
-            "maxLength": 96,
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string"
           },
           "providerModel": {
@@ -43250,10 +43262,6 @@
           "dockerImage": {
             "type": "string"
           },
-          "spaceId": {
-            "minLength": 1,
-            "type": "string"
-          },
           "environment": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooks200ResponseItemJobOneOf1Environment"
           },
@@ -43293,6 +43301,10 @@
           "labels": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooks200ResponseItemJobOneOf1Labels"
           },
+          "spaceId": {
+            "minLength": 1,
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -43313,9 +43325,6 @@
         "properties": {
           "dockerImage": {
             "minLength": 1,
-            "type": "string"
-          },
-          "spaceId": {
             "type": "string"
           },
           "environment": {
@@ -43357,6 +43366,9 @@
           "labels": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooks200ResponseItemJobOneOf2Labels"
           },
+          "spaceId": {
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -43374,8 +43386,7 @@
         "type": "object",
         "properties": {
           "spaceId": {
-            "minLength": 1,
-            "type": "string"
+            "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf1SpaceId"
           },
           "dockerImage": {
             "type": "string"
@@ -43466,7 +43477,7 @@
         "type": "object",
         "properties": {
           "spaceId": {
-            "type": "string"
+            "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf2SpaceId"
           },
           "dockerImage": {
             "minLength": 1,
@@ -43562,10 +43573,6 @@
           "dockerImage": {
             "type": "string"
           },
-          "spaceId": {
-            "minLength": 1,
-            "type": "string"
-          },
           "environment": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooks200ResponseWebhookJobOneOf1Environment"
           },
@@ -43605,6 +43612,10 @@
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooks200ResponseWebhookJobOneOf1Labels"
           },
+          "spaceId": {
+            "minLength": 1,
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -43625,9 +43636,6 @@
         "properties": {
           "dockerImage": {
             "minLength": 1,
-            "type": "string"
-          },
-          "spaceId": {
             "type": "string"
           },
           "environment": {
@@ -43669,6 +43677,9 @@
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooks200ResponseWebhookJobOneOf2Labels"
           },
+          "spaceId": {
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -43688,10 +43699,6 @@
         "type": "object",
         "properties": {
           "dockerImage": {
-            "type": "string"
-          },
-          "spaceId": {
-            "minLength": 1,
             "type": "string"
           },
           "environment": {
@@ -43733,6 +43740,10 @@
           "labels": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf1Labels"
           },
+          "spaceId": {
+            "minLength": 1,
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -43753,9 +43764,6 @@
         "properties": {
           "dockerImage": {
             "minLength": 1,
-            "type": "string"
-          },
-          "spaceId": {
             "type": "string"
           },
           "environment": {
@@ -43797,6 +43805,9 @@
           "labels": {
             "$ref": "#/components/schemas/GetApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf2Labels"
           },
+          "spaceId": {
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -43814,8 +43825,7 @@
         "type": "object",
         "properties": {
           "spaceId": {
-            "minLength": 1,
-            "type": "string"
+            "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1SpaceId"
           },
           "dockerImage": {
             "type": "string"
@@ -43906,7 +43916,7 @@
         "type": "object",
         "properties": {
           "spaceId": {
-            "type": "string"
+            "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2SpaceId"
           },
           "dockerImage": {
             "minLength": 1,
@@ -44002,10 +44012,6 @@
           "dockerImage": {
             "type": "string"
           },
-          "spaceId": {
-            "minLength": 1,
-            "type": "string"
-          },
           "environment": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf1Environment"
           },
@@ -44045,6 +44051,10 @@
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf1Labels"
           },
+          "spaceId": {
+            "minLength": 1,
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -44065,9 +44075,6 @@
         "properties": {
           "dockerImage": {
             "minLength": 1,
-            "type": "string"
-          },
-          "spaceId": {
             "type": "string"
           },
           "environment": {
@@ -44109,6 +44116,9 @@
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookId200ResponseWebhookJobOneOf2Labels"
           },
+          "spaceId": {
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -44128,10 +44138,6 @@
         "type": "object",
         "properties": {
           "dockerImage": {
-            "type": "string"
-          },
-          "spaceId": {
-            "minLength": 1,
             "type": "string"
           },
           "environment": {
@@ -44173,6 +44179,10 @@
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdByAction200ResponseWebhookJobOneOf1Labels"
           },
+          "spaceId": {
+            "minLength": 1,
+            "type": "string"
+          },
           "secrets": {
             "type": "array",
             "items": {
@@ -44193,9 +44203,6 @@
         "properties": {
           "dockerImage": {
             "minLength": 1,
-            "type": "string"
-          },
-          "spaceId": {
             "type": "string"
           },
           "environment": {
@@ -44236,6 +44243,9 @@
           },
           "labels": {
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdByAction200ResponseWebhookJobOneOf2Labels"
+          },
+          "spaceId": {
+            "type": "string"
           },
           "secrets": {
             "type": "array",
@@ -46041,6 +46051,41 @@
           "type"
         ]
       },
+      "PostApiJobsByNamespaceValueRequestOneOf1SpaceId": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string",
+                "x-client-original-const": "",
+                "x-ms-enum": {
+                  "name": "PostApiJobsByNamespaceValueRequestOneOf1SpaceId",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "",
+                      "name": "EnumValue"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+            "type": "string"
+          }
+        ]
+      },
       "PostApiJobsByNamespaceValueRequestOneOf1VolumesItemType": {
         "enum": [
           "bucket",
@@ -46071,6 +46116,32 @@
             }
           ]
         }
+      },
+      "PostApiJobsByNamespaceValueRequestOneOf2SpaceId": {
+        "anyOf": [
+          {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+            "type": "string"
+          },
+          {
+            "enum": [
+              ""
+            ],
+            "type": "string",
+            "x-client-original-const": "",
+            "x-ms-enum": {
+              "name": "PostApiJobsByNamespaceValueRequestOneOf2SpaceId",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "",
+                  "name": "EnumValue"
+                }
+              ]
+            }
+          }
+        ]
       },
       "PostApiJobsByNamespaceValueRequestOneOf2VolumesItemType": {
         "enum": [
@@ -46111,8 +46182,7 @@
         "type": "object",
         "properties": {
           "spaceId": {
-            "minLength": 1,
-            "type": "string"
+            "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1SpaceId"
           },
           "dockerImage": {
             "type": "string"
@@ -46203,7 +46273,7 @@
         "type": "object",
         "properties": {
           "spaceId": {
-            "type": "string"
+            "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2SpaceId"
           },
           "dockerImage": {
             "minLength": 1,
@@ -46287,6 +46357,41 @@
           }
         }
       },
+      "PostApiSettingsWebhooksRequestJobOneOf1SpaceId": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string",
+                "x-client-original-const": "",
+                "x-ms-enum": {
+                  "name": "PostApiSettingsWebhooksRequestJobOneOf1SpaceId",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "",
+                      "name": "EnumValue"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+            "type": "string"
+          }
+        ]
+      },
       "PostApiSettingsWebhooksRequestJobOneOf1VolumesItemType": {
         "enum": [
           "bucket",
@@ -46317,6 +46422,32 @@
             }
           ]
         }
+      },
+      "PostApiSettingsWebhooksRequestJobOneOf2SpaceId": {
+        "anyOf": [
+          {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+            "type": "string"
+          },
+          {
+            "enum": [
+              ""
+            ],
+            "type": "string",
+            "x-client-original-const": "",
+            "x-ms-enum": {
+              "name": "PostApiSettingsWebhooksRequestJobOneOf2SpaceId",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "",
+                  "name": "EnumValue"
+                }
+              ]
+            }
+          }
+        ]
       },
       "PostApiSettingsWebhooksRequestJobOneOf2VolumesItemType": {
         "enum": [
@@ -46349,6 +46480,41 @@
           ]
         }
       },
+      "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1SpaceId": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string",
+                "x-client-original-const": "",
+                "x-ms-enum": {
+                  "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1SpaceId",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "",
+                      "name": "EnumValue"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+            "type": "string"
+          }
+        ]
+      },
       "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemType": {
         "enum": [
           "bucket",
@@ -46379,6 +46545,32 @@
             }
           ]
         }
+      },
+      "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2SpaceId": {
+        "anyOf": [
+          {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+            "type": "string"
+          },
+          {
+            "enum": [
+              ""
+            ],
+            "type": "string",
+            "x-client-original-const": "",
+            "x-ms-enum": {
+              "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2SpaceId",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "",
+                  "name": "EnumValue"
+                }
+              ]
+            }
+          }
+        ]
       },
       "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItemType": {
         "enum": [
@@ -49552,6 +49744,41 @@
         },
         "additionalProperties": false
       },
+      "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1SpaceId": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+                "type": "string"
+              },
+              {
+                "enum": [
+                  ""
+                ],
+                "type": "string",
+                "x-client-original-const": "",
+                "x-ms-enum": {
+                  "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1SpaceId",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "",
+                      "name": "EnumValue"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+            "type": "string"
+          }
+        ]
+      },
       "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemType": {
         "enum": [
           "bucket",
@@ -49582,6 +49809,32 @@
             }
           ]
         }
+      },
+      "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2SpaceId": {
+        "anyOf": [
+          {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
+            "type": "string"
+          },
+          {
+            "enum": [
+              ""
+            ],
+            "type": "string",
+            "x-client-original-const": "",
+            "x-ms-enum": {
+              "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2SpaceId",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "",
+                  "name": "EnumValue"
+                }
+              ]
+            }
+          }
+        ]
       },
       "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItemType": {
         "enum": [
@@ -55801,7 +56054,8 @@
             "$ref": "#/components/schemas/PostApiModelsByNamespaceValueByRepoLfsFilesDuplicateRequestTargetType"
           },
           "name": {
-            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string"
           }
         }
@@ -55885,7 +56139,8 @@
             "$ref": "#/components/schemas/PostApiKernelsByNamespaceValueByRepoLfsFilesDuplicateRequestTargetType"
           },
           "name": {
-            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string"
           }
         }
@@ -55969,7 +56224,8 @@
             "$ref": "#/components/schemas/PostApiDatasetsByNamespaceValueByRepoLfsFilesDuplicateRequestTargetType"
           },
           "name": {
-            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string"
           }
         }
@@ -56053,7 +56309,8 @@
             "$ref": "#/components/schemas/PostApiSpacesByNamespaceValueByRepoLfsFilesDuplicateRequestTargetType"
           },
           "name": {
-            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string"
           }
         }
@@ -56137,7 +56394,8 @@
             "$ref": "#/components/schemas/PostApiBucketsByNamespaceValueByRepoLfsFilesDuplicateRequestTargetType"
           },
           "name": {
-            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string"
           }
         }
@@ -56706,6 +56964,9 @@
           },
           "author": {
             "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussions200ResponseDiscussionsItemAuthor"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/GetApiByRepoTypeByNamespaceValueByRepoDiscussions200ResponseDiscussionsItemAgent"
           },
           "repo": {
             "$ref": "#/components/schemas/RepoId"
@@ -57558,6 +57819,8 @@
             "$ref": "#/components/schemas/PostApiByRepoTypeByNamespaceValueByRepoDuplicateRequestVolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -57652,6 +57915,8 @@
             "$ref": "#/components/schemas/PutApiSpacesByNamespaceValueByRepoVolumesRequestVolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -64985,6 +65250,8 @@
             "$ref": "#/components/schemas/PostApiReposCreateRequestOneOf4VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -65140,6 +65407,8 @@
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf1VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -65273,6 +65542,8 @@
             "$ref": "#/components/schemas/PostApiJobsByNamespaceValueRequestOneOf2VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -65605,6 +65876,8 @@
             "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf1VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -65738,6 +66011,8 @@
             "$ref": "#/components/schemas/PostApiSettingsWebhooksRequestJobOneOf2VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -65967,6 +66242,8 @@
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -66100,6 +66377,8 @@
             "$ref": "#/components/schemas/PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -69344,11 +69623,15 @@
       },
       "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf1Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -69452,11 +69735,15 @@
       },
       "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf2Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -69564,11 +69851,15 @@
       },
       "GetApiCollectionsByNamespaceValueBySlugId200ResponseItemsItemAnyOf3Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -69833,11 +70124,15 @@
       },
       "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf1Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -69941,11 +70236,15 @@
       },
       "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf2Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -70053,11 +70352,15 @@
       },
       "PatchApiCollectionsByNamespaceValueBySlugId200ResponseDataItemsItemAnyOf3Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -70308,11 +70611,15 @@
       },
       "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf1Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -70416,11 +70723,15 @@
       },
       "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf2Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -70528,11 +70839,15 @@
       },
       "GetApiCollectionsByNamespaceValueBySlug200ResponseItemsItemAnyOf3Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -70797,11 +71112,15 @@
       },
       "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf1Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -70905,11 +71224,15 @@
       },
       "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf2Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -71017,11 +71340,15 @@
       },
       "PatchApiCollectionsByNamespaceValueBySlug200ResponseDataItemsItemAnyOf3Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -71272,11 +71599,15 @@
       },
       "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf1Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -71380,11 +71711,15 @@
       },
       "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf2Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -71492,11 +71827,15 @@
       },
       "PostApiCollectionsByNamespaceValueBySlugIdItems200ResponseItemsItemAnyOf3Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -71747,11 +72086,15 @@
       },
       "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf1Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -71855,11 +72198,15 @@
       },
       "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf2Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -71967,11 +72314,15 @@
       },
       "PostApiCollectionsByNamespaceValueBySlugItems200ResponseItemsItemAnyOf3Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -72222,11 +72573,15 @@
       },
       "PostApiCollections200ResponseItemsItemAnyOf1Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -72330,11 +72685,15 @@
       },
       "PostApiCollections200ResponseItemsItemAnyOf2Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -72442,11 +72801,15 @@
       },
       "PostApiCollections200ResponseItemsItemAnyOf3Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -72601,6 +72964,8 @@
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -72734,6 +73099,8 @@
             "$ref": "#/components/schemas/PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2VolumesItemType"
           },
           "source": {
+            "maxLength": 200,
+            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
             "type": "string",
             "description": "Source identifier, e.g. \u0027username/my-bucket\u0027 or \u0027username/my-model\u0027"
           },
@@ -73387,11 +73754,15 @@
       },
       "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf1Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -73495,11 +73866,15 @@
       },
       "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf2Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -73607,11 +73982,15 @@
       },
       "GetApiCollections200ResponseAnyOf1ItemItemsItemAnyOf3Agent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -78947,6 +79326,27 @@
         },
         "additionalProperties": false
       },
+      "GetApiByRepoTypeByNamespaceValueByRepoDiscussions200ResponseDiscussionsItemAgent": {
+        "required": [
+          "name",
+          "fullname",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The agent of the author that opened the discussion"
+      },
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussions200ResponseDiscussionsItemTopReactionsItem": {
         "required": [
           "reaction",
@@ -79270,11 +79670,15 @@
       },
       "GetApiPapersByPaperId200ResponseLinkedModelsItemAgent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -79346,11 +79750,15 @@
       },
       "GetApiPapersByPaperId200ResponseLinkedDatasetsItemAgent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -84058,11 +84466,15 @@
       },
       "GetApiTrending200ResponseRecentlyTrendingItemOneOf1RepoDataAgent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -84150,11 +84562,15 @@
       },
       "GetApiTrending200ResponseRecentlyTrendingItemOneOf2RepoDataAgent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -84246,11 +84662,15 @@
       },
       "GetApiTrending200ResponseRecentlyTrendingItemOneOf3RepoDataAgent": {
         "required": [
-          "name"
+          "name",
+          "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         },
@@ -91647,27 +92067,32 @@
       },
       "PutApiModelsByNamespaceValueByRepoSettingsRequestVisibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces.",
         "x-ms-enum": {
           "name": "PutApiModelsByNamespaceValueByRepoSettingsRequestVisibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -91721,27 +92146,32 @@
       },
       "PutApiModelsByNamespaceValueByRepoSettings200ResponseVisibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces.",
         "x-ms-enum": {
           "name": "PutApiModelsByNamespaceValueByRepoSettings200ResponseVisibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -91795,27 +92225,32 @@
       },
       "PutApiSpacesByNamespaceValueByRepoSettingsRequestVisibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces.",
         "x-ms-enum": {
           "name": "PutApiSpacesByNamespaceValueByRepoSettingsRequestVisibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -91869,27 +92304,32 @@
       },
       "PutApiSpacesByNamespaceValueByRepoSettings200ResponseVisibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces.",
         "x-ms-enum": {
           "name": "PutApiSpacesByNamespaceValueByRepoSettings200ResponseVisibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -91943,27 +92383,32 @@
       },
       "PutApiDatasetsByNamespaceValueByRepoSettingsRequestVisibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces.",
         "x-ms-enum": {
           "name": "PutApiDatasetsByNamespaceValueByRepoSettingsRequestVisibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -92017,27 +92462,32 @@
       },
       "PutApiDatasetsByNamespaceValueByRepoSettings200ResponseVisibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces.",
         "x-ms-enum": {
           "name": "PutApiDatasetsByNamespaceValueByRepoSettings200ResponseVisibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -92637,9 +93087,10 @@
       },
       "PostApiByRepoTypeByNamespaceValueByRepoDuplicateRequestVisibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -92647,16 +93098,20 @@
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -96153,27 +96608,32 @@
       },
       "PostApiReposCreateRequestOneOf1Visibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces. Cannot be specified along with private.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces. Cannot be specified along with private.",
         "x-ms-enum": {
           "name": "PostApiReposCreateRequestOneOf1Visibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -96646,27 +97106,32 @@
       },
       "PostApiReposCreateRequestOneOf2Visibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces. Cannot be specified along with private.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces. Cannot be specified along with private.",
         "x-ms-enum": {
           "name": "PostApiReposCreateRequestOneOf2Visibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -97139,27 +97604,32 @@
       },
       "PostApiReposCreateRequestOneOf3Visibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces. Cannot be specified along with private.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces. Cannot be specified along with private.",
         "x-ms-enum": {
           "name": "PostApiReposCreateRequestOneOf3Visibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -97632,27 +98102,32 @@
       },
       "PostApiReposCreateRequestOneOf4Visibility": {
         "enum": [
-          "private",
           "public",
-          "protected"
+          "private",
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
-        "description": "Repository visibility. \u0060protected\u0060 is only supported for Spaces. Cannot be specified along with private.",
+        "description": "Repository visibility. \u0060protected\u0060 (unlisted) and \u0060protected-listed\u0060 (listed like public) are only supported for Spaces. Cannot be specified along with private.",
         "x-ms-enum": {
           "name": "PostApiReposCreateRequestOneOf4Visibility",
           "modelAsString": false,
           "values": [
             {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
               "value": "public",
               "name": "PublicValue"
             },
             {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -105791,7 +106266,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -105809,6 +106285,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -106196,7 +106676,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -106214,6 +106695,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -106567,7 +107052,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -106585,6 +107071,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -106972,7 +107462,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -106990,6 +107481,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -107343,7 +107838,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -107361,6 +107857,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -107714,7 +108214,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -107732,6 +108233,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -108085,7 +108590,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -108103,6 +108609,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -110328,7 +110838,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -110346,6 +110857,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -114418,7 +114933,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -114436,6 +114952,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -114538,7 +115058,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -114556,6 +115077,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -123782,7 +124307,8 @@
         "enum": [
           "public",
           "private",
-          "protected"
+          "protected",
+          "protected-listed"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -123800,6 +124326,10 @@
             {
               "value": "protected",
               "name": "ProtectedValue"
+            },
+            {
+              "value": "protected-listed",
+              "name": "ProtectedListed"
             }
           ]
         }
@@ -199517,6 +200047,7 @@
         "akeratos",
         "alkove",
         "allennlp",
+        "alphanovo",
         "amafloat",
         "aneforge",
         "anemoi",
@@ -199533,7 +200064,9 @@
         "bboxmaskpose",
         "ben2",
         "bertopic",
+        "bi-jros",
         "big_vision",
+        "bihaba-serve",
         "bionemo",
         "birder",
         "birefnet",
@@ -199583,6 +200116,7 @@
         "drinkme",
         "dudz-kestrel",
         "duo-world-model",
+        "duolm",
         "easydetect",
         "edsnlp",
         "egohand",
@@ -199593,6 +200127,7 @@
         "erallm",
         "espnet",
         "eupe",
+        "euphon-vad-r",
         "f2edit",
         "fahr-face",
         "fairseq",
@@ -199617,9 +200152,11 @@
         "glyd",
         "glyph-byt5",
         "granite-library",
+        "greek-ocr-toolkit",
         "grok",
         "habibi-tts",
         "hallo",
+        "hatchfinder",
         "minimax-h3",
         "mect",
         "hermes",
@@ -199721,6 +200258,7 @@
         "opencomplex2",
         "opendde",
         "opendecision",
+        "openocrv2",
         "openpeerllm",
         "open-sora",
         "outetts",
@@ -199733,6 +200271,7 @@
         "piper",
         "pixeldense",
         "pocket-tts",
+        "pokka",
         "pqgan",
         "protomotions",
         "pruna-ai",
@@ -199745,6 +200284,7 @@
         "quantumpeer",
         "qwen3_tts",
         "radiance",
+        "recoverjev",
         "recurrentgemma",
         "redefiner",
         "relik",
@@ -199883,6 +200423,10 @@
             "name": "Allennlp"
           },
           {
+            "value": "alphanovo",
+            "name": "Alphanovo"
+          },
+          {
             "value": "amafloat",
             "name": "Amafloat"
           },
@@ -199947,8 +200491,16 @@
             "name": "Bertopic"
           },
           {
+            "value": "bi-jros",
+            "name": "BiJros"
+          },
+          {
             "value": "big_vision",
             "name": "BigVision"
+          },
+          {
+            "value": "bihaba-serve",
+            "name": "BihabaServe"
           },
           {
             "value": "bionemo",
@@ -200147,6 +200699,10 @@
             "name": "DuoWorldModel"
           },
           {
+            "value": "duolm",
+            "name": "Duolm"
+          },
+          {
             "value": "easydetect",
             "name": "Easydetect"
           },
@@ -200185,6 +200741,10 @@
           {
             "value": "eupe",
             "name": "Eupe"
+          },
+          {
+            "value": "euphon-vad-r",
+            "name": "EuphonVadR"
           },
           {
             "value": "f2edit",
@@ -200283,6 +200843,10 @@
             "name": "GraniteLibrary"
           },
           {
+            "value": "greek-ocr-toolkit",
+            "name": "GreekOcrToolkit"
+          },
+          {
             "value": "grok",
             "name": "Grok"
           },
@@ -200293,6 +200857,10 @@
           {
             "value": "hallo",
             "name": "Hallo"
+          },
+          {
+            "value": "hatchfinder",
+            "name": "Hatchfinder"
           },
           {
             "value": "minimax-h3",
@@ -200699,6 +201267,10 @@
             "name": "Opendecision"
           },
           {
+            "value": "openocrv2",
+            "name": "Openocrv2"
+          },
+          {
             "value": "openpeerllm",
             "name": "Openpeerllm"
           },
@@ -200747,6 +201319,10 @@
             "name": "PocketTts"
           },
           {
+            "value": "pokka",
+            "name": "Pokka"
+          },
+          {
             "value": "pqgan",
             "name": "Pqgan"
           },
@@ -200793,6 +201369,10 @@
           {
             "value": "radiance",
             "name": "Radiance"
+          },
+          {
+            "value": "recoverjev",
+            "name": "Recoverjev"
           },
           {
             "value": "recurrentgemma",
@@ -202165,6 +202745,23 @@
         ]
       }
     },
+    "PostApiJobsByNamespaceValueRequestOneOf1SpaceIdAllOf1AnyOf2": {
+      "enum": [
+        ""
+      ],
+      "type": "string",
+      "x-client-original-const": "",
+      "x-ms-enum": {
+        "name": "PostApiJobsByNamespaceValueRequestOneOf1SpaceIdAllOf1AnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "",
+            "name": "EnumValue"
+          }
+        ]
+      }
+    },
     "PostApiJobsByNamespaceValueRequestOneOf1VolumesItemTypeAnyOf1": {
       "enum": [
         "bucket",
@@ -202192,6 +202789,23 @@
           {
             "value": "space",
             "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiJobsByNamespaceValueRequestOneOf2SpaceIdAnyOf2": {
+      "enum": [
+        ""
+      ],
+      "type": "string",
+      "x-client-original-const": "",
+      "x-ms-enum": {
+        "name": "PostApiJobsByNamespaceValueRequestOneOf2SpaceIdAnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "",
+            "name": "EnumValue"
           }
         ]
       }
@@ -202227,6 +202841,23 @@
         ]
       }
     },
+    "PostApiSettingsWebhooksRequestJobOneOf1SpaceIdAllOf1AnyOf2": {
+      "enum": [
+        ""
+      ],
+      "type": "string",
+      "x-client-original-const": "",
+      "x-ms-enum": {
+        "name": "PostApiSettingsWebhooksRequestJobOneOf1SpaceIdAllOf1AnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "",
+            "name": "EnumValue"
+          }
+        ]
+      }
+    },
     "PostApiSettingsWebhooksRequestJobOneOf1VolumesItemTypeAnyOf1": {
       "enum": [
         "bucket",
@@ -202254,6 +202885,23 @@
           {
             "value": "space",
             "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiSettingsWebhooksRequestJobOneOf2SpaceIdAnyOf2": {
+      "enum": [
+        ""
+      ],
+      "type": "string",
+      "x-client-original-const": "",
+      "x-ms-enum": {
+        "name": "PostApiSettingsWebhooksRequestJobOneOf2SpaceIdAnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "",
+            "name": "EnumValue"
           }
         ]
       }
@@ -202289,6 +202937,23 @@
         ]
       }
     },
+    "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1SpaceIdAllOf1AnyOf2": {
+      "enum": [
+        ""
+      ],
+      "type": "string",
+      "x-client-original-const": "",
+      "x-ms-enum": {
+        "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1SpaceIdAllOf1AnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "",
+            "name": "EnumValue"
+          }
+        ]
+      }
+    },
     "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf1VolumesItemTypeAnyOf1": {
       "enum": [
         "bucket",
@@ -202316,6 +202981,23 @@
           {
             "value": "space",
             "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2SpaceIdAnyOf2": {
+      "enum": [
+        ""
+      ],
+      "type": "string",
+      "x-client-original-const": "",
+      "x-ms-enum": {
+        "name": "PostApiSettingsWebhooksByWebhookIdRequestJobOneOf2SpaceIdAnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "",
+            "name": "EnumValue"
           }
         ]
       }
@@ -204207,6 +204889,23 @@
         ]
       }
     },
+    "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1SpaceIdAllOf1AnyOf2": {
+      "enum": [
+        ""
+      ],
+      "type": "string",
+      "x-client-original-const": "",
+      "x-ms-enum": {
+        "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1SpaceIdAllOf1AnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "",
+            "name": "EnumValue"
+          }
+        ]
+      }
+    },
     "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf1VolumesItemTypeAnyOf1": {
       "enum": [
         "bucket",
@@ -204234,6 +204933,23 @@
           {
             "value": "space",
             "name": "Space"
+          }
+        ]
+      }
+    },
+    "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2SpaceIdAnyOf2": {
+      "enum": [
+        ""
+      ],
+      "type": "string",
+      "x-client-original-const": "",
+      "x-ms-enum": {
+        "name": "PostApiScheduledJobsByNamespaceValueRequestJobSpecOneOf2SpaceIdAnyOf2",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "",
+            "name": "EnumValue"
           }
         ]
       }
@@ -205541,6 +206257,7 @@
         "akeratos",
         "alkove",
         "allennlp",
+        "alphanovo",
         "amafloat",
         "aneforge",
         "anemoi",
@@ -205557,7 +206274,9 @@
         "bboxmaskpose",
         "ben2",
         "bertopic",
+        "bi-jros",
         "big_vision",
+        "bihaba-serve",
         "bionemo",
         "birder",
         "birefnet",
@@ -205607,6 +206326,7 @@
         "drinkme",
         "dudz-kestrel",
         "duo-world-model",
+        "duolm",
         "easydetect",
         "edsnlp",
         "egohand",
@@ -205617,6 +206337,7 @@
         "erallm",
         "espnet",
         "eupe",
+        "euphon-vad-r",
         "f2edit",
         "fahr-face",
         "fairseq",
@@ -205641,9 +206362,11 @@
         "glyd",
         "glyph-byt5",
         "granite-library",
+        "greek-ocr-toolkit",
         "grok",
         "habibi-tts",
         "hallo",
+        "hatchfinder",
         "minimax-h3",
         "mect",
         "hermes",
@@ -205745,6 +206468,7 @@
         "opencomplex2",
         "opendde",
         "opendecision",
+        "openocrv2",
         "openpeerllm",
         "open-sora",
         "outetts",
@@ -205757,6 +206481,7 @@
         "piper",
         "pixeldense",
         "pocket-tts",
+        "pokka",
         "pqgan",
         "protomotions",
         "pruna-ai",
@@ -205769,6 +206494,7 @@
         "quantumpeer",
         "qwen3_tts",
         "radiance",
+        "recoverjev",
         "recurrentgemma",
         "redefiner",
         "relik",
@@ -205907,6 +206633,10 @@
             "name": "Allennlp"
           },
           {
+            "value": "alphanovo",
+            "name": "Alphanovo"
+          },
+          {
             "value": "amafloat",
             "name": "Amafloat"
           },
@@ -205971,8 +206701,16 @@
             "name": "Bertopic"
           },
           {
+            "value": "bi-jros",
+            "name": "BiJros"
+          },
+          {
             "value": "big_vision",
             "name": "BigVision"
+          },
+          {
+            "value": "bihaba-serve",
+            "name": "BihabaServe"
           },
           {
             "value": "bionemo",
@@ -206171,6 +206909,10 @@
             "name": "DuoWorldModel"
           },
           {
+            "value": "duolm",
+            "name": "Duolm"
+          },
+          {
             "value": "easydetect",
             "name": "Easydetect"
           },
@@ -206209,6 +206951,10 @@
           {
             "value": "eupe",
             "name": "Eupe"
+          },
+          {
+            "value": "euphon-vad-r",
+            "name": "EuphonVadR"
           },
           {
             "value": "f2edit",
@@ -206307,6 +207053,10 @@
             "name": "GraniteLibrary"
           },
           {
+            "value": "greek-ocr-toolkit",
+            "name": "GreekOcrToolkit"
+          },
+          {
             "value": "grok",
             "name": "Grok"
           },
@@ -206317,6 +207067,10 @@
           {
             "value": "hallo",
             "name": "Hallo"
+          },
+          {
+            "value": "hatchfinder",
+            "name": "Hatchfinder"
           },
           {
             "value": "minimax-h3",
@@ -206723,6 +207477,10 @@
             "name": "Opendecision"
           },
           {
+            "value": "openocrv2",
+            "name": "Openocrv2"
+          },
+          {
             "value": "openpeerllm",
             "name": "Openpeerllm"
           },
@@ -206771,6 +207529,10 @@
             "name": "PocketTts"
           },
           {
+            "value": "pokka",
+            "name": "Pokka"
+          },
+          {
             "value": "pqgan",
             "name": "Pqgan"
           },
@@ -206817,6 +207579,10 @@
           {
             "value": "radiance",
             "name": "Radiance"
+          },
+          {
+            "value": "recoverjev",
+            "name": "Recoverjev"
           },
           {
             "value": "recurrentgemma",
@@ -208648,6 +209414,7 @@
         "akeratos",
         "alkove",
         "allennlp",
+        "alphanovo",
         "amafloat",
         "aneforge",
         "anemoi",
@@ -208664,7 +209431,9 @@
         "bboxmaskpose",
         "ben2",
         "bertopic",
+        "bi-jros",
         "big_vision",
+        "bihaba-serve",
         "bionemo",
         "birder",
         "birefnet",
@@ -208714,6 +209483,7 @@
         "drinkme",
         "dudz-kestrel",
         "duo-world-model",
+        "duolm",
         "easydetect",
         "edsnlp",
         "egohand",
@@ -208724,6 +209494,7 @@
         "erallm",
         "espnet",
         "eupe",
+        "euphon-vad-r",
         "f2edit",
         "fahr-face",
         "fairseq",
@@ -208748,9 +209519,11 @@
         "glyd",
         "glyph-byt5",
         "granite-library",
+        "greek-ocr-toolkit",
         "grok",
         "habibi-tts",
         "hallo",
+        "hatchfinder",
         "minimax-h3",
         "mect",
         "hermes",
@@ -208852,6 +209625,7 @@
         "opencomplex2",
         "opendde",
         "opendecision",
+        "openocrv2",
         "openpeerllm",
         "open-sora",
         "outetts",
@@ -208864,6 +209638,7 @@
         "piper",
         "pixeldense",
         "pocket-tts",
+        "pokka",
         "pqgan",
         "protomotions",
         "pruna-ai",
@@ -208876,6 +209651,7 @@
         "quantumpeer",
         "qwen3_tts",
         "radiance",
+        "recoverjev",
         "recurrentgemma",
         "redefiner",
         "relik",
@@ -209014,6 +209790,10 @@
             "name": "Allennlp"
           },
           {
+            "value": "alphanovo",
+            "name": "Alphanovo"
+          },
+          {
             "value": "amafloat",
             "name": "Amafloat"
           },
@@ -209078,8 +209858,16 @@
             "name": "Bertopic"
           },
           {
+            "value": "bi-jros",
+            "name": "BiJros"
+          },
+          {
             "value": "big_vision",
             "name": "BigVision"
+          },
+          {
+            "value": "bihaba-serve",
+            "name": "BihabaServe"
           },
           {
             "value": "bionemo",
@@ -209278,6 +210066,10 @@
             "name": "DuoWorldModel"
           },
           {
+            "value": "duolm",
+            "name": "Duolm"
+          },
+          {
             "value": "easydetect",
             "name": "Easydetect"
           },
@@ -209316,6 +210108,10 @@
           {
             "value": "eupe",
             "name": "Eupe"
+          },
+          {
+            "value": "euphon-vad-r",
+            "name": "EuphonVadR"
           },
           {
             "value": "f2edit",
@@ -209414,6 +210210,10 @@
             "name": "GraniteLibrary"
           },
           {
+            "value": "greek-ocr-toolkit",
+            "name": "GreekOcrToolkit"
+          },
+          {
             "value": "grok",
             "name": "Grok"
           },
@@ -209424,6 +210224,10 @@
           {
             "value": "hallo",
             "name": "Hallo"
+          },
+          {
+            "value": "hatchfinder",
+            "name": "Hatchfinder"
           },
           {
             "value": "minimax-h3",
@@ -209830,6 +210634,10 @@
             "name": "Opendecision"
           },
           {
+            "value": "openocrv2",
+            "name": "Openocrv2"
+          },
+          {
             "value": "openpeerllm",
             "name": "Openpeerllm"
           },
@@ -209878,6 +210686,10 @@
             "name": "PocketTts"
           },
           {
+            "value": "pokka",
+            "name": "Pokka"
+          },
+          {
             "value": "pqgan",
             "name": "Pqgan"
           },
@@ -209924,6 +210736,10 @@
           {
             "value": "radiance",
             "name": "Radiance"
+          },
+          {
+            "value": "recoverjev",
+            "name": "Recoverjev"
           },
           {
             "value": "recurrentgemma",

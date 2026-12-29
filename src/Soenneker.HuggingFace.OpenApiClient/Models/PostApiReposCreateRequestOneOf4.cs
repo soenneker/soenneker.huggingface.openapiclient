@@ -199,7 +199,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public List<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiReposCreateRequestOneOf4VariablesItem> Variables { get => _explicitNullValueVariables; set { _explicitNullValueVariables = value; AdditionalData?.Remove("variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variables"); else _explicitNullProperties?.Remove("variables"); } }
         private List<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiReposCreateRequestOneOf4VariablesItem> _explicitNullValueVariables = default!;
 #endif
-        /// <summary>Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private.</summary>
+        /// <summary>Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private.</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiReposCreateRequestOneOf4Visibility? Visibility { get => _explicitNullValueVisibility; set { _explicitNullValueVisibility = value; AdditionalData?.Remove("visibility"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visibility"); else _explicitNullProperties?.Remove("visibility"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiReposCreateRequestOneOf4Visibility? _explicitNullValueVisibility = default!;
         /// <summary>HuggingFace Buckets or Repos to mount as volumes in the Space container.</summary>
