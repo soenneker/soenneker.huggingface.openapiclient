@@ -89,7 +89,7 @@ namespace Soenneker.HuggingFace.OpenApiClient.Models
         public List<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiByRepoTypeByNamespaceValueByRepoDuplicateRequestVariablesItem> Variables { get => _explicitNullValueVariables; set { _explicitNullValueVariables = value; AdditionalData?.Remove("variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variables"); else _explicitNullProperties?.Remove("variables"); } }
         private List<global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiByRepoTypeByNamespaceValueByRepoDuplicateRequestVariablesItem> _explicitNullValueVariables = default!;
 #endif
-        /// <summary>The visibility property</summary>
+        /// <summary>Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.</summary>
         public global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiByRepoTypeByNamespaceValueByRepoDuplicateRequestVisibility? Visibility { get => _explicitNullValueVisibility; set { _explicitNullValueVisibility = value; AdditionalData?.Remove("visibility"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visibility"); else _explicitNullProperties?.Remove("visibility"); } }
         private global::Soenneker.HuggingFace.OpenApiClient.Models.PostApiByRepoTypeByNamespaceValueByRepoDuplicateRequestVisibility? _explicitNullValueVisibility = default!;
         /// <summary>HuggingFace Buckets or Repos to mount as volumes in the duplicated Space.</summary>

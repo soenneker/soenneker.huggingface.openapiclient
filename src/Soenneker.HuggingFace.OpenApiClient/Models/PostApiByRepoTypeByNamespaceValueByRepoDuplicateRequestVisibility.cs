@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.HuggingFace.OpenApiClient.Models
 {
+    /// <summary>Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum PostApiByRepoTypeByNamespaceValueByRepoDuplicateRequestVisibility
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "public")]
         #pragma warning disable CS1591
