@@ -6975,7 +6975,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-30T16:46:59.126Z"
+              "default": "2026-12-31T21:33:27.443Z"
             }
           }
         ],
@@ -7027,7 +7027,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-30T16:46:59.126Z"
+              "default": "2026-12-31T21:33:27.443Z"
             }
           }
         ],
@@ -7079,7 +7079,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-30T16:46:59.127Z"
+              "default": "2026-12-31T21:33:27.445Z"
             }
           },
           {
@@ -7365,7 +7365,7 @@
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d\u002B)?(?:Z))$",
               "type": "string",
               "format": "date-time",
-              "default": "2026-12-30T16:46:59.126Z"
+              "default": "2026-12-31T21:33:27.444Z"
             }
           }
         ],
@@ -55133,7 +55133,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Full name of the agent"
+            "description": "Username of the agent"
           },
           "preferred_username": {
             "type": "string",
@@ -55255,7 +55255,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Full name of the agent"
+            "description": "Username of the agent"
           },
           "preferred_username": {
             "type": "string",
@@ -64980,15 +64980,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -65044,15 +65040,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -66700,15 +66692,11 @@
       "PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -66742,15 +66730,11 @@
       "PostApiBlogBySlugComment201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -66876,15 +66860,11 @@
       "PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -66918,15 +66898,11 @@
       "PostApiBlogBySlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67052,15 +67028,11 @@
       "PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67094,15 +67066,11 @@
       "PostApiBlogBySlugBySlug2Comment201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67228,15 +67196,11 @@
       "PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67270,15 +67234,11 @@
       "PostApiBlogBySlugBySlug2CommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67594,15 +67554,11 @@
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67636,15 +67592,11 @@
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumComment201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67770,15 +67722,11 @@
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67812,15 +67760,11 @@
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumStatus200ResponseNewStatusAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67900,15 +67844,11 @@
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -67942,15 +67882,11 @@
       "PostApiByRepoTypeByNamespaceValueByRepoDiscussionsByNumTitle200ResponseNewTitleAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -68625,15 +68561,11 @@
       "GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -68667,15 +68599,11 @@
       "GetApiPapersByPaperId200ResponseCommentsItemAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -68801,15 +68729,11 @@
       "PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -68843,15 +68767,11 @@
       "PostApiPapersByPaperIdComment201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -68977,15 +68897,11 @@
       "PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -69019,15 +68935,11 @@
       "PostApiPapersByPaperIdCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -69153,15 +69065,11 @@
       "PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -69195,15 +69103,11 @@
       "PostApiPostsByUsernameByPostSlugComment201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -69329,15 +69233,11 @@
       "PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -69371,15 +69271,11 @@
       "PostApiPostsByUsernameByPostSlugCommentByCommentIdReply201ResponseNewMessageAuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -75549,15 +75445,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -75591,15 +75483,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf1AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -75725,15 +75613,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -75767,15 +75651,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf2AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -75855,15 +75735,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -75897,15 +75773,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf3AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -75985,15 +75857,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76027,15 +75895,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf4AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76115,15 +75979,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76157,15 +76017,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf5AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76245,15 +76101,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76287,15 +76139,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf6AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76375,15 +76223,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76417,15 +76261,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf7AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76505,15 +76345,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76547,15 +76383,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf8AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76635,15 +76467,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76677,15 +76505,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf1EventsItemOneOf9AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76765,15 +76589,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76807,15 +76627,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf1AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76941,15 +76757,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -76983,15 +76795,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf2AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77071,15 +76879,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77113,15 +76917,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf3AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77201,15 +77001,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77243,15 +77039,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf4AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77331,15 +77123,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77373,15 +77161,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf5AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77461,15 +77245,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77503,15 +77283,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf6AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77591,15 +77367,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77633,15 +77405,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf7AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77721,15 +77489,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77763,15 +77527,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf8AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77851,15 +77611,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf1Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -77893,15 +77649,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussionsByNum200ResponseOneOf2EventsItemOneOf9AuthorOneOf2Agent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -79329,15 +79081,11 @@
       "GetApiByRepoTypeByNamespaceValueByRepoDiscussions200ResponseDiscussionsItemAgent": {
         "required": [
           "name",
-          "fullname",
           "avatarUrl"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           },
           "avatarUrl": {
@@ -83940,15 +83688,11 @@
       },
       "GetApiWhoamiV2200ResponseAnyOf1AuthAgent": {
         "required": [
-          "name",
-          "fullname"
+          "name"
         ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
-          },
-          "fullname": {
             "type": "string"
           }
         },
@@ -200044,7 +199788,9 @@
       "enum": [
         "aadya-neural",
         "acestep",
+        "ada-speech",
         "adapter-transformers",
+        "aether-lib",
         "akeratos",
         "alkove",
         "allennlp",
@@ -200091,6 +199837,7 @@
         "cloud-agents",
         "collectorvision",
         "colipri",
+        "continuonet",
         "cooperscene",
         "cosyvoice",
         "cotracker",
@@ -200119,6 +199866,7 @@
         "duo-world-model",
         "duolm",
         "easydetect",
+        "eddy3d",
         "edsnlp",
         "egohand",
         "elm",
@@ -200141,7 +199889,9 @@
         "flextab",
         "flide",
         "fme",
+        "foundationflow",
         "fse",
+        "funasr",
         "gapiring",
         "gaussianformer",
         "gemma.cpp",
@@ -200158,6 +199908,7 @@
         "habibi-tts",
         "hallo",
         "hatchfinder",
+        "hdlab-lightning",
         "minimax-h3",
         "mect",
         "hermes",
@@ -200171,6 +199922,7 @@
         "hunyuanworld-voyager",
         "hy-worldplay",
         "hy-world-2",
+        "hyperflare",
         "image-matching-models",
         "imrnns",
         "imstoucan",
@@ -200195,6 +199947,7 @@
         "lyra-2.0",
         "lagernvs",
         "laya",
+        "lemon-pi",
         "ltx",
         "lightning-ir",
         "liteparse",
@@ -200212,6 +199965,7 @@
         "mini-omni2",
         "mindspore",
         "magi-1",
+        "magi-2",
         "magenta-realtime",
         "magenta-realtime-2",
         "magenta-realtime-3",
@@ -200262,7 +200016,9 @@
         "openocrv2",
         "openpeerllm",
         "open-sora",
+        "openwakeword",
         "outetts",
+        "p-run",
         "paddlenlp",
         "PaddleOCR",
         "peft",
@@ -200283,6 +200039,7 @@
         "pythae",
         "quantum-morph-laboratory",
         "quantumpeer",
+        "quench",
         "qwen3_tts",
         "radiance",
         "recoverjev",
@@ -200336,9 +200093,11 @@
         "songbloom",
         "stable-baselines3",
         "stanza",
+        "stem-fission",
         "strands-decider",
         "subcut",
         "supertonic",
+        "surghorizon",
         "svdtrunc",
         "swarmformer",
         "synthefy-migas",
@@ -200353,10 +200112,13 @@
         "timesfm",
         "timee-ts",
         "timm",
+        "tinyaccent",
+        "tinyasr",
         "tirex",
         "tirex-2",
         "torchgeo",
         "torch-pointcloud",
+        "tqllm",
         "transformers",
         "transformers.js",
         "trellis",
@@ -200408,8 +200170,16 @@
             "name": "Acestep"
           },
           {
+            "value": "ada-speech",
+            "name": "AdaSpeech"
+          },
+          {
             "value": "adapter-transformers",
             "name": "AdapterTransformers"
+          },
+          {
+            "value": "aether-lib",
+            "name": "AetherLib"
           },
           {
             "value": "akeratos",
@@ -200596,6 +200366,10 @@
             "name": "Colipri"
           },
           {
+            "value": "continuonet",
+            "name": "Continuonet"
+          },
+          {
             "value": "cooperscene",
             "name": "Cooperscene"
           },
@@ -200708,6 +200482,10 @@
             "name": "Easydetect"
           },
           {
+            "value": "eddy3d",
+            "name": "Eddy3D"
+          },
+          {
             "value": "edsnlp",
             "name": "Edsnlp"
           },
@@ -200796,8 +200574,16 @@
             "name": "Fme"
           },
           {
+            "value": "foundationflow",
+            "name": "Foundationflow"
+          },
+          {
             "value": "fse",
             "name": "Fse"
+          },
+          {
+            "value": "funasr",
+            "name": "Funasr"
           },
           {
             "value": "gapiring",
@@ -200864,6 +200650,10 @@
             "name": "Hatchfinder"
           },
           {
+            "value": "hdlab-lightning",
+            "name": "HdlabLightning"
+          },
+          {
             "value": "minimax-h3",
             "name": "MinimaxH3"
           },
@@ -200914,6 +200704,10 @@
           {
             "value": "hy-world-2",
             "name": "HyWorld2"
+          },
+          {
+            "value": "hyperflare",
+            "name": "Hyperflare"
           },
           {
             "value": "image-matching-models",
@@ -201012,6 +200806,10 @@
             "name": "Laya"
           },
           {
+            "value": "lemon-pi",
+            "name": "LemonPi"
+          },
+          {
             "value": "ltx",
             "name": "Ltx"
           },
@@ -201078,6 +200876,10 @@
           {
             "value": "magi-1",
             "name": "Magi1"
+          },
+          {
+            "value": "magi-2",
+            "name": "Magi2"
           },
           {
             "value": "magenta-realtime",
@@ -201280,8 +201082,16 @@
             "name": "OpenSora"
           },
           {
+            "value": "openwakeword",
+            "name": "Openwakeword"
+          },
+          {
             "value": "outetts",
             "name": "Outetts"
+          },
+          {
+            "value": "p-run",
+            "name": "PRun"
           },
           {
             "value": "paddlenlp",
@@ -201362,6 +201172,10 @@
           {
             "value": "quantumpeer",
             "name": "Quantumpeer"
+          },
+          {
+            "value": "quench",
+            "name": "Quench"
           },
           {
             "value": "qwen3_tts",
@@ -201576,6 +201390,10 @@
             "name": "Stanza"
           },
           {
+            "value": "stem-fission",
+            "name": "StemFission"
+          },
+          {
             "value": "strands-decider",
             "name": "StrandsDecider"
           },
@@ -201586,6 +201404,10 @@
           {
             "value": "supertonic",
             "name": "Supertonic"
+          },
+          {
+            "value": "surghorizon",
+            "name": "Surghorizon"
           },
           {
             "value": "svdtrunc",
@@ -201644,6 +201466,14 @@
             "name": "Timm"
           },
           {
+            "value": "tinyaccent",
+            "name": "Tinyaccent"
+          },
+          {
+            "value": "tinyasr",
+            "name": "Tinyasr"
+          },
+          {
             "value": "tirex",
             "name": "Tirex"
           },
@@ -201658,6 +201488,10 @@
           {
             "value": "torch-pointcloud",
             "name": "TorchPointcloud"
+          },
+          {
+            "value": "tqllm",
+            "name": "Tqllm"
           },
           {
             "value": "transformers",
@@ -206254,7 +206088,9 @@
       "enum": [
         "aadya-neural",
         "acestep",
+        "ada-speech",
         "adapter-transformers",
+        "aether-lib",
         "akeratos",
         "alkove",
         "allennlp",
@@ -206301,6 +206137,7 @@
         "cloud-agents",
         "collectorvision",
         "colipri",
+        "continuonet",
         "cooperscene",
         "cosyvoice",
         "cotracker",
@@ -206329,6 +206166,7 @@
         "duo-world-model",
         "duolm",
         "easydetect",
+        "eddy3d",
         "edsnlp",
         "egohand",
         "elm",
@@ -206351,7 +206189,9 @@
         "flextab",
         "flide",
         "fme",
+        "foundationflow",
         "fse",
+        "funasr",
         "gapiring",
         "gaussianformer",
         "gemma.cpp",
@@ -206368,6 +206208,7 @@
         "habibi-tts",
         "hallo",
         "hatchfinder",
+        "hdlab-lightning",
         "minimax-h3",
         "mect",
         "hermes",
@@ -206381,6 +206222,7 @@
         "hunyuanworld-voyager",
         "hy-worldplay",
         "hy-world-2",
+        "hyperflare",
         "image-matching-models",
         "imrnns",
         "imstoucan",
@@ -206405,6 +206247,7 @@
         "lyra-2.0",
         "lagernvs",
         "laya",
+        "lemon-pi",
         "ltx",
         "lightning-ir",
         "liteparse",
@@ -206422,6 +206265,7 @@
         "mini-omni2",
         "mindspore",
         "magi-1",
+        "magi-2",
         "magenta-realtime",
         "magenta-realtime-2",
         "magenta-realtime-3",
@@ -206472,7 +206316,9 @@
         "openocrv2",
         "openpeerllm",
         "open-sora",
+        "openwakeword",
         "outetts",
+        "p-run",
         "paddlenlp",
         "PaddleOCR",
         "peft",
@@ -206493,6 +206339,7 @@
         "pythae",
         "quantum-morph-laboratory",
         "quantumpeer",
+        "quench",
         "qwen3_tts",
         "radiance",
         "recoverjev",
@@ -206546,9 +206393,11 @@
         "songbloom",
         "stable-baselines3",
         "stanza",
+        "stem-fission",
         "strands-decider",
         "subcut",
         "supertonic",
+        "surghorizon",
         "svdtrunc",
         "swarmformer",
         "synthefy-migas",
@@ -206563,10 +206412,13 @@
         "timesfm",
         "timee-ts",
         "timm",
+        "tinyaccent",
+        "tinyasr",
         "tirex",
         "tirex-2",
         "torchgeo",
         "torch-pointcloud",
+        "tqllm",
         "transformers",
         "transformers.js",
         "trellis",
@@ -206618,8 +206470,16 @@
             "name": "Acestep"
           },
           {
+            "value": "ada-speech",
+            "name": "AdaSpeech"
+          },
+          {
             "value": "adapter-transformers",
             "name": "AdapterTransformers"
+          },
+          {
+            "value": "aether-lib",
+            "name": "AetherLib"
           },
           {
             "value": "akeratos",
@@ -206806,6 +206666,10 @@
             "name": "Colipri"
           },
           {
+            "value": "continuonet",
+            "name": "Continuonet"
+          },
+          {
             "value": "cooperscene",
             "name": "Cooperscene"
           },
@@ -206918,6 +206782,10 @@
             "name": "Easydetect"
           },
           {
+            "value": "eddy3d",
+            "name": "Eddy3D"
+          },
+          {
             "value": "edsnlp",
             "name": "Edsnlp"
           },
@@ -207006,8 +206874,16 @@
             "name": "Fme"
           },
           {
+            "value": "foundationflow",
+            "name": "Foundationflow"
+          },
+          {
             "value": "fse",
             "name": "Fse"
+          },
+          {
+            "value": "funasr",
+            "name": "Funasr"
           },
           {
             "value": "gapiring",
@@ -207074,6 +206950,10 @@
             "name": "Hatchfinder"
           },
           {
+            "value": "hdlab-lightning",
+            "name": "HdlabLightning"
+          },
+          {
             "value": "minimax-h3",
             "name": "MinimaxH3"
           },
@@ -207124,6 +207004,10 @@
           {
             "value": "hy-world-2",
             "name": "HyWorld2"
+          },
+          {
+            "value": "hyperflare",
+            "name": "Hyperflare"
           },
           {
             "value": "image-matching-models",
@@ -207222,6 +207106,10 @@
             "name": "Laya"
           },
           {
+            "value": "lemon-pi",
+            "name": "LemonPi"
+          },
+          {
             "value": "ltx",
             "name": "Ltx"
           },
@@ -207288,6 +207176,10 @@
           {
             "value": "magi-1",
             "name": "Magi1"
+          },
+          {
+            "value": "magi-2",
+            "name": "Magi2"
           },
           {
             "value": "magenta-realtime",
@@ -207490,8 +207382,16 @@
             "name": "OpenSora"
           },
           {
+            "value": "openwakeword",
+            "name": "Openwakeword"
+          },
+          {
             "value": "outetts",
             "name": "Outetts"
+          },
+          {
+            "value": "p-run",
+            "name": "PRun"
           },
           {
             "value": "paddlenlp",
@@ -207572,6 +207472,10 @@
           {
             "value": "quantumpeer",
             "name": "Quantumpeer"
+          },
+          {
+            "value": "quench",
+            "name": "Quench"
           },
           {
             "value": "qwen3_tts",
@@ -207786,6 +207690,10 @@
             "name": "Stanza"
           },
           {
+            "value": "stem-fission",
+            "name": "StemFission"
+          },
+          {
             "value": "strands-decider",
             "name": "StrandsDecider"
           },
@@ -207796,6 +207704,10 @@
           {
             "value": "supertonic",
             "name": "Supertonic"
+          },
+          {
+            "value": "surghorizon",
+            "name": "Surghorizon"
           },
           {
             "value": "svdtrunc",
@@ -207854,6 +207766,14 @@
             "name": "Timm"
           },
           {
+            "value": "tinyaccent",
+            "name": "Tinyaccent"
+          },
+          {
+            "value": "tinyasr",
+            "name": "Tinyasr"
+          },
+          {
             "value": "tirex",
             "name": "Tirex"
           },
@@ -207868,6 +207788,10 @@
           {
             "value": "torch-pointcloud",
             "name": "TorchPointcloud"
+          },
+          {
+            "value": "tqllm",
+            "name": "Tqllm"
           },
           {
             "value": "transformers",
@@ -209411,7 +209335,9 @@
       "enum": [
         "aadya-neural",
         "acestep",
+        "ada-speech",
         "adapter-transformers",
+        "aether-lib",
         "akeratos",
         "alkove",
         "allennlp",
@@ -209458,6 +209384,7 @@
         "cloud-agents",
         "collectorvision",
         "colipri",
+        "continuonet",
         "cooperscene",
         "cosyvoice",
         "cotracker",
@@ -209486,6 +209413,7 @@
         "duo-world-model",
         "duolm",
         "easydetect",
+        "eddy3d",
         "edsnlp",
         "egohand",
         "elm",
@@ -209508,7 +209436,9 @@
         "flextab",
         "flide",
         "fme",
+        "foundationflow",
         "fse",
+        "funasr",
         "gapiring",
         "gaussianformer",
         "gemma.cpp",
@@ -209525,6 +209455,7 @@
         "habibi-tts",
         "hallo",
         "hatchfinder",
+        "hdlab-lightning",
         "minimax-h3",
         "mect",
         "hermes",
@@ -209538,6 +209469,7 @@
         "hunyuanworld-voyager",
         "hy-worldplay",
         "hy-world-2",
+        "hyperflare",
         "image-matching-models",
         "imrnns",
         "imstoucan",
@@ -209562,6 +209494,7 @@
         "lyra-2.0",
         "lagernvs",
         "laya",
+        "lemon-pi",
         "ltx",
         "lightning-ir",
         "liteparse",
@@ -209579,6 +209512,7 @@
         "mini-omni2",
         "mindspore",
         "magi-1",
+        "magi-2",
         "magenta-realtime",
         "magenta-realtime-2",
         "magenta-realtime-3",
@@ -209629,7 +209563,9 @@
         "openocrv2",
         "openpeerllm",
         "open-sora",
+        "openwakeword",
         "outetts",
+        "p-run",
         "paddlenlp",
         "PaddleOCR",
         "peft",
@@ -209650,6 +209586,7 @@
         "pythae",
         "quantum-morph-laboratory",
         "quantumpeer",
+        "quench",
         "qwen3_tts",
         "radiance",
         "recoverjev",
@@ -209703,9 +209640,11 @@
         "songbloom",
         "stable-baselines3",
         "stanza",
+        "stem-fission",
         "strands-decider",
         "subcut",
         "supertonic",
+        "surghorizon",
         "svdtrunc",
         "swarmformer",
         "synthefy-migas",
@@ -209720,10 +209659,13 @@
         "timesfm",
         "timee-ts",
         "timm",
+        "tinyaccent",
+        "tinyasr",
         "tirex",
         "tirex-2",
         "torchgeo",
         "torch-pointcloud",
+        "tqllm",
         "transformers",
         "transformers.js",
         "trellis",
@@ -209775,8 +209717,16 @@
             "name": "Acestep"
           },
           {
+            "value": "ada-speech",
+            "name": "AdaSpeech"
+          },
+          {
             "value": "adapter-transformers",
             "name": "AdapterTransformers"
+          },
+          {
+            "value": "aether-lib",
+            "name": "AetherLib"
           },
           {
             "value": "akeratos",
@@ -209963,6 +209913,10 @@
             "name": "Colipri"
           },
           {
+            "value": "continuonet",
+            "name": "Continuonet"
+          },
+          {
             "value": "cooperscene",
             "name": "Cooperscene"
           },
@@ -210075,6 +210029,10 @@
             "name": "Easydetect"
           },
           {
+            "value": "eddy3d",
+            "name": "Eddy3D"
+          },
+          {
             "value": "edsnlp",
             "name": "Edsnlp"
           },
@@ -210163,8 +210121,16 @@
             "name": "Fme"
           },
           {
+            "value": "foundationflow",
+            "name": "Foundationflow"
+          },
+          {
             "value": "fse",
             "name": "Fse"
+          },
+          {
+            "value": "funasr",
+            "name": "Funasr"
           },
           {
             "value": "gapiring",
@@ -210231,6 +210197,10 @@
             "name": "Hatchfinder"
           },
           {
+            "value": "hdlab-lightning",
+            "name": "HdlabLightning"
+          },
+          {
             "value": "minimax-h3",
             "name": "MinimaxH3"
           },
@@ -210281,6 +210251,10 @@
           {
             "value": "hy-world-2",
             "name": "HyWorld2"
+          },
+          {
+            "value": "hyperflare",
+            "name": "Hyperflare"
           },
           {
             "value": "image-matching-models",
@@ -210379,6 +210353,10 @@
             "name": "Laya"
           },
           {
+            "value": "lemon-pi",
+            "name": "LemonPi"
+          },
+          {
             "value": "ltx",
             "name": "Ltx"
           },
@@ -210445,6 +210423,10 @@
           {
             "value": "magi-1",
             "name": "Magi1"
+          },
+          {
+            "value": "magi-2",
+            "name": "Magi2"
           },
           {
             "value": "magenta-realtime",
@@ -210647,8 +210629,16 @@
             "name": "OpenSora"
           },
           {
+            "value": "openwakeword",
+            "name": "Openwakeword"
+          },
+          {
             "value": "outetts",
             "name": "Outetts"
+          },
+          {
+            "value": "p-run",
+            "name": "PRun"
           },
           {
             "value": "paddlenlp",
@@ -210729,6 +210719,10 @@
           {
             "value": "quantumpeer",
             "name": "Quantumpeer"
+          },
+          {
+            "value": "quench",
+            "name": "Quench"
           },
           {
             "value": "qwen3_tts",
@@ -210943,6 +210937,10 @@
             "name": "Stanza"
           },
           {
+            "value": "stem-fission",
+            "name": "StemFission"
+          },
+          {
             "value": "strands-decider",
             "name": "StrandsDecider"
           },
@@ -210953,6 +210951,10 @@
           {
             "value": "supertonic",
             "name": "Supertonic"
+          },
+          {
+            "value": "surghorizon",
+            "name": "Surghorizon"
           },
           {
             "value": "svdtrunc",
@@ -211011,6 +211013,14 @@
             "name": "Timm"
           },
           {
+            "value": "tinyaccent",
+            "name": "Tinyaccent"
+          },
+          {
+            "value": "tinyasr",
+            "name": "Tinyasr"
+          },
+          {
             "value": "tirex",
             "name": "Tirex"
           },
@@ -211025,6 +211035,10 @@
           {
             "value": "torch-pointcloud",
             "name": "TorchPointcloud"
+          },
+          {
+            "value": "tqllm",
+            "name": "Tqllm"
           },
           {
             "value": "transformers",
